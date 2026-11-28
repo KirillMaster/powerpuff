@@ -30,3 +30,10 @@ Conclusion: ~25 min/unit of fixed gate overhead + model sessions rerunning the w
 
 Done criteria: re-run timing script on the next run; per-unit wall ≤ 45 min, effective parallelism ≥ 2.5.
 Timing script: `python scripts/unit_timing.py <run dir>...` (parses `HH:MM:SS` lines of `U*.log`, sums deltas by stage).
+
+## Status 2026-11-29: plan items 1-4 shipped in 0.3.9 (becea3b), item 5 open
+Baseline (0.3.8, `unit_timing.py` on vetal 005 + 003, 38 logs): build session 34.1, tests session 14.1, gates after build 12.9,
+base check 5.3, red-on-base 5.1 min/unit; 005: 93.5 min/unit (1122/12), wall 605 min, parallelism 1.85; 003: 85.4 min/unit, wall 1097, parallelism 2.0.
+006 (queue-006.yaml): 26 units, critical chain 11 links; `queue_merge.py --group 3 --keep U1,U4,U7` -> 20 units, chain 6 links.
+Measure after 006 on 0.3.9: `python scripts/unit_timing.py <vetal>/.powerpuff/runs/2026-11-29-006-live-dialog` and compare
+min/unit per stage, sum(units)/units, wall and wall/(sum/units) with the rows above. Done: <=45 min/unit, parallelism >=2.5.
