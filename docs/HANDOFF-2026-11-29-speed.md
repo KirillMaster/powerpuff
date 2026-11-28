@@ -37,3 +37,12 @@ base check 5.3, red-on-base 5.1 min/unit; 005: 93.5 min/unit (1122/12), wall 605
 006 (queue-006.yaml): 26 units, critical chain 11 links; `queue_merge.py --group 3 --keep U1,U4,U7` -> 20 units, chain 6 links.
 Measure after 006 on 0.3.9: `python scripts/unit_timing.py <vetal>/.powerpuff/runs/2026-11-29-006-live-dialog` and compare
 min/unit per stage, sum(units)/units, wall and wall/(sum/units) with the rows above. Done: <=45 min/unit, parallelism >=2.5.
+
+Bench 2026-11-29 (laptop, vetal 005 U9 tree 3ea4de1, warm build; 2 frozen test classes, 45 tests):
+| run | s |
+|---|---|
+| coverage gate `pp-coverage.py` (0.3.8 red-on-base / check) | 197 |
+| inner loop `pp-coverage.py --inner` (0.3.8 session iteration) | 135 |
+| focus `dotnet test --solution ... --filter-class x2` (0.3.9 session iteration + red-on-base) | 20 |
+Expected per unit: build session ~6 iterations x (135-20) s = -11.5 min; red-on-base 5.1 -> ~0.5 min; base check 5.3 -> ~0
+after merges. Full-run measurement: 006 on 0.3.9 (restarted 04:53 with the 20-unit merged queue).
