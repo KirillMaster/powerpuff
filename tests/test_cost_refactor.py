@@ -167,7 +167,9 @@ def test_rate_slots(tmp_path: Path) -> None:
     f = tmp_path / "rate.json"
     now = time.time()
     assert queue_run.rate_slots(f, 4, now) == (4, 0.0)
-    for status, util, want in (("allowed", 0.5, 4), ("allowed", 0.8, 2), ("allowed", 0.95, 1), ("allowed_warning", 0.5, 1)):
+    for status, util, want in (("allowed", 0.5, 4), ("allowed", 0.8, 2), ("allowed", 0.95, 1), ("allowed_warning", 0.5, 4),
+                              ("allowed_warning", 0.8, 2), ("allowed_warning", 0.92, 1),
+                              ("allowed_warning", None, 2)):
         f.write_text(json.dumps({"status": status, "utilization": util, "at": now}), encoding="utf-8")
         assert queue_run.rate_slots(f, 4, now)[0] == want
     f.write_text(json.dumps({"status": "rejected", "resets_at": now + 600, "at": now}), encoding="utf-8")

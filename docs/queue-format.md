@@ -77,7 +77,7 @@ Duplicate id, unknown dependency, cycle, invalid `risk`, no spec text, overlappi
 ## Run flow
 | Step | What happens |
 |---|---|
-| Selection | the first `pending` unit whose `deps` are all `merged`; one at a time, with `parallel: N` — up to N at once. Slots by account limit (the sessions' last `rate_limit_event`, `<run>/rate.json`): 5-hour window load ≥ 75 % → N/2, ≥ 90 % or `allowed_warning` → 1, window `rejected` → no new units start until `resetsAt` |
+| Selection | the first `pending` unit whose `deps` are all `merged`; one at a time, with `parallel: N` — up to N at once. Slots by account limit (the sessions' last `rate_limit_event`, `<run>/rate.json`): window load (`utilization`) ≥ 75 % → N/2, ≥ 90 % → 1, `allowed_warning` without a load figure → N/2 (with one, the load decides: a seven-day warning at 64 % keeps N), window `rejected` → no new units start until `resetsAt` |
 | Branch | `powerpuff/<run_id>/<id>` from the current tip of the integration branch, worktree `.powerpuff/runs/<run_id>/wt/<id>` |
 | Launch | `forge_run.py <wt>/.forge-unit-spec.md --repo <wt> ... --no-wait --stream`, output to `<run>/<id>.log` |
 | Code 0 | `done`; risk in `auto_merge` → `git merge --no-ff` in the integration worktree → `merged`; conflict → `failed` ("merge conflict"), the branch stays |

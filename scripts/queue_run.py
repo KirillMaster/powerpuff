@@ -332,8 +332,12 @@ def rate_slots(path: Path, n: int, now: float | None = None) -> tuple[int, float
         return n, 0.0
     if r.get("status") == "rejected" and float(r.get("resets_at") or 0) > now:
         return 0, float(r["resets_at"]) + 60
-    util = float(r.get("utilization") or 0)
-    if util >= 0.9 or r.get("status") == "allowed_warning":
+    util = r.get("utilization")
+    if util is None:  # no load figure: a warning alone halves the slots
+        return (max(1, n // 2), 0.0) if r.get("status") == "allowed_warning" else (n, 0.0)
+    util = float(util)
+    # `allowed_warning` stays on for days on the seven_day window at moderate load: the load decides, not the flag
+    if util >= 0.9:
         return 1, 0.0
     return (max(1, n // 2), 0.0) if util >= 0.75 else (n, 0.0)
 

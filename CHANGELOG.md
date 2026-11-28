@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.10
+- queue rate slots: `allowed_warning` no longer forces 1 slot by itself; the window `utilization` decides (>=90 % -> 1, >=75 % -> N/2), a warning without a load figure halves the slots. A seven-day warning at 64 % held vetal 006 on 0.3.9 to one unit at a time for days.
+
 ## 0.3.9
 Speed fixes from the 2026-11-29 timing of 91 unit logs (vetal 002/003/005, L2 9b: ~25 min/unit of fixed gate overhead, build sessions re-running the whole suite ~6 times, 006 a chain of 11 units x 50-70 min).
 - forge_run: focused test loop - the inner loop narrowed to the unit's frozen acceptance tests (profile `focus_loop`, `{tests}` / `{test_classes}`; default derived from the inner loop / test gates / `commands.tests`: `dotnet test` gets `--filter-class` on xUnit v3 MTP or `--filter FullyQualifiedName~`, pytest/vitest/jest get the files). Build/fix sessions iterate on it, run the inner loop once at the end, never the whole suite.
