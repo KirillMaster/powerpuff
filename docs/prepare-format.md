@@ -4,7 +4,7 @@
 
 ```
 python scripts/prepare_run.py <spec dir | spec file | "idea text"> [--repo .] [--model opus] [--out queue.yaml]
-       [--max-unit-lines 200] [--max-usd 5] [--no-wait] [--answers questions.json] [--assume-defaults]
+       [--max-unit-lines 600] [--max-usd 5] [--no-wait] [--answers questions.json] [--assume-defaults]
        [--accept-lint] [--skip-base-check] [--dry-run]
 ```
 
@@ -13,7 +13,7 @@ python scripts/prepare_run.py <spec dir | spec file | "idea text"> [--repo .] [-
 |---|---|---|
 | `--model` | `opus` | model for the questions and slicing sessions; ends up in the queue's `model` |
 | `--out` | `queue.yaml` | where to write the queue (relative to the current directory) |
-| `--max-unit-lines` | 200 | limit on a unit's `est_lines` |
+| `--max-unit-lines` | 600 | limit on a unit's `est_lines` |
 | `--max-usd` | 5 | cumulative notional preparation budget; checked before every session |
 | `--no-wait` | off | subscription limit -> exit 3 instead of waiting |
 | `--answers` | none | `questions.json` with filled-in `answer`; answers are matched by `id` |

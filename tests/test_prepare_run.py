@@ -200,7 +200,7 @@ def h(tmp_path: Path) -> Harness:
 
 
 def test_happy_path_with_assumed_defaults(h: Harness) -> None:
-    r = h.run(None, "--assume-defaults")
+    r = h.run(None, "--assume-defaults", "--no-merge-chains")
     assert r.rc == 0, r.out + r.err
     assert r.last == f"PREPARE: ready {h.out.resolve()}"
     assert "gates: no approved profile" in r.out
@@ -222,6 +222,14 @@ def test_happy_path_with_assumed_defaults(h: Harness) -> None:
     assert ".powerpuff/" in (h.repo / ".git" / "info" / "exclude").read_text(encoding="utf-8")
     assert "[blocking, assumed]" in h.prompt("slice")
     assert "D1: ordering" in h.prompt("slice")
+
+
+def test_linear_chain_is_merged_by_default(h: Harness) -> None:
+    r = h.run(None, "--assume-defaults")
+    assert r.rc == 0, r.out + r.err
+    assert "merged dependency chains, 2 -> 1 units" in r.out
+    cfg = queue_run.normalize(queue_run.load_queue(h.out), h.out, h.repo)[0]
+    assert [u["id"] for u in cfg["units"]] == ["U1-U2"] and cfg["units"][0]["risk"] == "high"
 
 
 def test_lint_failure_stops_before_any_session(h: Harness) -> None:
@@ -304,8 +312,8 @@ BAD_DRAFTS = {
                 ["U1 and U2 share src/store.py but neither depends on the other"]),
     "uncovered": (units_text(unit("U1", [], ["FR-001", "AS-1", "FR-002"], ["src/store.py"])),
                   ["requirement AS-2 is not assigned to any unit"]),
-    "too_big": (units_text(unit("U1", [], ["FR-001", "AS-1"], ["src/store.py"], est=450), U2),
-                ["U1: est_lines 450 exceeds --max-unit-lines 200 (split the unit)"]),
+    "too_big": (units_text(unit("U1", [], ["FR-001", "AS-1"], ["src/store.py"], est=750), U2),
+                ["U1: est_lines 750 exceeds --max-unit-lines 600 (split the unit)"]),
     "unknown_dep": (units_text(U1, unit("U2", ["U9"], ["FR-002", "AS-2"], ["src/cli.py"])),
                     ["U2: unknown dep U9"]),
     "missing_dir": (units_text(U1, unit("U2", ["U1"], ["FR-002", "AS-2"], ["nodir/x.py"])),
@@ -330,13 +338,13 @@ def test_invalid_draft_goes_through_one_repair_round(h: Harness, name: str) -> N
 
 
 def test_exact_problem_list_in_the_repair_prompt(h: Harness) -> None:
-    bad = units_text(unit("U1", [], ["FR-001"], ["src/store.py"], est=300), unit("U2", ["U7"], ["FR-001"], ["src/cli.py"]))
+    bad = units_text(unit("U1", [], ["FR-001"], ["src/store.py"], est=700), unit("U2", ["U7"], ["FR-001"], ["src/cli.py"]))
     h.scenario(slice=[{"text": bad}])
     assert h.run(None, "--assume-defaults").rc == 0
     block = h.prompt("repair").split("Problems:\n", 1)[1].split("\n\n", 1)[0]
     assert block.splitlines() == [
         "- U2: unknown dep U7",
-        "- U1: est_lines 300 exceeds --max-unit-lines 200 (split the unit)",
+        "- U1: est_lines 700 exceeds --max-unit-lines 600 (split the unit)",
         "- requirement AS-1 is not assigned to any unit",
         "- requirement AS-2 is not assigned to any unit",
         "- requirement FR-002 is not assigned to any unit",

@@ -18,7 +18,7 @@ commands:
   diff-coverage: 'python "{plugin}/scripts/diff_gates.py" coverage --base {base} --report cover.out --min 80'
   architecture: 'go-arch-lint check'
   duplication: 'python "{plugin}/scripts/diff_gates.py" duplication --base {base} --max-new 0'
-  size: 'python "{plugin}/scripts/diff_gates.py" size --base {base} --max-lines 400 --exclude "quality-report*.json" --exclude powerpuff.yaml --exclude ".powerpuff-*" --exclude cover.out'
+  size: 'python "{plugin}/scripts/diff_gates.py" size --base {base} --max-lines 800 --exclude "quality-report*.json" --exclude powerpuff.yaml --exclude ".powerpuff-*" --exclude cover.out'
   complexity: 'lizard -l go --csv -x "*/vendor/*" . > "{root}/.powerpuff-lizard.csv" && python "{plugin}/scripts/diff_gates.py" complexity --base {base} --report "{root}/.powerpuff-lizard.csv" --max 15'
   tests-full: 'go test -race ./...'
   mutation: 'gremlins unleash'

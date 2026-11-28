@@ -12,7 +12,7 @@ Exit codes: `0` passed, `1` failed, `3` cannot be evaluated (report missing or u
 | `coverage` | coverage of added and changed executable lines (test files are not counted) | `--report` path or glob; cobertura, lcov, go coverprofile, coverage.py json, jacoco | `--format auto`, `--min 80`, `--min-lines 1`, `--missing-file fail\|ignore`, `--exclude` (repeatable) |
 | `duplication` | new copy-paste: a window of `--min-lines` lines fully added in the diff that occurs elsewhere in tracked code (another file or another place in the same file) | git only | `--min-lines 6`, `--max-new 0`, `--exclude` |
 | `complexity` | functions crossing the changed lines with cyclomatic complexity above the threshold | `--report`; lizard csv/xml, eslint json, radon json, gocyclo, sarif | `--format auto`, `--max 15`, `--base-report`, `--exclude` |
-| `size` | unit budget: changed lines (added + deleted) and files, excluding tests, lock files and generated files | git only | `--max-lines 400`, `--max-files 25`, `--exclude` |
+| `size` | unit budget: changed lines (added + deleted) and files, excluding tests, lock files and generated files | git only | `--max-lines 800`, `--max-files 25`, `--exclude` |
 | `all` | runs the gates from the profile's `diff_gates` section | `--config` | `--out` a `quality-report.json` fragment |
 
 ## Rules
@@ -47,7 +47,7 @@ commands:
   diff-coverage: python scripts/diff_gates.py coverage --base {base} --report coverage/lcov.info --min 80
   duplication:   python scripts/diff_gates.py duplication --base {base} --max-new 0
   complexity:    python scripts/diff_gates.py complexity --base {base} --report eslint.json --max 15
-  size:          python scripts/diff_gates.py size --base {base} --max-lines 400
+  size:          python scripts/diff_gates.py size --base {base} --max-lines 800
 diff_gates:              # for `diff_gates.py all --base {base} --config powerpuff.yaml --out diff-gates.json`
   coverage:   {report: coverage/lcov.info, min: 80, missing_file: fail}
   duplication: {min_lines: 6, max_new: 0}
@@ -58,7 +58,7 @@ diff_gates:              # for `diff_gates.py all --base {base} --config powerpu
   size:       {max_lines: 400, max_files: 25}
 ```
 ### Substitutions in commands
-The driver script substitutes into the profile command strings (`commands`, `format_fix`, the queue's `final.commands`) before running, without expanding shell variables: `{base}` — the commit the unit started from, `{root}` — the repository root, `{plugin}` — the plugin root (forward slashes). An unknown `{...}` is left as is. The same values are exported to the gate's environment: `POWERPUFF_BASE`, `POWERPUFF_ROOT`, `POWERPUFF_PLUGIN`. Calling a plugin script in a profile: `python "{plugin}/scripts/diff_gates.py" size --base {base} --max-lines 400` (the profile is portable between machines).
+The driver script substitutes into the profile command strings (`commands`, `format_fix`, the queue's `final.commands`) before running, without expanding shell variables: `{base}` — the commit the unit started from, `{root}` — the repository root, `{plugin}` — the plugin root (forward slashes). An unknown `{...}` is left as is. The same values are exported to the gate's environment: `POWERPUFF_BASE`, `POWERPUFF_ROOT`, `POWERPUFF_PLUGIN`. Calling a plugin script in a profile: `python "{plugin}/scripts/diff_gates.py" size --base {base} --max-lines 800` (the profile is portable between machines).
 
 | Where | `{base}` |
 |---|---|

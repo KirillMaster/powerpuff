@@ -43,7 +43,7 @@ commands:
   lint: "cargo clippy -- -D warnings"
   tests: "cargo test"
   diff-coverage: "python scripts/diff_gates.py coverage --base {base} --report lcov.info"
-  size: "python scripts/diff_gates.py size --base {base} --max-lines 400"
+  size: "python scripts/diff_gates.py size --base {base} --max-lines 800"
   mutation-diff: "cargo mutants --in-diff"
 format_fix: "cargo fmt"
 protected: [powerpuff.yaml, rustfmt.toml]

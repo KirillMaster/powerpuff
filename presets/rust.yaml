@@ -16,7 +16,7 @@ commands:
   diff-coverage: 'python "{plugin}/scripts/diff_gates.py" coverage --base {base} --report lcov.info --min 80'
   deny: 'cargo deny check'
   duplication: 'python "{plugin}/scripts/diff_gates.py" duplication --base {base} --max-new 0'
-  size: 'python "{plugin}/scripts/diff_gates.py" size --base {base} --max-lines 400 --exclude "quality-report*.json" --exclude powerpuff.yaml --exclude ".powerpuff-*" --exclude lcov.info'
+  size: 'python "{plugin}/scripts/diff_gates.py" size --base {base} --max-lines 800 --exclude "quality-report*.json" --exclude powerpuff.yaml --exclude ".powerpuff-*" --exclude lcov.info'
   complexity: 'lizard -l rust --csv -x "*/target/*" . > "{root}/.powerpuff-lizard.csv" && python "{plugin}/scripts/diff_gates.py" complexity --base {base} --report "{root}/.powerpuff-lizard.csv" --max 15'
   tests-full: 'cargo test --workspace --all-features'
   mutation: 'git diff {base} > "{root}/.powerpuff-mutants.diff" && cargo mutants --in-diff "{root}/.powerpuff-mutants.diff"'

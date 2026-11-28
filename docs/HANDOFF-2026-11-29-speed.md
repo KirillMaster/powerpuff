@@ -1,0 +1,32 @@
+# Handoff: powerpuff speed, 2026-11-29
+
+## Measurements (91 unit logs: vetal 002/003/005, L2 9b)
+| Stage | min/unit | share |
+|---|---|---|
+| plain-build session (median 22 min, ~52 tool calls, ~6 full `dotnet test` runs with timeout 280–540 s) | 33.6 | 37% |
+| plain-tests session | 13.8 | 15% |
+| gates after build | 10.7 | 12% |
+| base check before tests | 5.7 | 6% |
+| gates after tests (red on base) | 5.3 | 6% |
+| fix rounds + their gates | ~10 | 11% |
+
+| Run | units | wall, min | sum of units, min | effective parallelism | $ |
+|---|---|---|---|---|---|
+| vetal 005 | 12 | 605 | 1122 | 1.85 | 59 |
+| vetal 003 | 26 | 1097 | 2220 | 2.0 | 113 |
+| vetal 002 | 43 | 1856 | 2725 | 1.47 | 169 |
+| L2 9b | 10 | 864 | 1146 | 1.33 | 49 |
+
+One vetal check (U1): build 44 s + format 53 s + coverage (full `dotnet test` + cobertura) 162 s ≈ 4.5 min, ran 3–4 times per unit.
+
+Conclusion: ~25 min/unit of fixed gate overhead + model sessions rerunning the whole suite. Unit count multiplies the fixed part; parallel 3 gives only 1.3–2×.
+
+## Plan (by expected gain)
+1. Build/fix prompts: run only affected tests (`--filter` on the unit's frozen test classes / `inner_loop`), full suite only via the driver's check. Expected: build session 22 → ~10 min.
+2. Red-on-base: run only frozen acceptance tests, not the full gate set. Base check: reuse `verified_trees` across units of one run (same base commit).
+3. Size budget: `--max-lines 800`; data/content files (YAML/MD under content/) counted separately or excluded.
+4. prepare: merge consecutive units of one dependency chain touching the same files while within budget (target 006: 26 → ~13).
+5. Parallelism: investigate why 3 slots give 1.3–2× (dependency chains vs host RAM vs devpool placement).
+
+Done criteria: re-run timing script on the next run; per-unit wall ≤ 45 min, effective parallelism ≥ 2.5.
+Timing script: `python scripts/unit_timing.py <run dir>...` (parses `HH:MM:SS` lines of `U*.log`, sums deltas by stage).

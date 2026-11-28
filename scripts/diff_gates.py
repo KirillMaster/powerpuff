@@ -621,11 +621,20 @@ def numstat(d: Diff) -> dict[str, int]:
     return out
 
 
-def gate_size(d: Diff, max_lines: int = 400, max_files: int = 25, exclude=()) -> dict:
+DATA_GLOBS = ("content/*.md", "content/*.yaml", "content/*.yml", "content/*.json", "*/content/*.md",
+              "*/content/*.yaml", "*/content/*.yml", "*/content/*.json")  # fnmatch `*` spans `/`: any depth
+
+
+def gate_size(d: Diff, max_lines: int = 800, max_files: int = 25, exclude=(), data=DATA_GLOBS) -> dict:
+    """Changed code lines (tests, locks, generated and excluded files out) vs the budget; data/content files
+    (`data` globs, default YAML/MD/JSON under content/) are reported as `data_lines` and not budgeted."""
     counted = {p: n for p, n in numstat(d).items()
                if not d.is_test(p) and not LOCK.search(p) and not GENERATED.search(p) and not skipped(p, exclude)}
+    data_part = {p: n for p, n in counted.items() if skipped(p, data)}
+    counted = {p: n for p, n in counted.items() if p not in data_part}
     lines, files = sum(counted.values()), len(counted)
-    details = [{"changed_lines": lines, "max_lines": max_lines, "files": files, "max_files": max_files}]
+    details = [{"changed_lines": lines, "max_lines": max_lines, "files": files, "max_files": max_files,
+                "data_lines": sum(data_part.values()), "data_files": len(data_part)}]
     if lines > max_lines:
         details.append({"over": f"lines {lines} > {max_lines}"})
     if files > max_files:
@@ -662,7 +671,9 @@ def run_gate(d: Diff, name: str, o: dict) -> dict:
         return gate_complexity(d, str(o["report"]), o.get("format", "auto"), int(num(o, "max", 15)),
                                str(br) if br else None, ex)
     if name == "size":
-        return gate_size(d, int(num(o, "max_lines", 400)), int(num(o, "max_files", 25)), ex)
+        data = as_list(o.get("data")) or (() if o.get("count_data") else DATA_GLOBS)
+        return gate_size(d, int(num(o, "max_lines", 800)), int(num(o, "max_files", 25)), ex,
+                         () if o.get("count_data") else data)
     raise GateError(f"unknown gate: {name}")
 
 
@@ -754,6 +765,9 @@ def build_parser() -> argparse.ArgumentParser:
     sz = sub.add_parser("size", parents=[common])
     sz.add_argument("--max-lines", dest="max_lines", type=int)
     sz.add_argument("--max-files", dest="max_files", type=int)
+    sz.add_argument("--data", action="append", help="data/content glob reported apart, not budgeted (default content/)")
+    sz.add_argument("--count-data", dest="count_data", action="store_true", default=None,
+                    help="budget data/content files like code")
     al = sub.add_parser("all", parents=[common])
     al.add_argument("--out")
     for p in (cov, dup, sz):

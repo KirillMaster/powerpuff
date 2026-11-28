@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.9
+Speed fixes from the 2026-11-29 timing of 91 unit logs (vetal 002/003/005, L2 9b: ~25 min/unit of fixed gate overhead, build sessions re-running the whole suite ~6 times, 006 a chain of 11 units x 50-70 min).
+- forge_run: focused test loop - the inner loop narrowed to the unit's frozen acceptance tests (profile `focus_loop`, `{tests}` / `{test_classes}`; default derived from the inner loop / test gates / `commands.tests`: `dotnet test` gets `--filter-class` on xUnit v3 MTP or `--filter FullyQualifiedName~`, pytest/vitest/jest get the files). Build/fix sessions iterate on it, run the inner loop once at the end, never the whole suite.
+- forge_run: red-on-base runs the focused frozen tests only; a green or inconclusive focused run falls back to the test gates (a filter that matched nothing never passes as "vacuous").
+- queue_run: `base_check: merge` (default) - a base that is a clean powerpuff merge of verified trees is not checked again; `strict` restores the old rule.
+- diff_gates size: default `--max-lines 800` (presets too); YAML/MD/JSON under `content/` reported as `data_lines`, not budgeted (`--data GLOB`, `--count-data`).
+- prepare: `--max-unit-lines` default 600 (was 200); linear dependency links within the budget are folded into one unit (`merge_chains`, max 3 originals; `--no-merge-chains` opts out). `scripts/queue_merge.py` folds an existing queue.yaml (`--group 2`, `--keep`).
+- `scripts/unit_timing.py <run dir>...`: per-stage minutes per unit from `U*.log`.
+
 ## 0.3.8
 - plain build/fix sessions default to `sonnet` when the main model is opus/fable (profile `model_build: opus` opts out); `model_tests` / `--model-tests` pick the model of the test turns.
 - Prompt cache: `cache_ttl` (profile) / `POWERPUFF_CACHE_TTL` env; default 5m (`FORCE_PROMPT_CACHING_5M`), `1h` opts into the long cache.

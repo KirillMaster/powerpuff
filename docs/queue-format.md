@@ -53,6 +53,7 @@ units:
 | `model_build` / `model_fix` | `model` / `model_build` | plain engine: model for the implementation turn and for fix rounds (`--model-build` / `--model-fix`); the last fix round is escalated to `model`. Without the key — `model_build`/`model_fix` from `powerpuff.yaml` |
 | `advisor` | none (profile `advisor`) | plain engine: advisor model of build/fix sessions (`--advisor`); `off` disables a profile advisor |
 | `parallel` | 3 | how many independent units run at once (`--parallel N` overrides; env `POWERPUFF_PARALLEL` changes the default; deps, shared files and the rate throttle still gate it) |
+| `base_check` | merge | `merge`: a unit whose base is a clean `powerpuff: merge` of trees with green gates (verified integration tip + a done unit) skips the base check; `strict`: only an identical verified tree skips it |
 | `worktree_pool` | on | `off` (or env `POWERPUFF_POOL=0`, or profile `worktree_pool: off`) removes finished unit worktrees instead of keeping them in place, registered in `<repo>/.powerpuff/pool/pool.json` (max 6), to reuse their `bin/` / `obj/` build outputs |
 | `max_attempts` | 2 | total runs per unit; the next one starts from a fresh branch, with the reason for the previous failure and its `disputes.md` in the spec |
 | `already_merged` | `[]` | ids of units already merged into `base` (continuing a previous run): immediately `merged` |

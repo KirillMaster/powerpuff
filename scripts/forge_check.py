@@ -92,6 +92,60 @@ def scope_format(cmd: str, changed: list[str]) -> str | None:
     return cmd + " --include " + " ".join(f'"{f}"' for f in src)
 
 
+CS_NAMESPACE = re.compile(r"^\s*namespace\s+([\w.]+)", re.MULTILINE)
+CS_CLASS = re.compile(r"^\s*(?:public\s+|internal\s+)?(?:sealed\s+|static\s+|abstract\s+|partial\s+)*class\s+(\w+)",
+                      re.MULTILINE)
+PY_TEST_RUNNER = re.compile(r"^\s*(?:python\d?(?:\.exe)?\s+-m\s+pytest|pytest|uv\s+run\s+pytest)\b")
+JS_TEST_RUNNER = re.compile(r"^\s*(?:npx\s+)?(?:vitest(?:\s+run)?|jest)\b")
+DOTNET_TEST = re.compile(r"^\s*dotnet\s+test\b")
+
+
+def test_classes(root: Path, files: list[str]) -> list[str]:
+    """Fully qualified C# class names declared in the given test files (namespace + top-level class names)."""
+    out: list[str] = []
+    for f in files:
+        if not f.lower().endswith(".cs") or not (root / f).is_file():
+            continue
+        text = (root / f).read_text(encoding="utf-8", errors="replace")
+        ns = CS_NAMESPACE.search(text)
+        for c in CS_CLASS.findall(text):
+            out.append(f"{ns.group(1)}.{c}" if ns else c)
+    return list(dict.fromkeys(out))
+
+
+def uses_xunit_v3(root: Path) -> bool:
+    for name in ("Directory.Packages.props", "Directory.Build.props", "tests/Directory.Build.props"):
+        p = root / name
+        if p.is_file() and re.search(r'Include="xunit\.v3', p.read_text(encoding="utf-8", errors="replace")):
+            return True
+    return False
+
+
+def focus_command(cmd: str, root: Path, tests: list[str]) -> str | None:
+    """A test command narrowed to the given test files (the unit's frozen acceptance tests): `{tests}` /
+    `{test_classes}` placeholders are filled; a plain `dotnet test` gets a class filter (`--filter-class` for xUnit v3
+    on Microsoft.Testing.Platform, else `--filter FullyQualifiedName~`), pytest / vitest / jest get the files. None =
+    the command cannot be narrowed (a custom script without placeholders, or no test class found)."""
+    if not tests:
+        return None
+    classes = test_classes(root, tests)
+    if "{tests}" in cmd or "{test_classes}" in cmd:
+        if "{test_classes}" in cmd and not classes:
+            return None
+        return cmd.replace("{tests}", " ".join(f'"{t}"' for t in tests)).replace("{test_classes}", ";".join(classes))
+    if DOTNET_TEST.match(cmd):
+        if "--filter" in cmd or not classes:
+            return None
+        mtp = "--solution" in cmd or "--project" in cmd or "--ignore-exit-code" in cmd
+        if mtp and uses_xunit_v3(root):  # test projects without a matching class exit 8 (zero tests): not a failure
+            skip_empty = "" if "--ignore-exit-code" in cmd else " --ignore-exit-code 8"
+            return cmd + skip_empty + "".join(f' --filter-class "{c}"' for c in classes)
+        return cmd + ' --filter "' + "|".join(f"FullyQualifiedName~{c}" for c in classes) + '"'
+    if PY_TEST_RUNNER.match(cmd) or JS_TEST_RUNNER.match(cmd):
+        return cmd + " " + " ".join(f'"{t}"' for t in tests)
+    return None
+
+
 def context_env(context: dict[str, str] | None) -> dict[str, str] | None:
     """Gate environment: the POWERPUFF_* context plus UTF-8 stdio for Python tools (lizard, diff_gates), which
     otherwise crash with UnicodeEncodeError on a cp1252 Windows console when a path or message is non-ASCII."""

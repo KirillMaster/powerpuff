@@ -1077,7 +1077,7 @@ class Run:
             self.log("tests: no test gate, red-on-base check skipped")
             self.save()
             return
-        red = self.tests_red(gates)
+        red = self.focus_red() or self.tests_red(gates)
         if not red:
             self.log("tests: acceptance tests pass without an implementation, vacuous session")
             known = set(self.acceptance_files())
@@ -1093,7 +1093,7 @@ class Run:
                 self.git("checkout", "HEAD", "--", f)
             self.freeze(self.acceptance_files())
             self.commit_frozen("forge: acceptance tests (vacuous round)")
-            red = self.tests_red(gates)
+            red = self.focus_red() or self.tests_red(gates)
         self.state["red_on_base"] = red
         self.log(f"tests: red on base = {red}")
         self.save()
@@ -1188,8 +1188,46 @@ class Run:
             cmd = tests[0] if len(tests) == 1 else " && ".join(f"({c})" for c in tests)
         return forge_check.expand(cmd, self.gate_ctx())
 
+    def focus_loop(self) -> str | None:
+        """The test run narrowed to the unit's frozen acceptance tests: profile `focus_loop` (may use {tests} /
+        {test_classes}; `off` disables), else the first of inner loop / test gates / `tests` / `test` commands that
+        forge_check.focus_command can narrow. None = no narrowing possible."""
+        prof = (self.profile or {}) if self.state.get("gates_source") == "profile" else {}
+        raw = prof.get("focus_loop")
+        if raw is False or raw is not None and str(raw).strip().lower() in INNER_OFF:
+            return None
+        tests = list(forge_check.frozen_files(self.root))
+        if not tests:
+            return None
+        cmds = prof.get("commands") if isinstance(prof.get("commands"), dict) else {}
+        cands = [str(raw)] if raw else [inner_loop_value(prof), *self.test_gates().values(), cmds.get("tests"),
+                                        cmds.get("test")]
+        for c in cands:
+            if isinstance(c, str) and c.strip() and c != "off":
+                cmd = forge_check.focus_command(c, self.root, tests)
+                if cmd:
+                    return forge_check.expand(cmd, self.gate_ctx())
+        return None
+
+    def focus_red(self) -> bool | None:
+        """Red-on-base on the frozen acceptance tests only; None = no focused run possible or inconclusive (timeout,
+        missing tool), the caller falls back to the test gates."""
+        focus = self.focus_loop()
+        if not focus:
+            return None
+        r = forge_check.check_gates(self.root, self.a.gate_timeout, {"focus": focus}, self.gate_ctx())["results"]["focus"]
+        if r.get("missing_tool") or r.get("exit_code") is None:
+            return None
+        self.log(f"tests: focused red-on-base run {'red' if not r['ok'] else 'green'} ({r.get('seconds', 0)} s)")
+        return not r["ok"]
+
     def inner_note(self) -> str:
-        inner = self.inner_loop()
+        inner, focus = self.inner_loop(), self.focus_loop()
+        if focus:
+            return (f"\nIteration: iterate on the focused run of the frozen acceptance tests `{focus}` (and the formatter "
+                    f"in fix mode) until it exits 0; then run {f'the inner loop `{inner}`' if inner else 'it'} ONCE. "
+                    "Do NOT run the full gates or the whole test suite yourself: the harness runs them right after you "
+                    "finish and sends any failure back to you.\n")
         return (f"\nIteration: run only the fast inner loop `{inner}` (and the formatter in fix mode) until it exits 0. "
                 "Do NOT run the full gates yourself: the harness runs them right after you finish and sends any failure "
                 "back to you.\n") if inner else ""
@@ -1319,7 +1357,8 @@ class Run:
         if not self.state.get("plain_turn1"):
             ctx = self.gate_ctx()
             runs = [f"`{forge_check.expand(c, ctx)}`" for c in self.test_gates().values()]
-            test_run = " and ".join(runs) if runs else "the repo's test command for the new files"
+            test_run = (" and ".join(runs) + " narrowed to your new test files/classes (e.g. a class filter; never "
+                        "re-run the whole suite)") if runs else "the repo's test command for the new files"
             out = self.plain_turn("plain-tests", PLAIN_TESTS.replace("TEST_RUN", test_run)
                                   + (self.forge / "spec.md").read_text(encoding="utf-8"),
                                   lambda: bool(self.plain_new_tests(before)))
@@ -1360,10 +1399,17 @@ class Run:
     def gate_lines(self) -> tuple[str, str]:
         ctx = self.gate_ctx()
         gates = "\n".join(f"  - {n}: `{forge_check.expand(c, ctx)}`" for n, c in (self.state.get("gates") or {}).items())
-        inner = self.inner_loop()
-        if inner:
-            gates = (f"  - inner loop (YOU run this one, it is fast): `{inner}`\n"
-                     "  The gates below are run by the harness after you finish - do not run them yourself:\n" + gates)
+        inner, focus = self.inner_loop(), self.focus_loop()
+        if inner or focus:
+            lines = []
+            if focus:
+                lines.append(f"  - focused run of the frozen acceptance tests (iterate with THIS one, it is the fastest): "
+                             f"`{focus}`")
+            if inner:
+                lines.append(f"  - inner loop (YOU run this one{' ONCE, when the focused run is green' if focus else ', it is fast'}): "
+                             f"`{inner}`")
+            gates = ("\n".join(lines) + "\n  Never run the whole test suite yourself. The gates below are run by the "
+                     "harness after you finish - do not run them yourself:\n" + gates)
         return gates, forge_check.expand(str(self.state.get("format_fix") or "none"), ctx)
 
     def frozen_lines(self) -> str:

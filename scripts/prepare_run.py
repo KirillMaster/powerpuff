@@ -6,12 +6,13 @@ Stages (state in <repo>/.powerpuff/prepare/<slug>/state.json, resumable per stag
   base       powerpuff.yaml gates on the untouched tree; red base stops the run before any model cost
   questions  ONE session audits the spec against the repository -> Q/D lines -> questions.json;
              unanswered `blocking` questions -> exit 4 (answer in questions.json / --answers / --assume-defaults)
-  slice      ONE session drafts units.yaml; the script validates it deterministically, <=2 repair sessions
+  slice      ONE session drafts units.yaml; the script validates it deterministically, <=2 repair sessions, then
+             folds linear dependency links within --max-unit-lines into one unit (merge_chains)
   emit       --out queue.yaml, accepted by queue_run's validator (dry-run), last line `PREPARE: ready <path>`
 
 Usage: python prepare_run.py <spec-dir|spec-file|"idea text"> [--repo .] [--model opus] [--out queue.yaml]
-       [--max-unit-lines 200] [--max-usd 5] [--no-wait] [--answers questions.json] [--assume-defaults]
-       [--accept-lint] [--skip-base-check] [--dry-run]
+       [--max-unit-lines 600] [--max-usd 5] [--no-wait] [--answers questions.json] [--assume-defaults]
+       [--accept-lint] [--skip-base-check] [--dry-run] [--no-merge-chains]
        [--max-outage-min 120]
 Exit: 0 ready, 1 failed, 3 rate limit with --no-wait or API unreachable (backoff 30 s .. 15 min, up to
 --max-outage-min in total; resumable), 4 needs answers.
@@ -100,6 +101,72 @@ PROBLEMS
 
 Current draft:
 DRAFT"""
+
+
+NL = chr(10)
+PARA = NL * 2
+
+
+def merge_chains(units: list[dict], budget: int, max_group: int = 3, same_files: bool = False,
+                 keep: tuple[str, ...] = ()) -> list[dict]:
+    """Folds linear links A -> B of the dependency graph into one unit: B's only other deps are A's own (transitive)
+    deps and A has no dependent but B, so nothing waits longer, while the chain gets one unit (one base check, one
+    tests turn, one gate run) shorter. Limits: summed `est_lines` <= budget (without estimates only units that share a
+    file), at most `max_group` original units per merged unit; `same_files` = merge only units sharing a file; ids in
+    `keep` are never merged."""
+    units = [dict(u, _n=u.get("_n", 1)) for u in units]
+    while True:
+        by_id = {str(u["id"]): u for u in units}
+        deps = {i: [str(d) for d in u.get("deps") or []] for i, u in by_id.items()}
+        dependents: dict[str, list[str]] = {}
+        for i, ds in deps.items():
+            for d in ds:
+                dependents.setdefault(d, []).append(i)
+        pair = None
+        for bid, b in by_id.items():
+            for aid in deps[bid]:
+                a = by_id.get(aid)
+                if not a or aid in keep or bid in keep or dependents.get(aid) != [bid]:
+                    continue
+                if not set(deps[bid]) - {aid} <= queue_run.closure(deps, aid):
+                    continue
+                if a["_n"] + b["_n"] > max_group:
+                    continue
+                shared = set(a.get("files") or []) & set(b.get("files") or [])
+                ea, eb = a.get("est_lines"), b.get("est_lines")
+                known = all(isinstance(e, (int, float)) and not isinstance(e, bool) for e in (ea, eb))
+                if (same_files or not known) and not shared or known and ea + eb > budget:
+                    continue
+                pair = (a, b)
+                break
+            if pair:
+                break
+        if not pair:
+            return [{k: v for k, v in u.items() if k != "_n"} for u in units]
+        a, b = pair
+        mid = f"{a['id']}-{b['id']}"
+        merged = {**a, "id": mid, "title": f"{a.get('title') or a['id']}; {b.get('title') or b['id']}",
+                  "deps": list(a.get("deps") or []),
+                  "risk": "high" if "high" in (a.get("risk"), b.get("risk")) else a.get("risk", "low"),
+                  "requirements": list(dict.fromkeys([*(a.get("requirements") or []), *(b.get("requirements") or [])])),
+                  "files": list(dict.fromkeys([*(a.get("files") or []), *(b.get("files") or [])])),
+                  "spec": PARA.join([
+                      f"One unit made of {a['id']} and {b['id']} (a dependency chain): implement both parts.",
+                      f"## Part {a['id']}: {a.get('title') or ''}", str(a.get("spec") or "").strip(),
+                      f"## Part {b['id']}: {b.get('title') or ''}", str(b.get("spec") or "").strip()]) + NL,
+                  "_n": a["_n"] + b["_n"]}
+        if isinstance(a.get("est_lines"), (int, float)) and isinstance(b.get("est_lines"), (int, float)):
+            merged["est_lines"] = a["est_lines"] + b["est_lines"]
+        out = []
+        for u in units:
+            if u is b:
+                continue
+            if u is a:
+                out.append(merged)
+                continue
+            ds = [mid if str(d) in (str(a["id"]), str(b["id"])) else d for d in u.get("deps") or []]
+            out.append({**u, "deps": list(dict.fromkeys(ds))})
+        units = out
 
 
 class Stop(Exception):
@@ -499,6 +566,11 @@ class Prepare:
             else:
                 units, problems = None, [str(self.state.get("draft_error") or "no parseable draft")]
             if not problems:
+                if getattr(self.a, "merge_chains", True):
+                    merged = merge_chains(units, self.a.max_unit_lines)
+                    if len(merged) < len(units):
+                        self.log(f"slice: merged dependency chains, {len(units)} -> {len(merged)} units")
+                        units = merged
                 self.state["units"] = units
                 self.save()
                 return
@@ -613,7 +685,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--advisor", default=None, help="advisor model of the preparation sessions (fable|opus|sonnet); "
                                                     "also written to the emitted queue")
     ap.add_argument("--out", default="queue.yaml")
-    ap.add_argument("--max-unit-lines", type=int, default=200)
+    ap.add_argument("--max-unit-lines", type=int, default=600)
+    ap.add_argument("--no-merge-chains", dest="merge_chains", action="store_false",
+                    help="keep linear dependency links as separate units")
     ap.add_argument("--max-usd", type=float, default=5, help="cumulative notional budget of the preparation")
     ap.add_argument("--no-wait", action="store_true")
     ap.add_argument("--max-outage-min", type=float, default=120, help="total wait for an unreachable API before pausing")

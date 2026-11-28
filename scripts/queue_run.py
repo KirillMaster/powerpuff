@@ -194,6 +194,10 @@ def normalize(q: dict, qfile: Path, repo: Path) -> tuple[dict, list[str]]:
     if not isinstance(assume, bool):
         errs.append("assume_defaults must be true or false")
         assume = False
+    base_check = str(q.get("base_check") or "merge")
+    if base_check not in ("merge", "strict"):
+        errs.append("base_check must be merge or strict")
+        base_check = "merge"
     final = q.get("final")
     if final is not None:
         cmds = final.get("commands") if isinstance(final, dict) else None
@@ -270,7 +274,7 @@ def normalize(q: dict, qfile: Path, repo: Path) -> tuple[dict, list[str]]:
            "model_fix": str(q["model_fix"]) if q.get("model_fix") else None, "unit_usd": unit_usd,
            "advisor": str(q["advisor"]) if q.get("advisor") is not None else None,
            "already_merged": already, "auto_merge": auto, "assume_defaults": assume, "engine": engine, "units": units,
-           "final": final, "shared": shared_path, "worktree_pool": q.get("worktree_pool"), **nums, **ints}
+           "base_check": base_check, "final": final, "shared": shared_path, "worktree_pool": q.get("worktree_pool"), **nums, **ints}
     return cfg, errs
 
 
@@ -669,7 +673,27 @@ class Queue:
         if fs.get("stage") not in (None, "init", "plain-tests", "audit") or "base_checked" in fs:
             return False
         rev = fs.get("start_sha") or "HEAD"
-        return bool(self.tree(wt, rev)) and self.tree(wt, rev) in (self.st.get("verified_trees") or [])
+        known = self.st.get("verified_trees") or []
+        tree = self.tree(wt, rev)
+        if not tree:
+            return False
+        if tree in known:
+            return True
+        # a clean powerpuff merge of trees whose gates were green (the integration tip + a done unit) is not checked
+        # again: the unit's own full check and the final contour still run on top of it
+        if self.cfg.get("base_check") == "strict":
+            return False
+        log = git(wt, "log", "-1", "--format=%P%x00%s", rev).stdout.strip().split("\0")
+        parents = log[0].split() if log and log[0] else []
+        if len(parents) < 2 or len(log) < 2 or not log[1].startswith("powerpuff: merge "):
+            return False
+        if not all(self.tree(wt, p) in known for p in parents):
+            return False
+        with self.lock:
+            known = self.st.setdefault("verified_trees", [])
+            if tree not in known:
+                known.append(tree)
+        return True
 
     def note_verified(self, wt: Path) -> None:
         fs = self.read_forge_state(wt)

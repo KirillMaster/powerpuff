@@ -16,6 +16,8 @@ The profile lives in the project repository and is approved by a human. The core
 | `allow_suppressions` | list of `{rule, file, pattern}` | permitted warning suppressions | `gate_guard` |
 | `languages` | map | own row of the language table (ext, test_file, skip, suppression, test_decl); without PyYAML only in `powerpuff.gates.json` | `gate_guard` |
 | `test_gates` | list of ids | which gates check "red on base"; without the key — ids containing `test` | `forge_run` |
+| `inner_loop` | string | fast check build/fix sessions run once before finishing (default: the test gates; `off` = the session runs every gate) | `forge_run` |
+| `focus_loop` | string | test run narrowed to the unit's frozen acceptance tests: the sessions iterate on it, red-on-base runs it instead of the test gates (green = falls back to the test gates). `{tests}` = quoted frozen test files, `{test_classes}` = `;`-joined C# class names. Default: derived from `inner_loop` / test gates / `commands.tests` (`dotnet test` gets `--filter-class` on xUnit v3 MTP, else `--filter FullyQualifiedName~`; pytest/vitest/jest get the files); `off` disables | `forge_run` |
 | `test_infra` | list of globs | manifests the test writer may change | `forge_run` |
 | `advisor` | string | Claude Code advisor model (`fable` / `opus` / `sonnet` / full id; `off`) for plain build and fix sessions, passed as `--settings` `advisorModel`; pair it with a cheaper `model_build` / `model_fix`. Without the key: user env `POWERPUFF_ADVISOR` | `forge_run` |
 | `model_tests` | string | model of the plain test-writing turns (`--model-tests`); default: the main model | `forge_run` |
@@ -117,7 +119,7 @@ gates:
 commands:
   gradle-help: '.\gradlew.bat --no-daemon -q help'
   duplication: 'python "{plugin}/scripts/diff_gates.py" duplication --base {base} --max-new 0'
-  size: 'python "{plugin}/scripts/diff_gates.py" size --base {base} --max-lines 400 --exclude "quality-report*.json" --exclude powerpuff.yaml --exclude ".powerpuff-*"'
+  size: 'python "{plugin}/scripts/diff_gates.py" size --base {base} --max-lines 800 --exclude "quality-report*.json" --exclude powerpuff.yaml --exclude ".powerpuff-*"'
   complexity: 'lizard -l kotlin --csv -x "*/build/*" . > "{root}/.powerpuff-lizard.csv" && python "{plugin}/scripts/diff_gates.py" complexity --base {base} --report "{root}/.powerpuff-lizard.csv" --max 15'
   assemble: '.\gradlew.bat --no-daemon assembleDebug'
 protected: ['build.gradle.kts', '*/build.gradle.kts', 'settings.gradle.kts', 'gradle.properties', 'gradle/**', '.editorconfig', '.github/workflows/**']
