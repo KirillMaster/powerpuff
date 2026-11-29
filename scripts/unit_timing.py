@@ -21,8 +21,28 @@ for r in runs:
             elif msg.startswith('tests: red'): label='red->build start'
             elif msg.startswith('check:'): label='after check'
             else: label='misc:'+msg[:25]
-    s=json.load(open(os.path.join(r,'summary.json'),encoding='utf-8'))
-    us=s['units'];wall.append((os.path.basename(r),s.get('elapsed_min'),len(us),round(sum(u.get('minutes') or 0 for u in us)),s['cost'].get('total_usd')))
+    idle=0.0;since={}
+    ev_path=os.path.join(r,'devpool-events.jsonl')
+    if os.path.exists(ev_path):
+        for line in open(ev_path,encoding='utf-8'):
+            try: e=json.loads(line)
+            except ValueError: continue
+            t=datetime.fromisoformat(e['at'])
+            if e.get('kind')=='waiting': since.setdefault(e.get('job'),t)
+            elif e.get('kind')=='placed' and e.get('job') in since: idle+=(t-since.pop(e['job'])).total_seconds()
+    sp=os.path.join(r,'summary.json')
+    if os.path.exists(sp):
+        s=json.load(open(sp,encoding='utf-8'))
+        us=s['units'];el=s.get('elapsed_min');busy=sum(u.get('minutes') or 0 for u in us);usd=s['cost'].get('total_usd')
+    else:
+        s=json.load(open(os.path.join(r,'state.json'),encoding='utf-8'))
+        us=[v for v in s['units'].values() if v.get('finished')]
+        el=round(s.get('elapsed_s',0)/60,1);busy=sum(v.get('seconds',0) for v in us)/60
+        usd=round(sum((v.get('cost') or {}).get('total_usd',0) for v in us),2)
+    wall.append((os.path.basename(r),el,len(us),round(busy),usd,round(idle/60)))
 print('logs',n)
 for k,v in sorted(tot.items(),key=lambda x:-x[1])[:14]: print(f'{v/60/n:6.1f} min/unit  {v/sum(tot.values())*100:4.0f}%  {k}')
-for w in wall: print(w)
+for name,el,cnt,busy,usd,idle in wall:
+    par=busy/el if el else 0;par2=busy/(el-idle) if el and el>idle else 0
+    print(f'{name}: elapsed {el} min, units {cnt}, {busy/max(cnt,1):.1f} min/unit, parallelism {par:.2f} '
+          f'(without {idle} min host wait {par2:.2f}), ${usd}')
