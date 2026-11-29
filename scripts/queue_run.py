@@ -805,6 +805,11 @@ class Queue:
                 self.say(f"{uid} {v['status']}: {v['reason']}")
                 self.save()
                 return "ok"
+            if rc == 3 and forge_run.AUTH_PAUSE in out:  # retrying cannot help: stop, the human signs in again
+                v["reason"] = "claude login expired on this host (run `claude auth login`)"
+                self.say(f"{uid} {v['reason']}, stopping")
+                self.save()
+                return "rate"
             if rc == 3 and forge_run.API_PAUSE in out:
                 wait = None if self.a.no_wait else self.outage.next_wait(self.remaining_s())
                 if wait is None:

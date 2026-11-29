@@ -406,6 +406,15 @@ class RateLimited(Exception):
         self.text = text
 
 
+AUTH_PAUSE = "FORGE: paused (claude login expired)"
+AUTH_FAIL = re.compile(r"Failed to authenticate|claude auth login|OAuth token has expired|Invalid API key|"
+                       r"authentication_error", re.IGNORECASE)
+
+
+class AuthExpired(Exception):
+    """The `claude` login of this host expired: no retry helps until a human signs in again (`claude auth login`)."""
+
+
 class ApiUnreachable(Exception):
     """A session that ended on a transport/server error of the API: no model work was done, the code is not judged."""
 
@@ -596,6 +605,8 @@ class Run:
             raise RateLimited(f"{text}\n" + "\n".join(tail) + f"\nrate limit rejected, resets |{limited}")
         if kind == "rate":
             raise RateLimited(text + "\n" + "\n".join(tail))
+        if AUTH_FAIL.search(text + "\n" + "\n".join(tail) + "\n" + str(api_msg or "")):
+            raise AuthExpired(text + "\n" + "\n".join(tail))
         if kind == "api":
             raise ApiUnreachable(text + "\n" + "\n".join(tail))
         self.outage.healthy()
@@ -630,6 +641,19 @@ class Run:
                 if not resume and "inspect the tree" not in prompt:
                     prompt += "\n\nA previous attempt was interrupted; inspect the tree and continue."
                 continue  # a rate limit does not consume a try
+            except AuthExpired as e:
+                msg = " ".join(str(e).split())[-300:]
+                self.log(f"{stage}: claude login expired on this host, pausing (run `claude auth login`)")
+                self.log(AUTH_PAUSE)
+                (self.forge / "REPORT.md").write_text(
+                    "# FORGE REPORT - PAUSED (claude login expired)\n\nThe `claude` CLI on this host is signed out; "
+                    "run `claude auth login` (or set CLAUDE_CODE_OAUTH_TOKEN) and rerun: the run continues at stage "
+                    f"`{self.state['stage']}`. Not a verdict about the code.\n\n- last error: {msg}\n", encoding="utf-8")
+                self.emit_result(f"report: .forge/REPORT.md\n{AUTH_PAUSE}\nauth error: {msg}", is_error=True,
+                                 forge_outcome="paused-auth")
+                if not self.a.stream:
+                    print(AUTH_PAUSE, flush=True)
+                raise SystemExit(3) from None
             except ApiUnreachable as e:
                 self.api_wait(stage, e.text)
                 continue  # an API outage does not consume a try either

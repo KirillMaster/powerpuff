@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.12
+- forge/queue: an expired claude login ("Failed to authenticate ... claude auth login") pauses with FORGE: paused (claude login expired) and stops the unit instead of retrying it as API unreachable
+
 ## 0.3.11
 - queue base check: `base_check: merge` proves merges recursively - integration tips that landed back to back with no unit started in between (U12 then U2b in vetal 006) were never base-checked themselves, so the next unit (U3) ran a full 9.5-min base check on 0.3.10.
 

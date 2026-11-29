@@ -93,3 +93,11 @@ def test_back_to_back_merges_of_verified_trees_are_verified(tmp_path):
     assert mid in q.st["verified_trees"] and _git(r, "rev-parse", "HEAD^{tree}") in q.st["verified_trees"]
     q.st["verified_trees"] = trees[:3]
     assert not q.merge_verified(r, "HEAD", set(trees[:3]), 30)
+
+
+def test_expired_login_is_recognised():
+    import forge_run
+    msg = ("Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` "
+           "to sign in again")
+    assert forge_run.AUTH_FAIL.search(msg)
+    assert not forge_run.AUTH_FAIL.search("API Error: 529 overloaded")
