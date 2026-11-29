@@ -59,7 +59,7 @@ after merges. Full-run measurement: 006 on 0.3.9 (restarted 04:53 with the 20-un
 Per-unit target ≤45 min: met. Parallelism ≥2.5: not met. It was dragged down by the laptop's claude login expiring at 11:44, so only one host ran from then on (fixed in 0.3.12), and by the chain tail U14-U15 → U16-18 → U19-21.
 Final numbers: `unit_timing.py <run>` once summary.json exists.
 
-## Final measurement, run 006 (summary.json, QUEUE: partial: 19 merged, 1 failed)
+## Final measurement, run 006 (QUEUE: done 17:04 after U19-U21 was fixed by hand and rerun; final tests-full green; merged into 003-wazzup-channel da2ca2f)
 
 | | 0.3.8 baseline 005 / 003 | 006 (0.3.9–0.3.12) | change |
 |---|---|---|---|
@@ -68,7 +68,7 @@ Final numbers: `unit_timing.py <run>` once summary.json exists.
 | tests session | 14.1 | 8.6 | −39% |
 | gates after build | 12.9 | 10.1 | −22% |
 | base check | 5.3 | 4.9 | −8% |
-| wall | 605 / 1097 min | 736 min, of which ~200 min units waited for a host | — |
+| wall | 605 / 1097 min | 739 min, of which ~200 min units waited for a host | — |
 | parallelism | 1.85 / 2.0 | 1.14 overall; ~1.56 without idle; 1.98 in 05:45–10:31 | not met |
 | cost | $59 / $113 | $53.4 for 20 units | — |
 | units / critical chain | — | 26 → 20 / 11 → 6 | — |
@@ -86,3 +86,5 @@ Next steps:
 - [ ] host-waiting time must not consume the queue budget;
 - [ ] merge_chains must respect the size gate (U19-U21 also failed size);
 - [ ] gates after build on the laptop are still 10 min/unit.
+
+Hand fixes during the run: U4, U11, U19-U21 (one each). Idle according to the vetal session: ~1 h with no PC capacity, ~3 h U16-18 waiting for the laptop login, ~0.5 h plugin restarts.
