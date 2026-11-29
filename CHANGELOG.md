@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.11
+- queue base check: `base_check: merge` proves merges recursively - integration tips that landed back to back with no unit started in between (U12 then U2b in vetal 006) were never base-checked themselves, so the next unit (U3) ran a full 9.5-min base check on 0.3.10.
+
 ## 0.3.10
 - queue rate slots: `allowed_warning` no longer forces 1 slot by itself; the window `utilization` decides (>=90 % -> 1, >=75 % -> N/2), a warning without a load figure halves the slots. A seven-day warning at 64 % held vetal 006 on 0.3.9 to one unit at a time for days.
 

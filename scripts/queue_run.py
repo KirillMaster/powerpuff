@@ -687,16 +687,27 @@ class Queue:
         # again: the unit's own full check and the final contour still run on top of it
         if self.cfg.get("base_check") == "strict":
             return False
+        return self.merge_verified(wt, rev, set(known), 30)
+
+    def merge_verified(self, wt: Path, rev: str, known: set[str], depth: int) -> bool:
+        """`rev` is a verified tree, or a powerpuff merge whose parents are (recursively: merges that landed back to back
+        with no unit started in between are never base-checked themselves). Newly proven trees are remembered."""
+        tree = self.tree(wt, rev)
+        if tree in known:
+            return True
+        if depth <= 0:
+            return False
         log = git(wt, "log", "-1", "--format=%P%x00%s", rev).stdout.strip().split("\0")
         parents = log[0].split() if log and log[0] else []
         if len(parents) < 2 or len(log) < 2 or not log[1].startswith("powerpuff: merge "):
             return False
-        if not all(self.tree(wt, p) in known for p in parents):
+        if not all(self.merge_verified(wt, p, known, depth - 1) for p in parents):
             return False
+        known.add(tree)
         with self.lock:
-            known = self.st.setdefault("verified_trees", [])
-            if tree not in known:
-                known.append(tree)
+            trees = self.st.setdefault("verified_trees", [])
+            if tree not in trees:
+                trees.append(tree)
         return True
 
     def note_verified(self, wt: Path) -> None:

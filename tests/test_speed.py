@@ -57,3 +57,39 @@ def test_focus_command_vstest_pytest_and_custom(tmp_path):
     assert forge_check.focus_command("python scripts/cov.py", tmp_path, ["tests/test_a.py"]) is None
     assert forge_check.focus_command("run {test_classes}", tmp_path, ["T.cs"]) == "run N.T"
     assert forge_check.focus_command("dotnet test --filter X", tmp_path, ["T.cs"]) is None
+
+
+def _git(cwd, *args):
+    import subprocess
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=cwd, check=True,
+                          capture_output=True, text=True).stdout.strip()
+
+
+def test_back_to_back_merges_of_verified_trees_are_verified(tmp_path):
+    import threading
+    import queue_run
+    r = tmp_path / "r"
+    r.mkdir()
+    _git(r, "init", "-q", "-b", "main")
+    (r / "a.txt").write_text("0")
+    _git(r, "add", "-A")
+    _git(r, "commit", "-qm", "base")
+    trees = [_git(r, "rev-parse", "HEAD^{tree}")]
+    names = ("u1", "u2", "u3")
+    for name in names:  # every unit starts from the same base, then they land back to back
+        _git(r, "checkout", "-qb", name, "main")
+        (r / f"{name}.txt").write_text(name)
+        _git(r, "add", "-A")
+        _git(r, "commit", "-qm", name)
+        trees.append(_git(r, "rev-parse", "HEAD^{tree}"))
+        _git(r, "checkout", "-q", "main")
+    for name in names:
+        _git(r, "merge", "--no-ff", "-qm", f"powerpuff: merge {name} (x)", name)
+    mid = _git(r, "rev-parse", "HEAD~1^{tree}")
+    assert mid not in trees and _git(r, "rev-parse", "HEAD^{tree}") not in trees
+    q = queue_run.Queue.__new__(queue_run.Queue)
+    q.st, q.cfg, q.lock = {"verified_trees": list(trees)}, {}, threading.Lock()
+    assert q.merge_verified(r, "HEAD", set(trees), 30)
+    assert mid in q.st["verified_trees"] and _git(r, "rev-parse", "HEAD^{tree}") in q.st["verified_trees"]
+    q.st["verified_trees"] = trees[:3]
+    assert not q.merge_verified(r, "HEAD", set(trees[:3]), 30)
