@@ -46,3 +46,15 @@ Bench 2026-11-29 (laptop, vetal 005 U9 tree 3ea4de1, warm build; 2 frozen test c
 | focus `dotnet test --solution ... --filter-class x2` (0.3.9 session iteration + red-on-base) | 20 |
 Expected per unit: build session ~6 iterations x (135-20) s = -11.5 min; red-on-base 5.1 -> ~0.5 min; base check 5.3 -> ~0
 after merges. Full-run measurement: 006 on 0.3.9 (restarted 04:53 with the 20-unit merged queue).
+
+## Interim measurement, 006 at 12:57 (17/20 units merged, from state.json)
+
+| | 0.3.8 baseline (005 / 003) | 006 (0.3.9–0.3.12) |
+|---|---|---|
+| min/unit | 93.5 / 85.4 | **39.8** (−55%) |
+| parallelism | 1.85 / 2.0 | 1.55 overall; 1.98 in the 0.3.10 window (05:45–10:31) |
+| units | — | 26 → 20 after chain merging, critical chain 11 → 6 |
+| $/unit | 59/? · 113/? | 40.2 for 17 units (2.4) |
+
+Per-unit target ≤45 min: met. Parallelism ≥2.5: not met. It was dragged down by the laptop's claude login expiring at 11:44, so only one host ran from then on (fixed in 0.3.12), and by the chain tail U14-U15 → U16-18 → U19-21.
+Final numbers: `unit_timing.py <run>` once summary.json exists.
