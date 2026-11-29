@@ -58,3 +58,31 @@ after merges. Full-run measurement: 006 on 0.3.9 (restarted 04:53 with the 20-un
 
 Per-unit target ≤45 min: met. Parallelism ≥2.5: not met. It was dragged down by the laptop's claude login expiring at 11:44, so only one host ran from then on (fixed in 0.3.12), and by the chain tail U14-U15 → U16-18 → U19-21.
 Final numbers: `unit_timing.py <run>` once summary.json exists.
+
+## Final measurement, run 006 (summary.json, QUEUE: partial: 19 merged, 1 failed)
+
+| | 0.3.8 baseline 005 / 003 | 006 (0.3.9–0.3.12) | change |
+|---|---|---|---|
+| min/unit | 93.5 / 85.4 | **41.9** (837 min / 20 units) | **−51…55%** |
+| build session, min/unit | 34.1 | 16.0 | −53% |
+| tests session | 14.1 | 8.6 | −39% |
+| gates after build | 12.9 | 10.1 | −22% |
+| base check | 5.3 | 4.9 | −8% |
+| wall | 605 / 1097 min | 736 min, of which ~200 min units waited for a host | — |
+| parallelism | 1.85 / 2.0 | 1.14 overall; ~1.56 without idle; 1.98 in 05:45–10:31 | not met |
+| cost | $59 / $113 | $53.4 for 20 units | — |
+| units / critical chain | — | 26 → 20 / 11 → 6 | — |
+
+Done criteria: ≤45 min/unit **met**; parallelism ≥2.5 **not met**.
+
+Why parallelism was not met:
+- the laptop's claude login expired at 11:44 and was renewed only around 16:00, so one host ran meanwhile (0.3.12 now pauses on this instead of a retry loop);
+- the PC had no RAM headroom (WSL, a game) and the queue waited 13:04–15:25;
+- the 6-link chain tail.
+
+Why U19-U21 failed: queue max_hours was 12 and the idle wait used it up, so forge got ~50 min.
+
+Next steps:
+- [ ] host-waiting time must not consume the queue budget;
+- [ ] merge_chains must respect the size gate (U19-U21 also failed size);
+- [ ] gates after build on the laptop are still 10 min/unit.
