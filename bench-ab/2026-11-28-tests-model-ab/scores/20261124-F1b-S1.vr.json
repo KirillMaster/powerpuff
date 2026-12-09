@@ -1,0 +1,15 @@
+{
+ "files": [
+  "frontend/app/admin/pages/designersAdmin.test.tsx"
+ ],
+ "valid_pass": 9,
+ "valid_fail": 1,
+ "valid_total": 10,
+ "valid_suitefail": 0,
+ "red_fail": 10,
+ "red_total": 10,
+ "cov_named": 2,
+ "cov_ids": 2,
+ "cov_missing": [],
+ "loc": 130
+}

@@ -1,0 +1,21 @@
+{
+ "name": "20261124-F4-S2",
+ "unit": "20261124-F4",
+ "arm": "S",
+ "k": 2,
+ "wt": "D:/Pet/bob-pipeline/bench-ab/wt/20261124-F4-S2",
+ "wall": 420.5,
+ "t1_cost": 0.5482,
+ "by_stage": {
+  "plain-tests": 0.4526,
+  "plain-tests-cover": 0.0956
+ },
+ "acc": [
+  "frontend/__tests__/interiorsGallery.test.tsx"
+ ],
+ "status": null,
+ "red_on_base": true,
+ "stage": "plain-build",
+ "rc": 0,
+ "tail": "etup: ok (0.0 s)\n22:30:14 plain-tests: session start (sonnet)\n22:32:49 plain-tests: session end ok=True cost=0.45 turns=2\n22:32:49 plain-tests-cover: session start (sonnet, resume)\n22:33:30 plain-tests-cover: session end ok=True cost=0.10 turns=2\n22:34:46 tests: red on base = True\nBENCH: turn1 done\n"
+}

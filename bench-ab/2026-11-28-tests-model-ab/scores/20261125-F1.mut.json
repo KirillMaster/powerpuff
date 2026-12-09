@@ -1,0 +1,192 @@
+[
+ {
+  "file": "frontend/app/admin/layout.tsx",
+  "line": 12,
+  "op": "\"/favicon.ico\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/layout.tsx",
+  "line": 13,
+  "op": "\"image/svg+xml\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/layout.tsx",
+  "line": 14,
+  "op": "\"image/png\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/layout.tsx",
+  "line": 15,
+  "op": "\"180x180\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/layout.tsx",
+  "line": 16,
+  "op": "\"manifest\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/layout.tsx",
+  "line": 20,
+  "op": "\"top-right\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/fonts.ts",
+  "line": 7,
+  "op": "'500'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/fonts.ts",
+  "line": 8,
+  "op": "'--font-serif'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/fonts.ts",
+  "line": 9,
+  "op": "'swap'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/fonts.ts",
+  "line": 12,
+  "op": "'400'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/fonts.ts",
+  "line": 13,
+  "op": "'--font-sans'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/fonts.ts",
+  "line": 14,
+  "op": "'swap'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/fonts.ts",
+  "line": 19,
+  "op": "'italic'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/fonts.ts",
+  "line": 20,
+  "op": "'normal'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/fonts.ts",
+  "line": 21,
+  "op": "'italic'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/fonts.ts",
+  "line": 24,
+  "op": "'Manrope-500'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/fonts.ts",
+  "line": 25,
+  "op": "'Manrope-600'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/fonts.ts",
+  "line": 35,
+  "op": "'woff2'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/fonts.ts",
+  "line": 42,
+  "op": "'bg-paper text-ink font-sans'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ }
+]

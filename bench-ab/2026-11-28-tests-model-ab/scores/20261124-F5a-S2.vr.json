@@ -1,0 +1,15 @@
+{
+ "files": [
+  "frontend/__tests__/designersFiles.test.tsx"
+ ],
+ "valid_pass": 5,
+ "valid_fail": 3,
+ "valid_total": 8,
+ "valid_suitefail": 0,
+ "red_fail": 1,
+ "red_total": 0,
+ "cov_named": 2,
+ "cov_ids": 2,
+ "cov_missing": [],
+ "loc": 103
+}

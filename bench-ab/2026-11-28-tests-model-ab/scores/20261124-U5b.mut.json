@@ -1,0 +1,242 @@
+[
+ {
+  "file": "frontend/components/quiz/QuizContactStep.tsx",
+  "line": 50,
+  "op": "\"name\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizContactStep.tsx",
+  "line": 58,
+  "op": "\"tel\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizContactStep.tsx",
+  "line": 60,
+  "op": "true->false",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizContactStep.tsx",
+  "line": 62,
+  "op": "'border-red-700'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizContactStep.tsx",
+  "line": 68,
+  "op": "&&->||",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizContactStep.tsx",
+  "line": 76,
+  "op": "\"submit\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizFlow.tsx",
+  "line": 23,
+  "op": "', contact: '->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizFlow.tsx",
+  "line": 24,
+  "op": "false->true",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizFlow.tsx",
+  "line": 25,
+  "op": "'idle'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizFlow.tsx",
+  "line": 26,
+  "op": "false->true",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizFlow.tsx",
+  "line": 49,
+  "op": "false->true",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizFlow.tsx",
+  "line": 60,
+  "op": "'sending'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizFlow.tsx",
+  "line": 66,
+  "op": "'success'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizFlow.tsx",
+  "line": 68,
+  "op": "'error'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizFlow.tsx",
+  "line": 70,
+  "op": "false->true",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizFlow.tsx",
+  "line": 74,
+  "op": "'success'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizFlow.tsx",
+  "line": 83,
+  "op": "===->!==",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizFlow.tsx",
+  "line": 84,
+  "op": "'error'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizFlow.tsx",
+  "line": 86,
+  "op": ">-><=",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizResult.tsx",
+  "line": 6,
+  "op": "'quiz'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizResult.tsx",
+  "line": 12,
+  "op": "\"noopener noreferrer\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizResult.tsx",
+  "line": 15,
+  "op": "&&->||",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/quiz/QuizResult.tsx",
+  "line": 16,
+  "op": "\"_blank\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/analytics.ts",
+  "line": 46,
+  "op": "'quiz_submit'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 1
+  }
+ }
+]

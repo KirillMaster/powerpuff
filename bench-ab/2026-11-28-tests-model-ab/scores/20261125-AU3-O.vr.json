@@ -1,0 +1,15 @@
+{
+ "files": [
+  "frontend/__tests__/adminPageContentTranslation.acceptance.test.tsx"
+ ],
+ "valid_pass": 3,
+ "valid_fail": 0,
+ "valid_total": 3,
+ "valid_suitefail": 0,
+ "red_fail": 3,
+ "red_total": 3,
+ "cov_named": 1,
+ "cov_ids": 1,
+ "cov_missing": [],
+ "loc": 117
+}

@@ -1,0 +1,15 @@
+{
+ "files": [
+  "frontend/__tests__/homeQuizBlocks.acceptance.test.tsx"
+ ],
+ "valid_pass": 21,
+ "valid_fail": 5,
+ "valid_total": 26,
+ "valid_suitefail": 0,
+ "red_fail": 26,
+ "red_total": 26,
+ "cov_named": 6,
+ "cov_ids": 6,
+ "cov_missing": [],
+ "loc": 310
+}

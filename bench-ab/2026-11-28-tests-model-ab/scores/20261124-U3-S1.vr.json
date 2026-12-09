@@ -1,0 +1,15 @@
+{
+ "files": [
+  "frontend/lib/quizTexts.test.ts"
+ ],
+ "valid_pass": 13,
+ "valid_fail": 1,
+ "valid_total": 14,
+ "valid_suitefail": 0,
+ "red_fail": 1,
+ "red_total": 0,
+ "cov_named": 5,
+ "cov_ids": 5,
+ "cov_missing": [],
+ "loc": 122
+}

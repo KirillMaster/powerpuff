@@ -1,0 +1,15 @@
+{
+ "files": [
+  "frontend/app/designers/designersBlocks.acceptance.test.tsx"
+ ],
+ "valid_pass": 18,
+ "valid_fail": 0,
+ "valid_total": 18,
+ "valid_suitefail": 0,
+ "red_fail": 17,
+ "red_total": 18,
+ "cov_named": 4,
+ "cov_ids": 4,
+ "cov_missing": [],
+ "loc": 326
+}

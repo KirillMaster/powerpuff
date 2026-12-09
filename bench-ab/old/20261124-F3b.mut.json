@@ -1,0 +1,112 @@
+[
+ {
+  "file": "frontend/app/designers/page.tsx",
+  "line": 16,
+  "op": "'why_photo_2'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1,
+   "O2": 1
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersFinal.tsx",
+  "line": 8,
+  "op": "'designers'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersFinal.tsx",
+  "line": 11,
+  "op": "'Telegram'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 1
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersFinal.tsx",
+  "line": 12,
+  "op": "'MAX'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 1
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersFinal.tsx",
+  "line": 28,
+  "op": "\"general\"->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1,
+   "O2": 1
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersFinal.tsx",
+  "line": 35,
+  "op": "\"_blank\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersFinal.tsx",
+  "line": 36,
+  "op": "\"noopener noreferrer\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersSelection.tsx",
+  "line": 33,
+  "op": "\"selection\"->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1,
+   "O2": 1
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersWhy.tsx",
+  "line": 26,
+  "op": "&&->||",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1,
+   "O2": 1
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersWhy.tsx",
+  "line": 34,
+  "op": "\"(min-width: 768px) 25vw, (min-width: 640px) 50vw, 100vw\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ }
+]

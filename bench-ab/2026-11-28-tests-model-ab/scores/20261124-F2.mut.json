@@ -1,0 +1,122 @@
+[
+ {
+  "file": "frontend/app/sitemap.ts",
+  "line": 83,
+  "op": "'monthly'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/LayoutContent.tsx",
+  "line": 9,
+  "op": "false->true",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/LayoutContent.tsx",
+  "line": 20,
+  "op": "&&->||",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/Navigation.tsx",
+  "line": 10,
+  "op": "false->true",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/navItems.ts",
+  "line": 17,
+  "op": "'/designers'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/navItems.ts",
+  "line": 20,
+  "op": "if (!->if (",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/navItems.ts",
+  "line": 21,
+  "op": "===->!==",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/components/navItems.ts",
+  "line": 22,
+  "op": "===->!==",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/designersPage.ts",
+  "line": 7,
+  "op": "===->!==",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/designersPage.ts",
+  "line": 15,
+  "op": "false->true",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/designersPage.ts",
+  "line": 17,
+  "op": "return isDesignersPublished(data?.items);->return undefined;",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/designersPage.ts",
+  "line": 19,
+  "op": "return false;->return undefined;",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ }
+]

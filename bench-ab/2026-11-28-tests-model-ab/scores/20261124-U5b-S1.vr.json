@@ -1,0 +1,15 @@
+{
+ "files": [
+  "frontend/components/quiz/QuizSubmit.test.tsx"
+ ],
+ "valid_pass": 0,
+ "valid_fail": 12,
+ "valid_total": 12,
+ "valid_suitefail": 0,
+ "red_fail": 12,
+ "red_total": 12,
+ "cov_named": 8,
+ "cov_ids": 8,
+ "cov_missing": [],
+ "loc": 219
+}

@@ -1,0 +1,20 @@
+{
+ "name": "20261124-F5a-S2",
+ "unit": "20261124-F5a",
+ "arm": "S",
+ "k": 2,
+ "wt": "D:/Pet/bob-pipeline/bench-ab/wt/20261124-F5a-S2",
+ "wall": 311.7,
+ "t1_cost": 0.3824,
+ "by_stage": {
+  "plain-tests": 0.3824
+ },
+ "acc": [
+  "frontend/__tests__/designersFiles.test.tsx"
+ ],
+ "status": null,
+ "red_on_base": true,
+ "stage": "plain-build",
+ "rc": 0,
+ "tail": "22:31:11 setup: ok (0.1 s)\n22:32:13 plain-tests: session start (sonnet)\n22:35:23 plain-tests: session end ok=True cost=0.38 turns=8\n22:36:22 tests: red on base = True\nBENCH: turn1 done\n"
+}

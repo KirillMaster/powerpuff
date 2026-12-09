@@ -1,0 +1,242 @@
+[
+ {
+  "file": "frontend/app/admin/pages/page.tsx",
+  "line": 33,
+  "op": "'true'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/page.tsx",
+  "line": 39,
+  "op": "&&->||",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 26,
+  "op": "'image'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 70,
+  "op": "'text'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 75,
+  "op": "'\u0417\u0430\u0433\u043e\u043b\u043e\u0432\u043e\u043a (H1)'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 76,
+  "op": "'textarea'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 78,
+  "op": "'hero_button'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 79,
+  "op": "'hero_photo'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 81,
+  "op": "'\u0418\u043d\u0442\u0435\u0440\u044c\u0435\u0440\u044b'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 87,
+  "op": "'steps_title'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 95,
+  "op": "'\u0417\u0430\u0433\u043e\u043b\u043e\u0432\u043e\u043a'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 102,
+  "op": "'\u041f\u043e\u0447\u0435\u043c\u0443'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 114,
+  "op": "'\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 115,
+  "op": "'\u041a\u043d\u043e\u043f\u043a\u0430'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 118,
+  "op": "'\u0417\u0430\u0433\u043e\u043b\u043e\u0432\u043e\u043a'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 125,
+  "op": "'\u041f\u043e\u0434\u043f\u0438\u0441\u044c \u043f\u043e\u043b\u044f \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u043e\u0432'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 127,
+  "op": "'form_consent_text'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 129,
+  "op": "'\u0422\u0435\u043a\u0441\u0442 \u043f\u043e\u0441\u043b\u0435 \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u0438'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 131,
+  "op": "'textarea'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 133,
+  "op": "'form_no_files_text'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 136,
+  "op": "'\u0417\u0430\u0433\u043e\u043b\u043e\u0432\u043e\u043a'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 142,
+  "op": "'seo_description'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 144,
+  "op": "'\u041f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u044f'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/pageFields.ts",
+  "line": 145,
+  "op": "'checkbox'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ }
+]

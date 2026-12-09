@@ -1,0 +1,20 @@
+{
+ "name": "20261125-AU3-S2",
+ "unit": "20261125-AU3",
+ "arm": "S",
+ "k": 2,
+ "wt": "D:/Pet/bob-pipeline/bench-ab/wt/20261125-AU3-S2",
+ "wall": 225.9,
+ "t1_cost": 0.2459,
+ "by_stage": {
+  "plain-tests": 0.2459
+ },
+ "acc": [
+  "frontend/app/admin/pages/pageTranslations.acceptance.test.tsx"
+ ],
+ "status": null,
+ "red_on_base": true,
+ "stage": "plain-build",
+ "rc": 0,
+ "tail": "22:53:44 setup: ok (0.0 s)\n22:54:53 plain-tests: session start (sonnet)\n22:56:41 plain-tests: session end ok=True cost=0.25 turns=2\n22:57:29 tests: red on base = True\nBENCH: turn1 done\n"
+}

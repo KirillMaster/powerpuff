@@ -1,0 +1,20 @@
+{
+ "name": "20261124-U7-O2",
+ "unit": "20261124-U7",
+ "arm": "O",
+ "k": 2,
+ "wt": "D:/Pet/bob-pipeline/bench-ab/wt/20261124-U7-O2",
+ "wall": 297.3,
+ "t1_cost": 0.9577,
+ "by_stage": {
+  "plain-tests": 0.9577
+ },
+ "acc": [
+  "frontend/__tests__/homeQuizBlocks.acceptance.test.tsx"
+ ],
+ "status": null,
+ "red_on_base": true,
+ "stage": "plain-build",
+ "rc": 0,
+ "tail": "23:01:37 setup: ok (0.0 s)\n23:02:26 plain-tests: session start (opus)\n23:05:52 plain-tests: session end ok=True cost=0.96 turns=2\n23:06:35 tests: red on base = True\nBENCH: turn1 done\n"
+}

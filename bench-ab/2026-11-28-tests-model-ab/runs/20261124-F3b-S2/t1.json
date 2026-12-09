@@ -1,0 +1,20 @@
+{
+ "name": "20261124-F3b-S2",
+ "unit": "20261124-F3b",
+ "arm": "S",
+ "k": 2,
+ "wt": "D:/Pet/bob-pipeline/bench-ab/wt/20261124-F3b-S2",
+ "wall": 398.8,
+ "t1_cost": 0.577,
+ "by_stage": {
+  "plain-tests": 0.577
+ },
+ "acc": [
+  "frontend/__tests__/designersBlocks.test.tsx"
+ ],
+ "status": null,
+ "red_on_base": true,
+ "stage": "plain-build",
+ "rc": 0,
+ "tail": "22:24:31 setup: ok (0.0 s)\n22:26:07 plain-tests: session start (sonnet)\n22:30:24 plain-tests: session end ok=True cost=0.58 turns=2\n22:31:10 tests: red on base = True\nBENCH: turn1 done\n"
+}

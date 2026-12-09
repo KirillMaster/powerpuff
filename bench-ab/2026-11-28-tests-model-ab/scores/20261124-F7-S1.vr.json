@@ -1,0 +1,15 @@
+{
+ "files": [
+  "frontend/__tests__/adminMessagesSource.test.tsx"
+ ],
+ "valid_pass": 10,
+ "valid_fail": 1,
+ "valid_total": 11,
+ "valid_suitefail": 0,
+ "red_fail": 11,
+ "red_total": 11,
+ "cov_named": 3,
+ "cov_ids": 3,
+ "cov_missing": [],
+ "loc": 192
+}

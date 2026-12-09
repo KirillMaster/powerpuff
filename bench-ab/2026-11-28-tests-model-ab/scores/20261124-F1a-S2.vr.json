@@ -1,0 +1,16 @@
+{
+ "files": [
+  "frontend/__tests__/designersPageKey.acceptance.test.ts",
+  "frontend/__tests__/designersTexts.test.ts"
+ ],
+ "valid_pass": 55,
+ "valid_fail": 6,
+ "valid_total": 61,
+ "valid_suitefail": 0,
+ "red_fail": 2,
+ "red_total": 1,
+ "cov_named": 3,
+ "cov_ids": 3,
+ "cov_missing": [],
+ "loc": 171
+}

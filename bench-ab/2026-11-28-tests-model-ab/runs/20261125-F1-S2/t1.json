@@ -1,0 +1,20 @@
+{
+ "name": "20261125-F1-S2",
+ "unit": "20261125-F1",
+ "arm": "S",
+ "k": 2,
+ "wt": "D:/Pet/bob-pipeline/bench-ab/wt/20261125-F1-S2",
+ "wall": 159.4,
+ "t1_cost": 0.2232,
+ "by_stage": {
+  "plain-tests": 0.2232
+ },
+ "acc": [
+  "frontend/__tests__/rootLayouts.fonts.acceptance.test.tsx"
+ ],
+ "status": null,
+ "red_on_base": true,
+ "stage": "plain-build",
+ "rc": 0,
+ "tail": "22:47:50 setup: ok (0.2 s)\n22:48:48 plain-tests: session start (sonnet)\n22:49:46 plain-tests: session end ok=True cost=0.22 turns=12\n22:50:29 tests: red on base = True\nBENCH: turn1 done\n"
+}

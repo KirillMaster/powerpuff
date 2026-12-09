@@ -1,0 +1,266 @@
+[
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 1,
+  "op": "'use client'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 26,
+  "op": "', roomType: '->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1,
+   "O2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 29,
+  "op": "'\u0417\u0430\u043f\u043e\u043b\u043d\u0438\u0442\u0435 alt \u2014 \u043e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0444\u043e\u0442\u043e'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 30,
+  "op": "'\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0444\u043e\u0442\u043e \u0438\u043d\u0442\u0435\u0440\u044c\u0435\u0440\u0430'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 40,
+  "op": "'create'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1,
+   "O2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 43,
+  "op": "false->true",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 55,
+  "op": "true->false",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 57,
+  "op": "===->!==",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 140,
+  "op": "false->true",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 175,
+  "op": "if (!->if (",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1,
+   "O2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 183,
+  "op": "if (!->if (",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1,
+   "O2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 186,
+  "op": "!==->===",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 227,
+  "op": "\"text-red-600\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 229,
+  "op": "&&->||",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 250,
+  "op": "\"\u0412\u0432\u0435\u0440\u0445\"->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1,
+   "O2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/interiors/page.tsx",
+  "line": 271,
+  "op": "'edit'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/interiorsAdminApi.ts",
+  "line": 24,
+  "op": "'LivingRoom'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/interiorsAdminApi.ts",
+  "line": 30,
+  "op": "'Other'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/interiorsAdminApi.ts",
+  "line": 38,
+  "op": "||->&&",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/interiorsAdminApi.ts",
+  "line": 43,
+  "op": "||->&&",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/interiorsAdminApi.ts",
+  "line": 53,
+  "op": "'image'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/interiorsAdminApi.ts",
+  "line": 62,
+  "op": "'artworkId'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1,
+   "O2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/interiorsAdminApi.ts",
+  "line": 77,
+  "op": "'/admin/interiors'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 0,
+   "O2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/interiorsAdminApi.ts",
+  "line": 79,
+  "op": "'/admin/interiors'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 1,
+   "O2": 0
+  }
+ }
+]

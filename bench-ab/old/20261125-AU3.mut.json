@@ -1,0 +1,242 @@
+[
+ {
+  "file": "frontend/app/admin/pages/page.tsx",
+  "line": 105,
+  "op": "return <>{children}</>;->return undefined;",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/page.tsx",
+  "line": 109,
+  "op": "===->!==",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/page.tsx",
+  "line": 211,
+  "op": "!==->===",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/page.tsx",
+  "line": 212,
+  "op": "\"PageContent\"->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/app/admin/pages/usePageContentEditor.ts",
+  "line": 113,
+  "op": "===->!==",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 12,
+  "op": "'/public/home'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 18,
+  "op": "'homeData'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 24,
+  "op": "'/public/gallery'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 34,
+  "op": "'galleryData'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 40,
+  "op": "'/public/about'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 49,
+  "op": "'aboutData'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 55,
+  "op": "'/public/privacy'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 70,
+  "op": "'/public/contacts'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 76,
+  "op": "'contactsData'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 82,
+  "op": "'/public/footer'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 88,
+  "op": "'footer'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 94,
+  "op": "'/public/videos'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 104,
+  "op": "'videosData'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 115,
+  "op": "'/public/reviews'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/hooks/useApi.ts",
+  "line": 120,
+  "op": "'/public/how-to-buy'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/artworkSlug.ts",
+  "line": 40,
+  "op": "return `${slugifyTitle(title)}-${id}`;->return undefined;",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/blogApi.ts",
+  "line": 32,
+  "op": "return getPublic<BlogPublicPost>(`/${encodeURIComponent(slug)}`);->return undefined;",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/blogApi.ts",
+  "line": 36,
+  "op": "return (await getPublic<BlogPublicCategory[]>('/categories')) ?? [];->return undefined;",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/designersApi.ts",
+  "line": 32,
+  "op": "'GET'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 1,
+   "S2": 1
+  }
+ }
+]

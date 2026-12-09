@@ -1,0 +1,7 @@
+22:59:29 setup: ok (0.0 s)
+23:00:23 plain-tests: session start (opus)
+23:04:34 plain-tests: session end ok=True cost=1.13 turns=2
+23:05:34 tests: red on base = True
+BENCH: turn1 done
+
+---

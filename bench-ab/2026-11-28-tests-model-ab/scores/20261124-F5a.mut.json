@@ -1,0 +1,142 @@
+[
+ {
+  "file": "frontend/components/designers/DesignersFilePicker.tsx",
+  "line": 1,
+  "op": "'use client'->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersFilePicker.tsx",
+  "line": 20,
+  "op": "===->!==",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersFilePicker.tsx",
+  "line": 28,
+  "op": "!==->===",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersFilePicker.tsx",
+  "line": 38,
+  "op": "\"file\"->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersFilePicker.tsx",
+  "line": 49,
+  "op": "\"button\"->\"__mut__\"",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersFilePicker.tsx",
+  "line": 59,
+  "op": ".length > 0->.length === 0",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/components/designers/DesignersFilePicker.tsx",
+  "line": 64,
+  "op": "\"designers-file-rejected\"->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/designersFiles.ts",
+  "line": 3,
+  "op": "'heic'->\"__mut__\"",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/designersFiles.ts",
+  "line": 20,
+  "op": "||->&&",
+  "k": {
+   "O": 0,
+   "S1": 0,
+   "S2": 0
+  }
+ },
+ {
+  "file": "frontend/lib/designersFiles.ts",
+  "line": 22,
+  "op": "return (ALLOWED_EXTENSIONS as readonly string[]).includes(ext);->return undefined;",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/designersFiles.ts",
+  "line": 26,
+  "op": "if (!->if (",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/designersFiles.ts",
+  "line": 27,
+  "op": ">-><=",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/designersFiles.ts",
+  "line": 28,
+  "op": "return 'count';->return undefined;",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ },
+ {
+  "file": "frontend/lib/designersFiles.ts",
+  "line": 43,
+  "op": "return { accepted, rejected };->return undefined;",
+  "k": {
+   "O": 1,
+   "S1": 1,
+   "S2": 1
+  }
+ }
+]

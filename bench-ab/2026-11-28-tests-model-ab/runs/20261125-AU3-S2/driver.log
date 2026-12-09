@@ -1,0 +1,7 @@
+22:53:44 setup: ok (0.0 s)
+22:54:53 plain-tests: session start (sonnet)
+22:56:41 plain-tests: session end ok=True cost=0.25 turns=2
+22:57:29 tests: red on base = True
+BENCH: turn1 done
+
+---

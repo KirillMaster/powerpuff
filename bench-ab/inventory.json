@@ -1,0 +1,2912 @@
+[
+ {
+  "repo": "D:/Pet/Lineage2 server",
+  "run": "2026-11-27-9b",
+  "unit": "U2",
+  "base": "6855f86d4324a8f8b0ed2341a19a087d59183784",
+  "tip": "2099b6fd150c5403462713d0511176221d7a2a65",
+  "merge": "7aef0f4af021bd6ea51f561d903e7a516a2584bc",
+  "cost": 3.968,
+  "secs": 6152.1,
+  "spec": "D:/Pet/Lineage2 server/.powerpuff/runs/2026-11-27-9b/forge/U2/spec.md",
+  "req": true,
+  "acc": [
+   "tests/Core/Geo.Map.Tests/HierarchicalPathFinderTests.cs"
+  ],
+  "changed": 6,
+  "nloc": "6 files changed, 507 insertions(+), 4 deletions(-)",
+  "finished": "2026-11-27T21:44:34+07:00"
+ },
+ {
+  "repo": "D:/Pet/Lineage2 server",
+  "run": "2026-11-27-9b",
+  "unit": "U4",
+  "base": "7aef0f4af021bd6ea51f561d903e7a516a2584bc",
+  "tip": "5829d7a66e4437e8b4f79a6bc885a44d7708c8e7",
+  "merge": "5a3d7832bfeecb2ccbc40a6347d45141b81bea3c",
+  "cost": 3.8373,
+  "secs": 2151.4,
+  "spec": "D:/Pet/Lineage2 server/.powerpuff/runs/2026-11-27-9b/forge/U4/spec.md",
+  "req": true,
+  "acc": [
+   "tests/Arch/PathPoolDoorFixtures.cs",
+   "tests/Arch/PathPoolDoorTests.cs"
+  ],
+  "changed": 9,
+  "nloc": "9 files changed, 477 insertions(+), 26 deletions(-)",
+  "finished": "2026-11-27T22:20:33+07:00"
+ },
+ {
+  "repo": "D:/Pet/Lineage2 server",
+  "run": "2026-11-27-9b",
+  "unit": "U5",
+  "base": "5a3d7832bfeecb2ccbc40a6347d45141b81bea3c",
+  "tip": "51c4e8e717b49be5fa5cbff9442145d570c79004",
+  "merge": "c825f04e083895017e13e550a46b8b5b70dece60",
+  "cost": 8.6026,
+  "secs": 4097.3,
+  "spec": "D:/Pet/Lineage2 server/.powerpuff/runs/2026-11-27-9b/forge/U5/spec.md",
+  "req": true,
+  "acc": [
+   "tests/Arch/PathCacheTests.cs"
+  ],
+  "changed": 10,
+  "nloc": "10 files changed, 746 insertions(+), 11 deletions(-)",
+  "finished": "2026-11-27T23:28:57+07:00"
+ },
+ {
+  "repo": "D:/Pet/Lineage2 server",
+  "run": "2026-11-27-9b",
+  "unit": "U6",
+  "base": "c825f04e083895017e13e550a46b8b5b70dece60",
+  "tip": "14466dc8e593f7ca4f9a80efae3a7d358cc53cac",
+  "merge": "2ee5ef2be0e22ecbbfbfb1ecfa8bc2c5b25e6f1d",
+  "cost": 3.8297,
+  "secs": 7955.8,
+  "spec": "D:/Pet/Lineage2 server/.powerpuff/runs/2026-11-27-9b/forge/U6/spec.md",
+  "req": true,
+  "acc": [
+   "tests/Arch/PathPoolSlaTests.cs"
+  ],
+  "changed": 5,
+  "nloc": "5 files changed, 411 insertions(+), 24 deletions(-)",
+  "finished": "2026-11-28T02:45:54+07:00"
+ },
+ {
+  "repo": "D:/Pet/Lineage2 server",
+  "run": "2026-11-27-9b",
+  "unit": "U9",
+  "base": "c34655720eca97bc16b0a357fd4e3b38d74bccc6",
+  "tip": "f6e84b7d992bb27dd921862a4fc86131a220f15b",
+  "merge": "cc02db95932d9e446cecc7767f0537c6df55fcde",
+  "cost": 3.0274,
+  "secs": 2142.6,
+  "spec": "D:/Pet/Lineage2 server/.powerpuff/runs/2026-11-27-9b/forge/U9/spec.md",
+  "req": true,
+  "acc": [
+   "tests/Core/Persistence.Formats.Tests/Checkpoint/CheckpointMapVersionAcceptanceTests.cs",
+   "tests/Core/Persistence.Formats.Tests/Fixtures/checkpoint-v1.bin"
+  ],
+  "changed": 13,
+  "nloc": "13 files changed, 383 insertions(+), 17 deletions(-)",
+  "finished": "2026-11-27T16:06:45+07:00"
+ },
+ {
+  "repo": "D:/Pet/Lineage2 server",
+  "run": "2026-11-27-9b",
+  "unit": "U10",
+  "base": "cc02db95932d9e446cecc7767f0537c6df55fcde",
+  "tip": "c3d2260cbdba7fd0616ee5cb24af6e9f4c4774c1",
+  "merge": "f495a089fdc36e339a58f74054578454ce1c4567",
+  "cost": 4.1592,
+  "secs": 9667.8,
+  "spec": "D:/Pet/Lineage2 server/.powerpuff/runs/2026-11-27-9b/forge/U10/spec.md",
+  "req": true,
+  "acc": [
+   "tests/Core/World.Simulation.Tests/PathRerequestTests.cs"
+  ],
+  "changed": 8,
+  "nloc": "8 files changed, 331 insertions(+), 16 deletions(-)",
+  "finished": "2026-11-27T18:48:04+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-018-quiz-home-copy",
+  "unit": "U1",
+  "base": "89663cb1e8a507a25f0cd4c16ba9f5d82312313e",
+  "tip": "8693cfae89bba713858837e0bca701ee313ba278",
+  "merge": "d991ca4cd23f480bfe1e860a1b5e9176b5e2a130",
+  "cost": 1.2103,
+  "secs": 815.5,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-018-quiz-home-copy/forge/U1/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/PublicQuizPageContentTests.cs"
+  ],
+  "changed": 2,
+  "nloc": "2 files changed, 167 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-24T17:41:35+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-018-quiz-home-copy",
+  "unit": "U2",
+  "base": "d991ca4cd23f480bfe1e860a1b5e9176b5e2a130",
+  "tip": "abe4baa0b1e2def42af0ef1abce394a4e13af3a8",
+  "merge": "7da91671a3a018cd1875b25e9e966165be55db3d",
+  "cost": 1.0404,
+  "secs": 444.5,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-018-quiz-home-copy/forge/U2/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/app/admin/pages/pageSections.test.tsx"
+  ],
+  "changed": 3,
+  "nloc": "3 files changed, 179 insertions(+), 23 deletions(-)",
+  "finished": "2026-11-24T17:49:07+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-018-quiz-home-copy",
+  "unit": "U3",
+  "base": "7da91671a3a018cd1875b25e9e966165be55db3d",
+  "tip": "97fab115f8eb66df79eaa91ad25eb56746850c87",
+  "merge": "4678701fbe4e6bc9c20f65147fdcb964af505eed",
+  "cost": 1.7399,
+  "secs": 666.9,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-018-quiz-home-copy/forge/U3/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/quizPageKey.acceptance.test.ts",
+   "frontend/__tests__/quizTexts.acceptance.test.ts"
+  ],
+  "changed": 5,
+  "nloc": "5 files changed, 399 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-24T18:00:26+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-018-quiz-home-copy",
+  "unit": "U4",
+  "base": "4678701fbe4e6bc9c20f65147fdcb964af505eed",
+  "tip": "d834ed1b67a7ba8bc65079ab5b16e56c377ec7bf",
+  "merge": "d251f2f7a9adcdc20f56d5ed1f9d6082e71ff0c2",
+  "cost": 1.4908,
+  "secs": 782.9,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-018-quiz-home-copy/forge/U4/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/app/admin/pages/quizAdmin.acceptance.test.tsx"
+  ],
+  "changed": 3,
+  "nloc": "3 files changed, 283 insertions(+)",
+  "finished": "2026-11-24T18:13:37+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-018-quiz-home-copy",
+  "unit": "U5a",
+  "base": "d251f2f7a9adcdc20f56d5ed1f9d6082e71ff0c2",
+  "tip": "b98e019ce454b6abda84f18360abc9e5b12dda3d",
+  "merge": "c02cc6f98295ee0b9562cf62234953f174bce8f2",
+  "cost": 1.6767,
+  "secs": 930.6,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-018-quiz-home-copy/forge/U5a/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/app/podbor/page.test.tsx",
+   "frontend/components/quiz/QuizFlow.test.tsx"
+  ],
+  "changed": 5,
+  "nloc": "5 files changed, 371 insertions(+)",
+  "finished": "2026-11-24T18:29:18+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-018-quiz-home-copy",
+  "unit": "U5b",
+  "base": "c02cc6f98295ee0b9562cf62234953f174bce8f2",
+  "tip": "8e6f3bc67921d295c16d7793f624958ae11db446",
+  "merge": "81b7a447e93dec234319084147034348b46073cb",
+  "cost": 1.7559,
+  "secs": 563.0,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-018-quiz-home-copy/forge/U5b/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/components/quiz/QuizSubmit.test.tsx"
+  ],
+  "changed": 5,
+  "nloc": "5 files changed, 450 insertions(+), 9 deletions(-)",
+  "finished": "2026-11-24T18:38:54+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-018-quiz-home-copy",
+  "unit": "U5c",
+  "base": "81b7a447e93dec234319084147034348b46073cb",
+  "tip": "5f0d05005ee18356eea45b54841e6d8665687eec",
+  "merge": "10a053d45766bf5bd77d0b8af8f2d5a3b97c4bba",
+  "cost": 1.1568,
+  "secs": 451.0,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-018-quiz-home-copy/forge/U5c/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/app/sitemap.podbor.test.ts",
+   "frontend/e2e/quiz.spec.ts"
+  ],
+  "changed": 4,
+  "nloc": "4 files changed, 146 insertions(+)",
+  "finished": "2026-11-24T18:46:32+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-018-quiz-home-copy",
+  "unit": "U6",
+  "base": "10a053d45766bf5bd77d0b8af8f2d5a3b97c4bba",
+  "tip": "2ea2f3d76d63859fbd0bae375d52127e4290df54",
+  "merge": "6d3aabcf473996d8537d64d62bf25939a28e6096",
+  "cost": 2.6327,
+  "secs": 2144.3,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-018-quiz-home-copy/forge/U6/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/homeTexts.acceptance.test.tsx"
+  ],
+  "changed": 8,
+  "nloc": "8 files changed, 395 insertions(+), 26 deletions(-)",
+  "finished": "2026-11-24T19:22:41+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-018-quiz-home-copy",
+  "unit": "U7",
+  "base": "6d3aabcf473996d8537d64d62bf25939a28e6096",
+  "tip": "7b6cb8bdda5e01d5685843194d467cfa87a01b89",
+  "merge": "38f88f7d68c9d3ace9114d0e001aaf1be95ecd9f",
+  "cost": 2.7926,
+  "secs": 886.5,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-018-quiz-home-copy/forge/U7/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/homeQuizBlocks.acceptance.test.tsx"
+  ],
+  "changed": 11,
+  "nloc": "11 files changed, 618 insertions(+), 17 deletions(-)",
+  "finished": "2026-11-24T19:37:34+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "B1",
+  "base": "28e0be956d45e74de26478b3268534869e8a31a0",
+  "tip": "07997abf08941f277c4e51f777a252d8f80049ca",
+  "merge": "e63e2c76d85a3911c319f84c4544fb565c3ae3fe",
+  "cost": 2.8228,
+  "secs": 1415.7,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/B1/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/InteriorsPublicEndpointTests.cs"
+  ],
+  "changed": 9,
+  "nloc": "9 files changed, 1423 insertions(+)",
+  "finished": "2026-11-24T20:36:15+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "B2",
+  "base": "e63e2c76d85a3911c319f84c4544fb565c3ae3fe",
+  "tip": "68397ce50b32fe1ddc1de40752df21e0082b09e2",
+  "merge": "48d23db853a841a132c42149c1a251917efe64f4",
+  "cost": 3.0623,
+  "secs": 1860.1,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/B2/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/InteriorsAdminAcceptanceTests.cs"
+  ],
+  "changed": 5,
+  "nloc": "5 files changed, 915 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-24T21:07:35+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "B3a",
+  "base": "48d23db853a841a132c42149c1a251917efe64f4",
+  "tip": "509cd535c0ef9d25b3f460c96cc592964615fa90",
+  "merge": "31d169e98f5f0cd86a4214b7566afae110a2a6f7",
+  "cost": 2.0127,
+  "secs": 841.4,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/B3a/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/ContactMessageSourceTests.cs"
+  ],
+  "changed": 8,
+  "nloc": "8 files changed, 1490 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-24T21:21:45+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "B3b",
+  "base": "31d169e98f5f0cd86a4214b7566afae110a2a6f7",
+  "tip": "ff583a7fb89a4930604f8569bee8c1172b0bb847",
+  "merge": "1c609b47b474dd9591b56f6fceb43d9bd28681fe",
+  "cost": 1.6729,
+  "secs": 607.2,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/B3b/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/AdminMessagesSourceFilterAcceptanceTests.cs"
+  ],
+  "changed": 4,
+  "nloc": "4 files changed, 432 insertions(+), 6 deletions(-)",
+  "finished": "2026-11-24T21:32:00+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "B4",
+  "base": "1c609b47b474dd9591b56f6fceb43d9bd28681fe",
+  "tip": "c94073cc9310dd94006c49d054e68b8917298589",
+  "merge": "f49294cdb8ec477bc4c38eb658d7c2acc84550e8",
+  "cost": 2.1659,
+  "secs": 691.1,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/B4/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/PrivateAttachmentStorageAcceptanceTests.cs"
+  ],
+  "changed": 8,
+  "nloc": "8 files changed, 598 insertions(+)",
+  "finished": "2026-11-24T21:43:42+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "B5",
+  "base": "f49294cdb8ec477bc4c38eb658d7c2acc84550e8",
+  "tip": "bc574968cdff33a7c486d9c9b21b0a814c00483b",
+  "merge": "c17b567e1487043e8fcacdf80c3c7942d3d28582",
+  "cost": 2.2234,
+  "secs": 714.6,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/B5/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/AttachmentLinksAcceptanceTests.cs"
+  ],
+  "changed": 7,
+  "nloc": "7 files changed, 679 insertions(+)",
+  "finished": "2026-11-24T21:55:46+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "B6a",
+  "base": "c17b567e1487043e8fcacdf80c3c7942d3d28582",
+  "tip": "028a56c76ffe00bbaa7f365c87b43c7010913a76",
+  "merge": "090df696ca0ca3c3cddf0e0b6c40406dac3ad7c3",
+  "cost": 1.3782,
+  "secs": 486.5,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/B6a/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/AttachmentFileValidatorAcceptanceTests.cs"
+  ],
+  "changed": 3,
+  "nloc": "3 files changed, 438 insertions(+)",
+  "finished": "2026-11-24T22:04:00+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "B6b",
+  "base": "090df696ca0ca3c3cddf0e0b6c40406dac3ad7c3",
+  "tip": "0ab39cae746aad96175c04fddc2f2ab4715174b4",
+  "merge": "5ba6d59135b9bf282cfaf568949983ac4a32fba2",
+  "cost": 3.3899,
+  "secs": 821.6,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/B6b/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/DesignersRequestAcceptanceTests.cs"
+  ],
+  "changed": 7,
+  "nloc": "7 files changed, 1425 insertions(+)",
+  "finished": "2026-11-24T22:17:51+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "B7a",
+  "base": "5ba6d59135b9bf282cfaf568949983ac4a32fba2",
+  "tip": "6e9780e11ae053c8d40b92ed10c3ea855dde3fd1",
+  "merge": "bfc1de3e26815779245f1207aab115a3d459f17c",
+  "cost": 2.019,
+  "secs": 621.8,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/B7a/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/DesignersNotificationAcceptanceTests.cs"
+  ],
+  "changed": 5,
+  "nloc": "5 files changed, 530 insertions(+), 2 deletions(-)",
+  "finished": "2026-11-24T22:28:21+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "B7b",
+  "base": "bfc1de3e26815779245f1207aab115a3d459f17c",
+  "tip": "b5fff7e0d139c40a9703f5d452adf1f3e0d8342b",
+  "merge": "5b39a8466cd2aae486c8bb3492384cd3dbe0b423",
+  "cost": 2.191,
+  "secs": 666.6,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/B7b/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/TelegramDesignersNotifierAcceptanceTests.cs"
+  ],
+  "changed": 3,
+  "nloc": "3 files changed, 740 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-24T22:39:35+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "B8",
+  "base": "5b39a8466cd2aae486c8bb3492384cd3dbe0b423",
+  "tip": "cb54260194f6985a2f349b5a0f5f7e8c6038688e",
+  "merge": "80b170285a35afe6b3b76f54e9063fcbbf5c9f21",
+  "cost": 1.4725,
+  "secs": 481.3,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/B8/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/AdminMessageDeleteAcceptanceTests.cs"
+  ],
+  "changed": 3,
+  "nloc": "3 files changed, 293 insertions(+)",
+  "finished": "2026-11-24T22:47:44+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "F1a",
+  "base": "80b170285a35afe6b3b76f54e9063fcbbf5c9f21",
+  "tip": "a1a0b2333ead17412aa487e4bf328d080652fe1c",
+  "merge": "797553f7b161e3d193d8c3cc604b20b633d5eb60",
+  "cost": 1.543,
+  "secs": 610.1,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/F1a/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/designersPageKey.acceptance.test.ts",
+   "frontend/__tests__/designersTexts.acceptance.test.ts"
+  ],
+  "changed": 5,
+  "nloc": "5 files changed, 394 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-24T22:58:02+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "F1b",
+  "base": "797553f7b161e3d193d8c3cc604b20b633d5eb60",
+  "tip": "66334b538415213cdbece9e76c7b7b9b4cfa048c",
+  "merge": "0671345e9c9af6fa7010c1e52b54b39ff0cb23e2",
+  "cost": 1.5241,
+  "secs": 624.7,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/F1b/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/app/admin/pages/designersAdmin.acceptance.test.tsx"
+  ],
+  "changed": 4,
+  "nloc": "4 files changed, 337 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-24T23:08:35+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "F2",
+  "base": "0671345e9c9af6fa7010c1e52b54b39ff0cb23e2",
+  "tip": "f5e3f310e4e0552365597a992b768c907d8775a4",
+  "merge": "fe00bcaf0398416407e024038399706d8059f1cd",
+  "cost": 1.6632,
+  "secs": 603.6,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/F2/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/designersPublishing.acceptance.test.tsx"
+  ],
+  "changed": 8,
+  "nloc": "8 files changed, 423 insertions(+), 9 deletions(-)",
+  "finished": "2026-11-24T23:18:46+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "F3a",
+  "base": "fe00bcaf0398416407e024038399706d8059f1cd",
+  "tip": "a4219c0489c481fcc3b17dd4ff2fe056ed8b3c35",
+  "merge": "e64b1c41d8a0387325813cec3b0384dde1dbddc7",
+  "cost": 2.1247,
+  "secs": 698.5,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/F3a/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/designersCta.acceptance.test.ts",
+   "frontend/app/designers/designersPage.acceptance.test.tsx"
+  ],
+  "changed": 11,
+  "nloc": "11 files changed, 650 insertions(+)",
+  "finished": "2026-11-24T23:30:33+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "F3b",
+  "base": "e64b1c41d8a0387325813cec3b0384dde1dbddc7",
+  "tip": "be12a396859d6278a606e26d489e8f96bdc86fc2",
+  "merge": "cd022c82327f009f97d500bfd0123aed4defb732",
+  "cost": 2.2924,
+  "secs": 888.3,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/F3b/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/app/designers/designersBlocks.acceptance.test.tsx"
+  ],
+  "changed": 7,
+  "nloc": "7 files changed, 530 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-24T23:45:33+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "F4",
+  "base": "cd022c82327f009f97d500bfd0123aed4defb732",
+  "tip": "05f77a4e5aca6ffc4e4c6d4442930be34f26a93c",
+  "merge": "7840602008a0a3d25fee645bf60bcd8d46ebc4ef",
+  "cost": 2.0647,
+  "secs": 665.7,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/F4/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/interiorsApi.acceptance.test.ts",
+   "frontend/__tests__/interiorsGallery.acceptance.test.tsx",
+   "frontend/app/designers/designersInteriors.acceptance.test.tsx"
+  ],
+  "changed": 8,
+  "nloc": "8 files changed, 658 insertions(+), 3 deletions(-)",
+  "finished": "2026-11-24T23:56:47+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "F5a",
+  "base": "7840602008a0a3d25fee645bf60bcd8d46ebc4ef",
+  "tip": "65cad53a84416f5ac878266f6380b8f12dd1072c",
+  "merge": "6bde4ded5af4e883f3442f961d252e1641176b01",
+  "cost": 1.3138,
+  "secs": 477.9,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/F5a/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/designersFiles.acceptance.test.tsx"
+  ],
+  "changed": 4,
+  "nloc": "4 files changed, 363 insertions(+)",
+  "finished": "2026-11-25T00:04:52+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "F5b",
+  "base": "6bde4ded5af4e883f3442f961d252e1641176b01",
+  "tip": "183e180b05c1b2b5bff5b03a4309f74fe9a4388c",
+  "merge": "34e9392946ab1a52a007283c30de90ccf5b0af94",
+  "cost": 2.8593,
+  "secs": 717.6,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/F5b/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/designersForm.acceptance.test.tsx",
+   "frontend/app/designers/designersForm.acceptance.test.tsx"
+  ],
+  "changed": 7,
+  "nloc": "7 files changed, 1043 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-25T00:16:58+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "F6",
+  "base": "34e9392946ab1a52a007283c30de90ccf5b0af94",
+  "tip": "572418b1d27d07e17306ff2b9fdf10de8f767090",
+  "merge": "ec43b2bb77b34f84ed22cf8ec32022fd8a8bffd3",
+  "cost": 2.2881,
+  "secs": 799.2,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/F6/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/adminDashboardInteriors.acceptance.test.tsx",
+   "frontend/__tests__/adminInteriors.acceptance.test.tsx"
+  ],
+  "changed": 6,
+  "nloc": "6 files changed, 796 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-25T00:30:25+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "F7",
+  "base": "ec43b2bb77b34f84ed22cf8ec32022fd8a8bffd3",
+  "tip": "7eee683921472b48db55332f15a1210cfe337d47",
+  "merge": "6b310acc8ad7a4d8adcffa4dea1f5b6906b732ee",
+  "cost": 1.8962,
+  "secs": 699.7,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/F7/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/adminMessagesSource.acceptance.test.tsx"
+  ],
+  "changed": 4,
+  "nloc": "4 files changed, 593 insertions(+), 20 deletions(-)",
+  "finished": "2026-11-25T00:42:17+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site",
+  "run": "2026-11-24-019-designers",
+  "unit": "F8",
+  "base": "6b310acc8ad7a4d8adcffa4dea1f5b6906b732ee",
+  "tip": "fef35e903b4b67d2b7ff6a4b17035da8320451aa",
+  "merge": "fc9d44131879eeba8f66b189c29d5b5317dcd0ff",
+  "cost": 1.8736,
+  "secs": 1292.1,
+  "spec": "D:/Pet/mom_site/.powerpuff/runs/2026-11-24-019-designers/forge/F8/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/e2e/designers.spec.ts",
+   "backend/MomSite.Tests/PublicDesignersPageContentAcceptanceTests.cs"
+  ],
+  "changed": 4,
+  "nloc": "4 files changed, 234 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-25T01:03:59+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "F1",
+  "base": "1338343cf533970d46dbe36902b1e8a8a861c967",
+  "tip": "c47b745c7d24a0a1fe1d2480162ee151007d725a",
+  "merge": "d17942d796a979ff7421b4c5a2ca5822ab17508d",
+  "cost": 1.6071,
+  "secs": 865.7,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/F1/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/adminRootLayout.acceptance.test.tsx"
+  ],
+  "changed": 5,
+  "nloc": "5 files changed, 252 insertions(+), 46 deletions(-)",
+  "finished": "2026-11-25T15:38:35+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "F3",
+  "base": "0664faa6119264eeb31854a6d457a5930b917336",
+  "tip": "df2286bc644035f48efbea40183102b5810f2f13",
+  "merge": "fd762a2218d1236e6dfdd8a0505b01eb451423c8",
+  "cost": 2.3373,
+  "secs": 1433.7,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/F3/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/i18nFlag.acceptance.test.ts",
+   "frontend/__tests__/middlewareLocale.acceptance.test.ts"
+  ],
+  "changed": 6,
+  "nloc": "6 files changed, 551 insertions(+), 37 deletions(-)",
+  "finished": "2026-11-25T18:02:47+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "F4",
+  "base": "fd762a2218d1236e6dfdd8a0505b01eb451423c8",
+  "tip": "8e0644cec3c99c306268c7891dfd5c4977bc5f4b",
+  "merge": "c6128691012f50072146925ad1c864b253e3efe6",
+  "cost": 2.2076,
+  "secs": 945.8,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/F4/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/ssr-cache/revalidateLocales.test.ts",
+   "frontend/e2e/ssr-cache-locales.spec.ts"
+  ],
+  "changed": 6,
+  "nloc": "6 files changed, 304 insertions(+), 2 deletions(-)",
+  "finished": "2026-11-25T18:18:52+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "B1",
+  "base": "d17942d796a979ff7421b4c5a2ca5822ab17508d",
+  "tip": "aba70864379840db52bab52102ad6021e95c5edd",
+  "merge": "dc7ce6018031355f6b902fb2ad8100ca49501c04",
+  "cost": 2.0517,
+  "secs": 1082.6,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/B1/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/TranslatableFieldsTests.cs",
+   "backend/MomSite.Tests/Translation/TranslationModelsTests.cs"
+  ],
+  "changed": 16,
+  "nloc": "16 files changed, 570 insertions(+), 252 deletions(-)",
+  "finished": "2026-11-25T15:42:17+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "B2",
+  "base": "dc7ce6018031355f6b902fb2ad8100ca49501c04",
+  "tip": "9ba67fe7717dc8568a54dbd68b47500b3277d76e",
+  "merge": "5e182e270f9b7bf57963200044665efccb28f14c",
+  "cost": 3.7048,
+  "secs": 1539.2,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/B2/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/ContentTranslationSchemaTests.cs"
+  ],
+  "changed": 5,
+  "nloc": "5 files changed, 1704 insertions(+)",
+  "finished": "2026-11-25T16:08:14+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "B3",
+  "base": "5e182e270f9b7bf57963200044665efccb28f14c",
+  "tip": "a54960eebbd58fa1fb74927c40c9100e4e998a65",
+  "merge": "5bf379e8d291522bcda0d6abf5780b02bc4baa43",
+  "cost": 2.0398,
+  "secs": 944.4,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/B3/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/FakeTranslationServiceTests.cs",
+   "backend/MomSite.Tests/Translation/HtmlChunkerTests.cs",
+   "backend/MomSite.Tests/Translation/SourceHashTests.cs"
+  ],
+  "changed": 11,
+  "nloc": "11 files changed, 728 insertions(+), 1704 deletions(-)",
+  "finished": "2026-11-25T16:14:24+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "B4",
+  "base": "0d3d72dc8d1f8c628ba8a464aff476c185af804a",
+  "tip": "b62b53659cc833489a9d096de9a2839c831ee72e",
+  "merge": "671935e5936a0642bedf3d19e4a2564c6543d799",
+  "cost": 2.887,
+  "secs": 882.4,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/B4/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/YandexTranslationServiceTests.cs"
+  ],
+  "changed": 8,
+  "nloc": "8 files changed, 956 insertions(+), 569 deletions(-)",
+  "finished": "2026-11-25T16:29:24+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "B5",
+  "base": "4aedb9db07523579c05c3ded4008f0e159bca7eb",
+  "tip": "e88b751571dcfb991f2d9c4e12108cbaf4c295a1",
+  "merge": "795a87b5c4068d4d499e76fbba52246fa4b7d450",
+  "cost": 3.2592,
+  "secs": 1094.7,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/B5/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/TranslationSaveInterceptorTests.cs"
+  ],
+  "changed": 9,
+  "nloc": "9 files changed, 955 insertions(+), 301 deletions(-)",
+  "finished": "2026-11-25T16:47:47+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "B6a",
+  "base": "671935e5936a0642bedf3d19e4a2564c6543d799",
+  "tip": "f776eea8ef6f1bbc70a368c454927c5c87b4b6b5",
+  "merge": "4aedb9db07523579c05c3ded4008f0e159bca7eb",
+  "cost": 1.4929,
+  "secs": 692.4,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/B6a/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/RetryPolicyTests.cs",
+   "backend/MomSite.Tests/Translation/SourceTextResolverTests.cs"
+  ],
+  "changed": 10,
+  "nloc": "10 files changed, 299 insertions(+), 956 deletions(-)",
+  "finished": "2026-11-25T16:30:09+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "B8",
+  "base": "795a87b5c4068d4d499e76fbba52246fa4b7d450",
+  "tip": "f5c25ba204c55d25e1372df2741d4d46e1496cc7",
+  "merge": "7580258f2d43ff4fc10f83135c9d673203563b89",
+  "cost": 1.7225,
+  "secs": 738.7,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/B8/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/TranslationReaderTests.cs"
+  ],
+  "changed": 6,
+  "nloc": "6 files changed, 480 insertions(+)",
+  "finished": "2026-11-25T17:00:16+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "B6b",
+  "base": "b99e454801e9e6382a87b00e0937999af19d275e",
+  "tip": "d74cd147ecc47343d07902356f4ba2411d3d8ddd",
+  "merge": "1377231c4f5eb01288f4426196f4d15eb58f994b",
+  "cost": 3.7678,
+  "secs": 1149.6,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/B6b/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/TranslationJobProcessorTests.cs"
+  ],
+  "changed": 11,
+  "nloc": "11 files changed, 959 insertions(+), 615 deletions(-)",
+  "finished": "2026-11-25T17:19:43+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "B7",
+  "base": "c6128691012f50072146925ad1c864b253e3efe6",
+  "tip": "a51af980a4d93164a7fae9e496ace11c09d41145",
+  "merge": "cfa2a04e152eb472afd0552df972748a059a321d",
+  "cost": 3.1439,
+  "secs": 143.1,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/B7/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/DailyLimitGateTests.cs"
+  ],
+  "changed": 166,
+  "nloc": "166 files changed, 1177 insertions(+), 1516 deletions(-)",
+  "finished": "2026-11-25T18:21:23+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "P1",
+  "base": "6efa28346a958a114ccaaa528109838f8afe69cc",
+  "tip": "ec95d020b4875e5467f6c93475b7c9b213e7cd1f",
+  "merge": "b99e454801e9e6382a87b00e0937999af19d275e",
+  "cost": 2.971,
+  "secs": 966.8,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/P1/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/PublicLocaleGalleryTests.cs"
+  ],
+  "changed": 4,
+  "nloc": "4 files changed, 614 insertions(+), 7 deletions(-)",
+  "finished": "2026-11-25T17:16:45+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "P2a",
+  "base": "cfa2a04e152eb472afd0552df972748a059a321d",
+  "tip": "00440322b8e0837abcf85bdb07012beda80dc59f",
+  "merge": "56fa0e35b817a3a5a4823f072ef904b80cb9f416",
+  "cost": 3.6021,
+  "secs": 1112.5,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/P2a/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/PublicLocalePagesTests.cs"
+  ],
+  "changed": 3,
+  "nloc": "3 files changed, 647 insertions(+), 21 deletions(-)",
+  "finished": "2026-11-25T19:08:44+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "P2b",
+  "base": "3e8673aee0256bec3b5ded9fe0f419df2095895d",
+  "tip": "4fe5ea03df039bf522bd6938a5bc9a96c7d8818e",
+  "merge": "8853b54b35bab048ca1c201f1903e3794045d63f",
+  "cost": 2.2892,
+  "secs": 838.2,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/P2b/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/PublicLocaleVideosReviewsTests.cs"
+  ],
+  "changed": 13,
+  "nloc": "13 files changed, 625 insertions(+), 1052 deletions(-)",
+  "finished": "2026-11-25T19:23:02+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "P3a",
+  "base": "10dc3837243d1bb01e8d3047ee239f6eec9b660a",
+  "tip": "827070f14bc90372332b4baf4de50d2532316909",
+  "merge": "3e8673aee0256bec3b5ded9fe0f419df2095895d",
+  "cost": 2.4406,
+  "secs": 918.7,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/P3a/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Blog/BlogPublicLocaleTests.cs"
+  ],
+  "changed": 13,
+  "nloc": "13 files changed, 579 insertions(+), 1170 deletions(-)",
+  "finished": "2026-11-25T19:16:26+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "P3b",
+  "base": "56fa0e35b817a3a5a4823f072ef904b80cb9f416",
+  "tip": "a10b18af97e908052dfda9ebd18fcc6794803bda",
+  "merge": "10dc3837243d1bb01e8d3047ee239f6eec9b660a",
+  "cost": 2.4051,
+  "secs": 752.9,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/P3b/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/GalleryCards/GalleryCardsLocaleTests.cs",
+   "backend/MomSite.Tests/Translation/PublicLocaleInteriorsDesignersTests.cs"
+  ],
+  "changed": 9,
+  "nloc": "9 files changed, 515 insertions(+), 651 deletions(-)",
+  "finished": "2026-11-25T19:13:46+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "P4",
+  "base": "7580258f2d43ff4fc10f83135c9d673203563b89",
+  "tip": "159ce6f4cbdb73da577bd33bd95606a97537e017",
+  "merge": "6efa28346a958a114ccaaa528109838f8afe69cc",
+  "cost": 2.0766,
+  "secs": 738.6,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/P4/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Rates/CbrRatesServiceTests.cs",
+   "backend/MomSite.Tests/Rates/RatesControllerTests.cs"
+  ],
+  "changed": 12,
+  "nloc": "12 files changed, 605 insertions(+), 480 deletions(-)",
+  "finished": "2026-11-25T17:00:22+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "A1",
+  "base": "8853b54b35bab048ca1c201f1903e3794045d63f",
+  "tip": "0ad5c824aedc5831bf1b999fb5665ca69d86b8db",
+  "merge": "fe16ecab6e4516d284275dd9915b10a016e137ac",
+  "cost": 2.3176,
+  "secs": 970.0,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/A1/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/TranslationsAdminControllerTests.cs"
+  ],
+  "changed": 10,
+  "nloc": "10 files changed, 634 insertions(+), 1146 deletions(-)",
+  "finished": "2026-11-25T19:30:16+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "A2",
+  "base": "9fb5d3cfaebd3ed6542cf0af4bbd509f96685c9b",
+  "tip": "998161fc426e2458bfd4d858d29f1f28ea781330",
+  "merge": "4231aaa0926468aba597a03765ec6c64d3fb0411",
+  "cost": 2.738,
+  "secs": 1149.3,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/A2/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/TranslationsOverviewTests.cs"
+  ],
+  "changed": 19,
+  "nloc": "19 files changed, 849 insertions(+), 906 deletions(-)",
+  "finished": "2026-11-25T19:49:42+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "A3",
+  "base": "5bf379e8d291522bcda0d6abf5780b02bc4baa43",
+  "tip": "1697ef9de5b10ef19d1442b77742f1be9aaf9836",
+  "merge": "0d3d72dc8d1f8c628ba8a464aff476c185af804a",
+  "cost": 1.8077,
+  "secs": 596.1,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/A3/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Translation/TranslationsGlossaryControllerTests.cs"
+  ],
+  "changed": 8,
+  "nloc": "8 files changed, 569 insertions(+), 728 deletions(-)",
+  "finished": "2026-11-25T16:18:27+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "AU1",
+  "base": "4231aaa0926468aba597a03765ec6c64d3fb0411",
+  "tip": "881729ea1b454b327002244aae9a83643a6f4b32",
+  "merge": "a6eddeeb3442d0a2b09ece6a1cc706eede8ee7ba",
+  "cost": 2.5852,
+  "secs": 1020.7,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/AU1/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/adminTranslationBlock.acceptance.test.tsx",
+   "frontend/__tests__/adminTranslationWiring.acceptance.test.tsx",
+   "frontend/__tests__/translationsAdminApi.acceptance.test.ts"
+  ],
+  "changed": 27,
+  "nloc": "27 files changed, 551 insertions(+), 1446 deletions(-)",
+  "finished": "2026-11-25T19:54:01+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "AU2",
+  "base": "720b48bad51ad6234fff683f5f4ecc8d69b3d110",
+  "tip": "aa6d7472b3f24665309739d89a7ff4a3fc39d127",
+  "merge": "39b30b49bca62be2a9b5e7e878f3434224885a33",
+  "cost": 3.0938,
+  "secs": 447.5,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/AU2/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/adminTranslationEditors.acceptance.test.tsx"
+  ],
+  "changed": 24,
+  "nloc": "24 files changed, 428 insertions(+), 778 deletions(-)",
+  "finished": "2026-11-25T20:13:36+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "AU3",
+  "base": "39b30b49bca62be2a9b5e7e878f3434224885a33",
+  "tip": "a6ce422ab8d8ce018a59e5745317cd445f24cfe1",
+  "merge": "f29d846303b5452f787a0c743ed6cc4313ab0c46",
+  "cost": 2.1967,
+  "secs": 1002.5,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/AU3/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/adminPageContentTranslation.acceptance.test.tsx"
+  ],
+  "changed": 26,
+  "nloc": "26 files changed, 255 insertions(+), 757 deletions(-)",
+  "finished": "2026-11-25T20:22:56+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "AU4",
+  "base": "f29d846303b5452f787a0c743ed6cc4313ab0c46",
+  "tip": "5e4884e0e1d908e4f726fbbe7fd2c6733950ab9a",
+  "merge": "05ee9ba2bb27132a84fe1f76ab2da164191260e0",
+  "cost": 3.239,
+  "secs": 1427.9,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/AU4/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/adminTranslationsMenu.acceptance.test.tsx",
+   "frontend/__tests__/translationsAdminPageApi.acceptance.test.ts",
+   "frontend/app/admin/translations/page.test.tsx"
+  ],
+  "changed": 33,
+  "nloc": "33 files changed, 913 insertions(+), 944 deletions(-)",
+  "finished": "2026-11-25T20:30:07+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "I1",
+  "base": "3e7b59a8b0e7d506a1b40e976d224a694d6db6af",
+  "tip": "909f14ec694c53cdd54c982683ceac1201ded075",
+  "merge": "9fb5d3cfaebd3ed6542cf0af4bbd509f96685c9b",
+  "cost": 2.3843,
+  "secs": 1510.1,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/I1/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/__tests__/i18nCore.acceptance.test.tsx",
+   "frontend/__tests__/i18nDictionaries.acceptance.test.ts",
+   "frontend/__tests__/i18nLayoutProvider.acceptance.test.tsx"
+  ],
+  "changed": 21,
+  "nloc": "21 files changed, 619 insertions(+), 1501 deletions(-)",
+  "finished": "2026-11-25T19:41:54+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "I3a",
+  "base": "a6eddeeb3442d0a2b09ece6a1cc706eede8ee7ba",
+  "tip": "90bcb1f0f36d2b66a1e9a883875d75b66e1c9cfb",
+  "merge": "cc7a50a02d51b12fe27b177f2460bb6601880478",
+  "cost": 1.6232,
+  "secs": 937.1,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/I3a/spec.md",
+  "req": true,
+  "acc": [
+   "frontend/lib/pageTexts.test.ts"
+  ],
+  "changed": 14,
+  "nloc": "14 files changed, 381 insertions(+), 548 deletions(-)",
+  "finished": "2026-11-25T20:05:28+07:00"
+ },
+ {
+  "repo": "D:/Pet/mom_site-021",
+  "run": "2026-11-25-pp",
+  "unit": "S2b",
+  "base": "fe16ecab6e4516d284275dd9915b10a016e137ac",
+  "tip": "51be767617e5a585e030a9f7d3443ee383387701",
+  "merge": "3e7b59a8b0e7d506a1b40e976d224a694d6db6af",
+  "cost": 1.4248,
+  "secs": 785.9,
+  "spec": "D:/Pet/mom_site-021/.powerpuff/runs/2026-11-25-pp/forge/S2b/spec.md",
+  "req": true,
+  "acc": [
+   "backend/MomSite.Tests/Blog/BlogAdminIndexNowLocaleTests.cs"
+  ],
+  "changed": 6,
+  "nloc": "6 files changed, 295 insertions(+), 605 deletions(-)",
+  "finished": "2026-11-25T19:36:30+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U01",
+  "base": "b07a03275a3ed57fe8e30167d2d041d77331bb3a",
+  "tip": "0fdaee2ed259cc99802ca7ffc08de0c23e2bd63d",
+  "merge": "2c17f19e20d39fc31bab6194a58311060cd3719e",
+  "cost": 4.3312,
+  "secs": 6569.4,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U01/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Pricing/Acceptance/U01PriceCalculatorAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Pricing/Acceptance/U01PriceCalculatorCrossRequirementTests.cs",
+   "tests/SalesAssistant.Core.Tests/Pricing/Acceptance/U01PriceCalculatorProbe.cs"
+  ],
+  "changed": 10,
+  "nloc": "10 files changed, 790 insertions(+)",
+  "finished": "2026-11-26T01:46:24+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U02",
+  "base": "12c3a613a8a914f1fc2517d61e9d8e5b07042668",
+  "tip": "d4d6ef789b5f848ad070b923e0bdeb68de5e5f06",
+  "merge": "246b35fa0ba1d73ee63f9d0f8a84f10dde6e509b",
+  "cost": 1.6184,
+  "secs": 1674.5,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U02/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U02TemplateRendererAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U02TemplateRendererProbe.cs"
+  ],
+  "changed": 8,
+  "nloc": "8 files changed, 613 insertions(+)",
+  "finished": "2026-11-26T03:55:43+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U03",
+  "base": "c46116aba3b4654165a1fe59f3a15d65c6332836",
+  "tip": "315b70a02706fcae228e9639e40ff70674b74364",
+  "merge": "5df9ecfce52b7efd8193f11a3392c67bc257ebe9",
+  "cost": 2.1422,
+  "secs": 4713.9,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U03/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Content/U03PriceListAcceptanceTests.cs"
+  ],
+  "changed": 23,
+  "nloc": "23 files changed, 535 insertions(+), 922 deletions(-)",
+  "finished": "2026-11-26T05:42:58+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U04",
+  "base": "5df9ecfce52b7efd8193f11a3392c67bc257ebe9",
+  "tip": "013dadc12fcd4fb0c11861c6bf40b67914807493",
+  "merge": "c12b0341aa72274ca82953844d64a98456856a1e",
+  "cost": 1.9114,
+  "secs": 2357.0,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U04/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Content/OperationsScriptSettingsTests.cs"
+  ],
+  "changed": 10,
+  "nloc": "10 files changed, 539 insertions(+), 10 deletions(-)",
+  "finished": "2026-11-26T06:22:29+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U05",
+  "base": "0d9bdbd2bc688e0dd5f0e6163bd88b92de4a7878",
+  "tip": "d2098628c7cab8320cedbac46b94c033d7be0390",
+  "merge": "c20f9b953f2644c322ccd4cddde200f04203e9dd",
+  "cost": 2.7451,
+  "secs": 4000.9,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U05/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Content/ScriptLoadingTests.cs"
+  ],
+  "changed": 47,
+  "nloc": "47 files changed, 738 insertions(+), 2765 deletions(-)",
+  "finished": "2026-11-26T07:29:21+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U06",
+  "base": "3a6ee3d733747d9978ce57c0b49346d73423f929",
+  "tip": "f33589e1ef9502b9d3393d1a8de8090c4f80f7b3",
+  "merge": "89fa75a0a1d563d378711ff6d85a7ec040119c0d",
+  "cost": 1.5209,
+  "secs": 4066.8,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U06/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U06ScriptEngineAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U06ScriptEngineProbe.cs"
+  ],
+  "changed": 38,
+  "nloc": "38 files changed, 699 insertions(+), 1605 deletions(-)",
+  "finished": "2026-11-26T09:14:28+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U07",
+  "base": "f8f2d6e754c7a4f902bf7941c4739fac13e022e3",
+  "tip": "96e1351fbba5fc4c418a143429d1b4d1b59b677b",
+  "merge": "c46116aba3b4654165a1fe59f3a15d65c6332836",
+  "cost": 1.6097,
+  "secs": 4218.4,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U07/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Domain/CardPatchTests.cs"
+  ],
+  "changed": 15,
+  "nloc": "15 files changed, 637 insertions(+), 278 deletions(-)",
+  "finished": "2026-11-26T05:37:52+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U08",
+  "base": "f73f1efbb661ace821bdc192db3fffb7aeb0bdb4",
+  "tip": "2e8545b192338334cd3c74dd448ac7002ce6fe2e",
+  "merge": "89523409b871bf208d50c5b6115bf2d9f8cf2061",
+  "cost": 1.4251,
+  "secs": 8275.3,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U08/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U08ScenarioResolverAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U08ScenarioResolverProbe.cs"
+  ],
+  "changed": 25,
+  "nloc": "25 files changed, 316 insertions(+), 787 deletions(-)",
+  "finished": "2026-11-26T10:24:49+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U09",
+  "base": "c12b0341aa72274ca82953844d64a98456856a1e",
+  "tip": "b99644fcf90c91a8621a49ad2f0700f0866de5fb",
+  "merge": "a36bf2facc68c751c1c1f502ee96a09190638b47",
+  "cost": 5.9939,
+  "secs": 3094.4,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U09/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Persistence/CrmCardStoreAcceptanceTests.cs",
+   "tests/SalesAssistant.Adapters.Tests/Persistence/CrmCardStoreBridge.cs",
+   "tests/SalesAssistant.ArchitectureTests/OutputPorts/CrmCardStoreContractAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/CrmCardStoreBridge.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/InMemoryCrmCardStoreAcceptanceTests.cs"
+  ],
+  "changed": 39,
+  "nloc": "39 files changed, 1967 insertions(+), 1074 deletions(-)",
+  "finished": "2026-11-26T06:29:33+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U10",
+  "base": "aa9893201a3f959dc462c4f40f51ad874146615f",
+  "tip": "f66e23bcd12e3272cdae232f9d15e006cd8e87b7",
+  "merge": "44773d2d092479e440ce1a0b0ce86e72b124c03d",
+  "cost": 4.9144,
+  "secs": 5758.9,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U10/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Persistence/ManagerRequestReflection.cs",
+   "tests/SalesAssistant.Adapters.Tests/Persistence/ManagerRequestStoreAcceptanceTests.cs",
+   "tests/SalesAssistant.ArchitectureTests/OutputPorts/ManagerRequestStoreContractAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/InMemoryManagerRequestStoreAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/ManagerRequestReflection.cs"
+  ],
+  "changed": 38,
+  "nloc": "38 files changed, 1240 insertions(+), 753 deletions(-)",
+  "finished": "2026-11-26T08:05:39+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U11",
+  "base": "a0f39c73997cd01058f1e96100e7efc406b84f3c",
+  "tip": "e7fb5a2fe40069501d35276de8fbb6de698be29b",
+  "merge": "557f21af07e0acf1efd51de75647f3e2ea6ea3d8",
+  "cost": 2.2367,
+  "secs": 7074.5,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U11/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Llm/Acceptance/U11AnthropicClassifyAcceptanceTests.cs",
+   "tests/SalesAssistant.Adapters.Tests/Llm/Acceptance/U11ClassifyProbe.cs",
+   "tests/SalesAssistant.Adapters.Tests/Llm/Acceptance/U11OpenAiClassifyAcceptanceTests.cs",
+   "tests/SalesAssistant.ArchitectureTests/Acceptance/U11ClassifyPortAcceptanceTests.cs"
+  ],
+  "changed": 27,
+  "nloc": "27 files changed, 1026 insertions(+), 1267 deletions(-)",
+  "finished": "2026-11-26T13:20:12+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U12",
+  "base": "bbd084eae5e25119653ab131a87279bc424f0782",
+  "tip": "721ee4ea11d4f27b16bc7ee55864b10bdd44d0de",
+  "merge": "8010223cc396b3ebb853f858b8b741aef970384e",
+  "cost": 2.8302,
+  "secs": 3889.8,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U12/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Llm/Acceptance/U12AnthropicManagerParseAcceptanceTests.cs",
+   "tests/SalesAssistant.Adapters.Tests/Llm/Acceptance/U12ManagerParseProbe.cs",
+   "tests/SalesAssistant.Adapters.Tests/Llm/Acceptance/U12OpenAiManagerParseAcceptanceTests.cs",
+   "tests/SalesAssistant.ArchitectureTests/Acceptance/U12ManagerParsePortAcceptanceTests.cs"
+  ],
+  "changed": 21,
+  "nloc": "21 files changed, 964 insertions(+), 109 deletions(-)",
+  "finished": "2026-11-26T14:41:57+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U13",
+  "base": "9badb8fbe8466b213ab154828ff6165b9d1f601d",
+  "tip": "6971cf95972fe90f948422e1954ead4c959afd0d",
+  "merge": "0d9bdbd2bc688e0dd5f0e6163bd88b92de4a7878",
+  "cost": 1.3679,
+  "secs": 3259.5,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U13/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U13PricingVariablesAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U13PricingVariablesProbe.cs"
+  ],
+  "changed": 50,
+  "nloc": "50 files changed, 487 insertions(+), 3372 deletions(-)",
+  "finished": "2026-11-26T07:16:59+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U14",
+  "base": "699d7e202818bfd685d891799c2ec12ac605bf7c",
+  "tip": "50a4cee93c4a1408340479bed97164a2330061c3",
+  "merge": "f73f1efbb661ace821bdc192db3fffb7aeb0bdb4",
+  "cost": 3.1571,
+  "secs": 9243.1,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U14/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Turns/Acceptance/U14/U14ClientSendGateAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Turns/Acceptance/U14/U14PortProxy.cs",
+   "tests/SalesAssistant.Core.Tests/Turns/Acceptance/U14/U14Probe.cs",
+   "tests/SalesAssistant.Core.Tests/Turns/Acceptance/U14/U14SingleSendPointAcceptanceTests.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/HostSmoke/U14SendGateCompositionAcceptanceTests.cs"
+  ],
+  "changed": 38,
+  "nloc": "38 files changed, 787 insertions(+), 1558 deletions(-)",
+  "finished": "2026-11-26T09:52:03+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U16",
+  "base": "1cbec3151d534a7e76c370c67bc59f614991e033",
+  "tip": "9168c681d29d71fd0d37a2af058084e2ccd5320b",
+  "merge": "68cf36dd0f5b595db254fc2a3ee11bd13ca4d519",
+  "cost": 2.28,
+  "secs": 2186.3,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U16/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Content/ScenarioAScriptTests.cs"
+  ],
+  "changed": 35,
+  "nloc": "35 files changed, 522 insertions(+), 2487 deletions(-)",
+  "finished": "2026-11-26T11:24:33+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U17",
+  "base": "9b3faaeaccf0a1cc87c8eb923e937afdc7ae4569",
+  "tip": "9b3faaeaccf0a1cc87c8eb923e937afdc7ae4569",
+  "merge": "a0f39c73997cd01058f1e96100e7efc406b84f3c",
+  "cost": null,
+  "secs": 3843.5,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U17/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Content/ScenarioAObjectionsTests.cs"
+  ],
+  "changed": 1,
+  "nloc": "",
+  "finished": ""
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U18",
+  "base": "89fa75a0a1d563d378711ff6d85a7ec040119c0d",
+  "tip": "2fb16c19a7afd2d041002ef0878194b7cd78880b",
+  "merge": "699d7e202818bfd685d891799c2ec12ac605bf7c",
+  "cost": 3.5637,
+  "secs": 2097.1,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U18/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Content/ScenarioCScriptTests.cs"
+  ],
+  "changed": 3,
+  "nloc": "3 files changed, 496 insertions(+)",
+  "finished": "2026-11-26T09:49:47+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U19",
+  "base": "89523409b871bf208d50c5b6115bf2d9f8cf2061",
+  "tip": "55c25b7422e9da2214854f0206bbb338d4278c22",
+  "merge": "1cbec3151d534a7e76c370c67bc59f614991e033",
+  "cost": 4.7836,
+  "secs": 3372.5,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U19/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Content/ScenarioCClosingTests.cs"
+  ],
+  "changed": 31,
+  "nloc": "31 files changed, 898 insertions(+), 1099 deletions(-)",
+  "finished": "2026-11-26T10:46:11+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U20",
+  "base": "68cf36dd0f5b595db254fc2a3ee11bd13ca4d519",
+  "tip": "b58110641260f69dd8919c27ec337d0b6c04c8db",
+  "merge": "9b3faaeaccf0a1cc87c8eb923e937afdc7ae4569",
+  "cost": 2.89,
+  "secs": 3829.0,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U20/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Content/ScenarioGScriptTests.cs",
+   "tests/SalesAssistant.Adapters.Tests/Content/ScenarioGUs1CriteriaTests.cs"
+  ],
+  "changed": 5,
+  "nloc": "5 files changed, 618 insertions(+)",
+  "finished": "2026-11-26T12:28:37+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U21",
+  "base": "7e40e73386ef199b2f11c2601d825234efa793af",
+  "tip": "c4f3a2cddeed02a3f600739a2754e320d564dfdc",
+  "merge": "f8f2d6e754c7a4f902bf7941c4739fac13e022e3",
+  "cost": 2.0692,
+  "secs": 3399.0,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U21/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Content/KnowledgeSectionsTests.cs"
+  ],
+  "changed": 8,
+  "nloc": "8 files changed, 278 insertions(+), 6 deletions(-)",
+  "finished": "2026-11-26T04:44:11+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U22",
+  "base": "adf4dc9d5f2bed5150e0b5415a50a01b384c6e07",
+  "tip": "5031021c0bdfca71dbb53628cffb3e6f7c5a9a6d",
+  "merge": "871c4f9014149d8bee26bc4081cbcb4264053578",
+  "cost": 2.5745,
+  "secs": 3654.9,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U22/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Turns/Acceptance/U22/U22SilentScenarioAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Turns/Acceptance/U22/U22SilentScenarioTraceAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Turns/Acceptance/U22/U22World.cs",
+   "tests/SalesAssistant.Core.Tests/Turns/Acceptance/U22/U22WorldProxy.cs"
+  ],
+  "changed": 29,
+  "nloc": "29 files changed, 801 insertions(+), 1276 deletions(-)",
+  "finished": "2026-11-26T18:55:12+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U23",
+  "base": "afd9020a3df7e091d867149c311bc35e70023d2d",
+  "tip": "0cf9aaac47baf06a7677407cc138b445ed250ee0",
+  "merge": "9d9fcaa13986f7c85dfb2ede00fa1fa1d1a612b9",
+  "cost": 5.1041,
+  "secs": 3722.4,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U23/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Escalations/Acceptance/U23/U23ManagerLedAndClosedLeadAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Escalations/Acceptance/U23/U23ScriptEscalationAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Escalations/Acceptance/U23/U23World.cs",
+   "tests/SalesAssistant.Core.Tests/Escalations/Acceptance/U23/U23WorldProxy.cs"
+  ],
+  "changed": 16,
+  "nloc": "16 files changed, 1198 insertions(+), 18 deletions(-)",
+  "finished": "2026-11-26T20:10:45+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U24",
+  "base": "a36bf2facc68c751c1c1f502ee96a09190638b47",
+  "tip": "54fead4f9649302a6283547fc59c5b87a179e107",
+  "merge": "9badb8fbe8466b213ab154828ff6165b9d1f601d",
+  "cost": 1.0486,
+  "secs": 3090.9,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U24/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Jobs/ReplyWindowPolicyTests.cs"
+  ],
+  "changed": 26,
+  "nloc": "26 files changed, 364 insertions(+), 1942 deletions(-)",
+  "finished": "2026-11-26T07:14:19+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U25",
+  "base": "4dda3cc8873c9339e03c6c64d4f169e5cdc7d11e",
+  "tip": "be3fc26e778963d88bf4e7d6d075fd4f8de96401",
+  "merge": "0377b4648c7c1ab59c1310f73605fe4f3d150f43",
+  "cost": 3.7303,
+  "secs": 1972.9,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U25/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Turns/DeferredReplyTests.cs"
+  ],
+  "changed": 8,
+  "nloc": "8 files changed, 471 insertions(+), 10 deletions(-)",
+  "finished": "2026-11-26T17:42:09+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U26",
+  "base": "44773d2d092479e440ce1a0b0ce86e72b124c03d",
+  "tip": "b52dafd73da2acbe10de8ddca04a6bf81da5c2f7",
+  "merge": "3a6ee3d733747d9978ce57c0b49346d73423f929",
+  "cost": 1.3522,
+  "secs": 1050.4,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U26/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Jobs/TouchPlannerTests.cs"
+  ],
+  "changed": 30,
+  "nloc": "30 files changed, 376 insertions(+), 1238 deletions(-)",
+  "finished": "2026-11-26T08:24:18+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U28",
+  "base": "ceda946a6e70f14f11e097e38d116f75a25c3bd2",
+  "tip": "4754f6c912e4603ed0f667dd1af1b0c7a8fc215c",
+  "merge": "df069a58a4f2aa0ee7b108a93e83dd2e1f60b3ea",
+  "cost": null,
+  "secs": 5444.7,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U28/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Telegram/Acceptance/U28SendRequestAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U28/U28CallRequestAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U28/U28ChainScenariosAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U28/U28Harness.cs"
+  ],
+  "changed": 32,
+  "nloc": "32 files changed, 1088 insertions(+), 776 deletions(-)",
+  "finished": ""
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U29",
+  "base": "396a34c504f1f4b304f006d17dd0f1485f188c57",
+  "tip": "00a6fc37eac2b3656cec3372ed5bbeb38348495b",
+  "merge": "c6564b8e714a552d5d55384b7d1fc270e7bae73e",
+  "cost": 4.9462,
+  "secs": 4512.9,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U29/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Telegram/Acceptance/U29CallButtonsRoutingAcceptanceTests.cs",
+   "tests/SalesAssistant.ArchitectureTests/Acceptance/U29CallActionWireNamesAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U29/U29CallOutcomeAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U29/U29ChannelWindowAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U29/U29World.cs"
+  ],
+  "changed": 36,
+  "nloc": "36 files changed, 1317 insertions(+), 1252 deletions(-)",
+  "finished": "2026-11-26T23:00:28+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U30",
+  "base": "9d9fcaa13986f7c85dfb2ede00fa1fa1d1a612b9",
+  "tip": "4fbf9a8f45da3416c7311e77744eb404bf6e18b9",
+  "merge": "ceda946a6e70f14f11e097e38d116f75a25c3bd2",
+  "cost": 2.9175,
+  "secs": 2601.6,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U30/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U30/U30ChainExitAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U30/U30ChainWorld.cs"
+  ],
+  "changed": 14,
+  "nloc": "14 files changed, 770 insertions(+), 6 deletions(-)",
+  "finished": "2026-11-26T21:00:10+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U31",
+  "base": "eec223595ad269be78edc0a7440be3b6e2171514",
+  "tip": "0c80c6d00226af4039c05e6aa585e9a7330ce254",
+  "merge": "396a34c504f1f4b304f006d17dd0f1485f188c57",
+  "cost": 3.0191,
+  "secs": 2807.4,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U31/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U31/U31Harness.cs",
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U31/U31RelatedRequirementsAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U31/U31SilenceSummaryAcceptanceTests.cs"
+  ],
+  "changed": 12,
+  "nloc": "12 files changed, 869 insertions(+), 378 deletions(-)",
+  "finished": "2026-11-26T22:32:08+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U32",
+  "base": "c6564b8e714a552d5d55384b7d1fc270e7bae73e",
+  "tip": "3eff062efd1006bc1ec9904d31620079f912d5ba",
+  "merge": "5ed279b187d5043ae91f06a41a4987175e89d8ee",
+  "cost": 5.315,
+  "secs": 4636.9,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U32/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U32/U32Harness.cs",
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U32/U32ManagerLedAcceptanceTests.cs"
+  ],
+  "changed": 26,
+  "nloc": "26 files changed, 895 insertions(+), 127 deletions(-)",
+  "finished": "2026-11-27T00:18:03+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U33",
+  "base": "5ed279b187d5043ae91f06a41a4987175e89d8ee",
+  "tip": "088c7fe7f5f33b079a1325eb8e6c720f1c149e46",
+  "merge": "7491797463cfbfcb74fc75f6614ee22be176d843",
+  "cost": 5.2238,
+  "secs": 3652.3,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U33/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Telegram/Acceptance/U33SilenceButtonsRoutingAcceptanceTests.cs",
+   "tests/SalesAssistant.ArchitectureTests/Acceptance/U33SilenceActionKindsAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U33/U33ChainContinuationAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U33/U33SilenceQuestionAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Jobs/Acceptance/U33/U33World.cs"
+  ],
+  "changed": 18,
+  "nloc": "18 files changed, 1180 insertions(+), 8 deletions(-)",
+  "finished": "2026-11-27T01:19:05+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U34",
+  "base": "7491797463cfbfcb74fc75f6614ee22be176d843",
+  "tip": "661632c7aed8281eff984069341dd0a20e25c59c",
+  "merge": "c8581cf8c3e7418afc28ca3fbe3e755c51ce14a6",
+  "cost": 7.6152,
+  "secs": 5228.9,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U34/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Telegram/Acceptance/U34Crm/U34CrmCommandParserAcceptanceTests.cs",
+   "tests/SalesAssistant.Adapters.Tests/Telegram/Acceptance/U34Crm/U34CrmRouterAcceptanceTests.cs",
+   "tests/SalesAssistant.Adapters.Tests/Telegram/Acceptance/U34Crm/U34CrmTypes.cs",
+   "tests/SalesAssistant.ArchitectureTests/Acceptance/U34CrmCommandContractAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/Acceptance/U34/U34CrmCommandServiceAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/Acceptance/U34/U34CrmWorld.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/Wiring/U34CrmDispatchWiringAcceptanceTests.cs"
+  ],
+  "changed": 27,
+  "nloc": "27 files changed, 1885 insertions(+), 3 deletions(-)",
+  "finished": "2026-11-27T02:46:27+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U35",
+  "base": "c8581cf8c3e7418afc28ca3fbe3e755c51ce14a6",
+  "tip": "1978b1f3a7c8be597b2f8684e481df6361575589",
+  "merge": "e012798c0da11d01e82b17a6a98182af577678c7",
+  "cost": 5.1384,
+  "secs": 3202.9,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U35/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Telegram/Acceptance/U35FreeText/U35FreeTextRouterAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/Acceptance/U35/U35CrmFreeTextAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/Acceptance/U35/U35FreeTextWorld.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/Acceptance/U35/U35SharedSpecTraceAcceptanceTests.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/Wiring/U35FreeTextWiringAcceptanceTests.cs"
+  ],
+  "changed": 17,
+  "nloc": "17 files changed, 1657 insertions(+), 3 deletions(-)",
+  "finished": "2026-11-27T03:39:57+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U36",
+  "base": "e012798c0da11d01e82b17a6a98182af577678c7",
+  "tip": "d86d0536536f71c6af5a59ad1cd0bc0d21ef7849",
+  "merge": "4c22edd3a3679179d331e872ff724a20eca7a417",
+  "cost": 4.0245,
+  "secs": 1971.6,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U36/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.ArchitectureTests/Acceptance/U36IdentityActionKindsAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/Acceptance/U36/U36CardMatchWorld.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/Acceptance/U36/U36CardMatcherAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/Acceptance/U36/U36IdentityActionAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/Acceptance/U36/U36IncomingMatchAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/Acceptance/U36/U36SharedSpecTraceAcceptanceTests.cs"
+  ],
+  "changed": 18,
+  "nloc": "18 files changed, 1308 insertions(+), 3 deletions(-)",
+  "finished": "2026-11-27T04:13:02+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U37",
+  "base": "cb278eed2a94cbd51ab8fa505a153ad612ce3d1f",
+  "tip": "aaabff6aaca5440d1e04ede80c54ff5178c15d1e",
+  "merge": "0b7b281561a4daa62aa33c7322bed52c267e60e2",
+  "cost": 5.861,
+  "secs": 2811.6,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U37/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Telegram/Acceptance/U37DemoButtonsRoutingAcceptanceTests.cs",
+   "tests/SalesAssistant.ArchitectureTests/Acceptance/U37DemoActionsAndEvalWiringAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U37Demo/U37DemoManagerActionAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U37Demo/U37DemoRequestEffectAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U37Demo/U37DemoSilenceAndRetestAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U37Demo/U37DemoWorld.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/Wiring/U37ScriptEffectsModuleAcceptanceTests.cs"
+  ],
+  "changed": 31,
+  "nloc": "31 files changed, 1260 insertions(+), 341 deletions(-)",
+  "finished": "2026-11-27T05:00:07+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U38",
+  "base": "0b7b281561a4daa62aa33c7322bed52c267e60e2",
+  "tip": "78dae5761cb269cdd4bf5716437dc377f653ca4b",
+  "merge": "d3652398cc8bd3ff33418281b58190748c915d6b",
+  "cost": 4.1792,
+  "secs": 2077.4,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U38/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.ArchitectureTests/Acceptance/U38TestAccessWiringAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U38TestAccess/U38RetestG5AcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U38TestAccess/U38TestAccessEffectAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U38TestAccess/U38TestAccessWorld.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U38TestAccess/U38Us5CriteriaAcceptanceTests.cs"
+  ],
+  "changed": 9,
+  "nloc": "9 files changed, 798 insertions(+)",
+  "finished": "2026-11-27T05:34:53+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U39",
+  "base": "d3652398cc8bd3ff33418281b58190748c915d6b",
+  "tip": "4efefd2970742a501b012e31b379a75550908e0a",
+  "merge": "d8c3a91667dce628fe76ac579c2f347d36a42aec",
+  "cost": 4.5285,
+  "secs": 3138.9,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U39/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U39Requisites/U39RequisitesEffectAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U39Requisites/U39RequisitesReminderAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U39Requisites/U39RequisitesWorld.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U39Requisites/U39Us7BoundaryAcceptanceTests.cs"
+  ],
+  "changed": 11,
+  "nloc": "11 files changed, 1004 insertions(+), 86 deletions(-)",
+  "finished": "2026-11-27T06:27:20+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U40",
+  "base": "d8c3a91667dce628fe76ac579c2f347d36a42aec",
+  "tip": "3d31d19f8bb0c091a17feb475129e59b42907c25",
+  "merge": "7e129a15c51c6955e8c2f451cad23dc72c1da0d3",
+  "cost": 3.9522,
+  "secs": 1789.1,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U40/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.ArchitectureTests/Acceptance/U40ManagerKpWiringAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U40ManagerKp/U40AgreementDateAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U40ManagerKp/U40ManagerKpEffectAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U40ManagerKp/U40ManagerKpWorld.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U40ManagerKp/U40NoOfferRenderAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Scenario/Acceptance/U40ManagerKp/U40Us7ClosingAcceptanceTests.cs"
+  ],
+  "changed": 14,
+  "nloc": "14 files changed, 724 insertions(+), 3 deletions(-)",
+  "finished": "2026-11-27T06:57:17+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U41",
+  "base": "df069a58a4f2aa0ee7b108a93e83dd2e1f60b3ea",
+  "tip": "e1084a8d36bc2ea9d8253ad809f6c4b70d3bc525",
+  "merge": "eec223595ad269be78edc0a7440be3b6e2171514",
+  "cost": 2.183,
+  "secs": 996.9,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U41/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Turns/Acceptance/U41/U41FreeTextAcceptanceTests.cs"
+  ],
+  "changed": 5,
+  "nloc": "5 files changed, 376 insertions(+), 2 deletions(-)",
+  "finished": "2026-11-26T22:01:50+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U42",
+  "base": "4c22edd3a3679179d331e872ff724a20eca7a417",
+  "tip": "88d25ea9c0dd28f044751ebd87830b8f998ca9b4",
+  "merge": "cb278eed2a94cbd51ab8fa505a153ad612ce3d1f",
+  "cost": 2.1153,
+  "secs": 766.3,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U42/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Turns/QuietChatsScriptTests.cs"
+  ],
+  "changed": 3,
+  "nloc": "3 files changed, 327 insertions(+), 18 deletions(-)",
+  "finished": "2026-11-27T04:26:03+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-25-002-haccp-sales-script",
+  "unit": "U43",
+  "base": "7e129a15c51c6955e8c2f451cad23dc72c1da0d3",
+  "tip": "ac95cd9753f49e6b0dc683097bf7d664865dc376",
+  "merge": "618e061bd8b47aa51de67a98a923e280b7dcb511",
+  "cost": 5.5477,
+  "secs": 3539.9,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-25-002-haccp-sales-script/forge/U43/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.ArchitectureTests/Acceptance/U43/U43EvalCaseFilesAcceptanceTests.cs",
+   "tests/SalesAssistant.ArchitectureTests/Acceptance/U43/U43EvalChecksAcceptanceTests.cs",
+   "tests/SalesAssistant.ArchitectureTests/Acceptance/U43/U43EvalObservationAcceptanceTests.cs",
+   "tests/SalesAssistant.ArchitectureTests/Acceptance/U43/U43ScriptedLlmServer.cs"
+  ],
+  "changed": 13,
+  "nloc": "13 files changed, 811 insertions(+), 11 deletions(-)",
+  "finished": "2026-11-27T07:56:29+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U1",
+  "base": "175ae922c9a34f75af4b4f37c3d708164263c1bd",
+  "tip": "fb912ac1884d6c08301d92281445cb8be3a1a052",
+  "merge": "eb01f05c68295e9a2fa28f6a41025a4e0654dfca",
+  "cost": 1.7351,
+  "secs": 5522.8,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U1/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Content/W003U1OperationsSettingsAcceptanceTests.cs"
+  ],
+  "changed": 26,
+  "nloc": "26 files changed, 584 insertions(+), 876 deletions(-)",
+  "finished": "2026-11-27T22:45:47+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U2",
+  "base": "377ad281a7cb3e595a325a9841fd905af7654e16",
+  "tip": "7d26f1e9628aacf6e97e81d6f65ba37e47e8e0ca",
+  "merge": "9e5acda30b479a5b03c2c07ee1eca72b2fddb946",
+  "cost": 3.0586,
+  "secs": 1933.0,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U2/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Content/W003U2OperationsSettingsStoreAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Settings/W003U2SettingsValidatorAcceptanceTests.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/Wiring/W003U2ContentModuleSettingsStoreAcceptanceTests.cs"
+  ],
+  "changed": 30,
+  "nloc": "30 files changed, 1234 insertions(+), 810 deletions(-)",
+  "finished": "2026-11-27T23:18:12+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U3",
+  "base": "eb01f05c68295e9a2fa28f6a41025a4e0654dfca",
+  "tip": "597add68a17d18990e19100272bc26c462a5ca31",
+  "merge": "377ad281a7cb3e595a325a9841fd905af7654e16",
+  "cost": 2.2675,
+  "secs": 5714.2,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U3/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Persistence/WazzupInboxAcceptanceTests.cs"
+  ],
+  "changed": 42,
+  "nloc": "42 files changed, 811 insertions(+), 1463 deletions(-)",
+  "finished": "2026-11-27T22:49:02+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U4",
+  "base": "36520730efde42477463ce87780a7844fa60e9d9",
+  "tip": "60e55d2fa0abb0b2d8342836c25c0d45006eb345",
+  "merge": "a8d7bfe2100bde503d22e09f0c5a19075eb71894",
+  "cost": 2.8611,
+  "secs": 6818.6,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U4/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Persistence/OutboundSendAcceptanceTests.cs"
+  ],
+  "changed": 74,
+  "nloc": "74 files changed, 1195 insertions(+), 4546 deletions(-)",
+  "finished": "2026-11-28T00:43:00+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U5",
+  "base": "173fa2260a8c570a450376e9c85870f054b34462",
+  "tip": "66289550865e171bb84976ee5000effa8a437e04",
+  "merge": "35dcf1ce2a65710f85ac34338859dc34d97b8963",
+  "cost": 2.9546,
+  "secs": 5375.4,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U5/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Persistence/ChatBindingAcceptanceTests.cs"
+  ],
+  "changed": 43,
+  "nloc": "43 files changed, 931 insertions(+), 2059 deletions(-)",
+  "finished": "2026-11-28T02:28:26+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U6",
+  "base": "9e5acda30b479a5b03c2c07ee1eca72b2fddb946",
+  "tip": "8c6fbb00df4bcec542a90c87711c4d84aaaa5d94",
+  "merge": "514b6848a5f01fd8c401077143cb119a6d822d17",
+  "cost": 3.2522,
+  "secs": 8127.0,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U6/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Wazzup/Acceptance/U6WazzupApiClientAcceptanceTests.cs",
+   "tests/SalesAssistant.Adapters.Tests/Wazzup/Acceptance/U6WazzupOptionsAndErrorsAcceptanceTests.cs",
+   "tests/SalesAssistant.Adapters.Tests/Wazzup/Acceptance/U6WazzupProbe.cs",
+   "tests/SalesAssistant.Adapters.Tests/Wazzup/Acceptance/U6WazzupProjectLayoutAcceptanceTests.cs",
+   "tests/SalesAssistant.Adapters.Tests/Wazzup/Acceptance/U6WazzupRateLimiterAcceptanceTests.cs"
+  ],
+  "changed": 78,
+  "nloc": "78 files changed, 1608 insertions(+), 3500 deletions(-)",
+  "finished": "2026-11-27T23:29:19+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U7",
+  "base": "348bedf0763e566873a5a3647e7f0d0e3995e277",
+  "tip": "62846ca359025ebac94e9c239e57791eb8e17c62",
+  "merge": "173fa2260a8c570a450376e9c85870f054b34462",
+  "cost": 2.1682,
+  "secs": 7267.6,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U7/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Wazzup/Acceptance/U7WazzupEventMapperAcceptanceTests.cs",
+   "tests/SalesAssistant.Adapters.Tests/Wazzup/Acceptance/U7WazzupProbe.cs",
+   "tests/SalesAssistant.Adapters.Tests/Wazzup/Acceptance/U7WazzupWebhookEndpointAcceptanceTests.cs"
+  ],
+  "changed": 25,
+  "nloc": "25 files changed, 979 insertions(+), 1049 deletions(-)",
+  "finished": "2026-11-28T01:32:23+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U8",
+  "base": "3581c1bd33e84be057549aa51482c362c50bced1",
+  "tip": "094e321b8a1862dcc130029b7627fcdca41817b1",
+  "merge": "b4d369cdbcfd86af9a47db3416e51d1085c5f2fd",
+  "cost": 4.443,
+  "secs": 6402.4,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U8/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Wazzup/Acceptance/U8WazzupChannelAcceptanceTests.cs",
+   "tests/SalesAssistant.Adapters.Tests/Wazzup/Acceptance/U8WazzupChannelProbe.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/WazzupAcceptance/U8WazzupHostAcceptanceTests.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/WazzupAcceptance/U8WazzupModuleAcceptanceTests.cs"
+  ],
+  "changed": 54,
+  "nloc": "54 files changed, 1114 insertions(+), 2160 deletions(-)",
+  "finished": "2026-11-28T03:19:14+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U9",
+  "base": "be970cdee6aa398d8eaf4368c98271af8403cfac",
+  "tip": "8fd81a13bfa6f70a0e1a996e05a73f7b6352d08e",
+  "merge": "0e56da98b4af9d3ff95455467e9803029b971654",
+  "cost": 3.4574,
+  "secs": 5360.6,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U9/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Runners.Bot.Tests/PollAcceptance/ChannelRoutingTests.cs"
+  ],
+  "changed": 11,
+  "nloc": "11 files changed, 616 insertions(+), 20 deletions(-)",
+  "finished": "2026-11-28T04:48:44+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U10",
+  "base": "a8d7bfe2100bde503d22e09f0c5a19075eb71894",
+  "tip": "a33e39812791d32deb5c43bd29a8316242e175a3",
+  "merge": "348bedf0763e566873a5a3647e7f0d0e3995e277",
+  "cost": 2.496,
+  "secs": 8785.6,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U10/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Sending/Acceptance/U10FirstContactPolicyAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Sending/Acceptance/U10SendLimitPolicyAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Sending/Acceptance/U10SendPolicyBridge.cs"
+  ],
+  "changed": 54,
+  "nloc": "54 files changed, 1055 insertions(+), 2901 deletions(-)",
+  "finished": "2026-11-28T01:12:43+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U11",
+  "base": "14f159d7b00f35c068608b9a4c95d4e5f3bdee34",
+  "tip": "0a267e3a0e5438fb24b914c66472c2b7ad6b1ca0",
+  "merge": "9fb26627f24c1b38e6652b6dfa4c1c261e04286e",
+  "cost": 3.1857,
+  "secs": 10056.2,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U11/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Sending/Acceptance/U11SendFailureBridge.cs",
+   "tests/SalesAssistant.Core.Tests/Sending/Acceptance/U11SendFailurePolicyAcceptanceTests.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/OutboundAcceptance/U11OutboundHarness.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/OutboundAcceptance/U11OutboundSendWorkerAcceptanceTests.cs"
+  ],
+  "changed": 18,
+  "nloc": "18 files changed, 1229 insertions(+), 484 deletions(-)",
+  "finished": "2026-11-28T07:43:35+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U12",
+  "base": "3b9334375d46231851ec54fa62deb40fda4d05d9",
+  "tip": "0e1db7a9505e58bf77b89c7bbe40a1c191838bf5",
+  "merge": "73b54dc00f4a8bf6c565ab412025537476ca6cbf",
+  "cost": 4.0212,
+  "secs": 2981.8,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U12/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Runners.Bot.Tests/TouchGateAcceptance/U12TouchGateAcceptanceTests.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/TouchGateAcceptance/U12TouchGateHarness.cs"
+  ],
+  "changed": 23,
+  "nloc": "23 files changed, 1007 insertions(+), 627 deletions(-)",
+  "finished": "2026-11-28T08:33:29+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U13",
+  "base": "73b54dc00f4a8bf6c565ab412025537476ca6cbf",
+  "tip": "973860645bc887ffdb252bfde870c79056637271",
+  "merge": "f8eb9694772cbeeeaad7c67408b4f2ad733b30df",
+  "cost": 9.635,
+  "secs": 6824.8,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U13/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Sending/Acceptance/U13OptOutDetectorAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Sending/Acceptance/U13OptOutDetectorBridge.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/OptOutAcceptance/U13OptOutAcceptanceTests.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/OptOutAcceptance/U13OptOutHarness.cs"
+  ],
+  "changed": 20,
+  "nloc": "20 files changed, 1063 insertions(+), 8 deletions(-)",
+  "finished": "2026-11-28T10:27:27+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U14",
+  "base": "6aaffee9d9f65e5fa7061264a342bdb6cbd9c63f",
+  "tip": "ceb86e3002334d5a5288540b4fb69eb8d4e2ea34",
+  "merge": "14f159d7b00f35c068608b9a4c95d4e5f3bdee34",
+  "cost": 4.8379,
+  "secs": 7586.4,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U14/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Runners.Bot.Tests/ManagerRoutingAcceptance/ManagerEchoAcceptanceTests.cs"
+  ],
+  "changed": 27,
+  "nloc": "27 files changed, 488 insertions(+), 1575 deletions(-)",
+  "finished": "2026-11-28T07:30:47+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U15",
+  "base": "514b6848a5f01fd8c401077143cb119a6d822d17",
+  "tip": "6ba5a0c94067b171394b692304b98614b8644b06",
+  "merge": "f2383711676bbd1cdb91e134b9b113bf070e5666",
+  "cost": 2.7421,
+  "secs": 2367.0,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U15/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Telegram/Acceptance/W003U15SettingsMenuAcceptanceTests.cs"
+  ],
+  "changed": 63,
+  "nloc": "63 files changed, 819 insertions(+), 3644 deletions(-)",
+  "finished": "2026-11-27T23:58:20+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U16",
+  "base": "f2383711676bbd1cdb91e134b9b113bf070e5666",
+  "tip": "3bbafc34a421951c279ea48ec3cb472625cc8206",
+  "merge": "36520730efde42477463ce87780a7844fa60e9d9",
+  "cost": 3.2823,
+  "secs": 2006.6,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U16/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Telegram/Acceptance/W003U16SettingsEditAcceptanceTests.cs"
+  ],
+  "changed": 10,
+  "nloc": "10 files changed, 907 insertions(+), 13 deletions(-)",
+  "finished": "2026-11-28T00:36:46+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U17",
+  "base": "f8eb9694772cbeeeaad7c67408b4f2ad733b30df",
+  "tip": "8ff8ee1352bc18d90264c1fe3c0c475e7293911e",
+  "merge": "9f42b47c46b3ab7858304f4e943e7cb4334c4c21",
+  "cost": 3.6215,
+  "secs": 1892.0,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U17/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Runners.Bot.Tests/ChannelStatusAcceptance/W003U17ChannelStatusAcceptanceTests.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/ChannelStatusAcceptance/W003U17ChannelStatusHarness.cs"
+  ],
+  "changed": 12,
+  "nloc": "12 files changed, 805 insertions(+), 3 deletions(-)",
+  "finished": "2026-11-28T10:59:11+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U18",
+  "base": "a931bc6f44cf4a2523061c9c6c9d45b8b7c930da",
+  "tip": "65d5840873cbb2dde2394439423abfcc66a6fc35",
+  "merge": "175ae922c9a34f75af4b4f37c3d708164263c1bd",
+  "cost": 1.8829,
+  "secs": 1135.7,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U18/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Channels/Acceptance/CardChannelMatcherAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Channels/Acceptance/ChannelSwitchBridge.cs",
+   "tests/SalesAssistant.Core.Tests/Channels/Acceptance/ChannelSwitchPlannerAcceptanceTests.cs"
+  ],
+  "changed": 16,
+  "nloc": "16 files changed, 875 insertions(+)",
+  "finished": "2026-11-27T21:36:12+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U19",
+  "base": "9f42b47c46b3ab7858304f4e943e7cb4334c4c21",
+  "tip": "99d5ea18f5050b80477a09b7e6760f2a16cc6b80",
+  "merge": "cf26d63d84f34c5f29c4611a559f950103e5e90b",
+  "cost": 7.6455,
+  "secs": 3263.4,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U19/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Runners.Bot.Tests/ManagerRoutingAcceptance/ChannelSwitchAcceptanceTests.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/ManagerRoutingAcceptance/U19ChannelSwitchHarness.cs"
+  ],
+  "changed": 20,
+  "nloc": "20 files changed, 1165 insertions(+), 7 deletions(-)",
+  "finished": "2026-11-28T11:53:47+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U20",
+  "base": "cf26d63d84f34c5f29c4611a559f950103e5e90b",
+  "tip": "c0d69a839f97394688dab5d41332434098ac9191",
+  "merge": "28ce16a8fc24b490ece509a6881476728a5a2947",
+  "cost": 4.1174,
+  "secs": 2382.1,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U20/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Runners.Bot.Tests/ManagerRoutingAcceptance/CardBindingAcceptanceTests.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/ManagerRoutingAcceptance/U20GroupDriver.cs"
+  ],
+  "changed": 14,
+  "nloc": "14 files changed, 1008 insertions(+), 4 deletions(-)",
+  "finished": "2026-11-28T12:33:42+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U21",
+  "base": "9951f3c789f841ae0e2b3ca52a6b5221692a51b8",
+  "tip": "c0a3354d51a5f60ddc39d0892083af2099d302eb",
+  "merge": "6aaffee9d9f65e5fa7061264a342bdb6cbd9c63f",
+  "cost": 2.6563,
+  "secs": 10082.4,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U21/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Wazzup/Acceptance/U21DumpCsvParserAcceptanceTests.cs",
+   "tests/SalesAssistant.Adapters.Tests/Wazzup/Acceptance/U21WazzupHistoryProbe.cs",
+   "tests/SalesAssistant.Adapters.Tests/Wazzup/Acceptance/U21WazzupHistorySourceAcceptanceTests.cs"
+  ],
+  "changed": 22,
+  "nloc": "22 files changed, 1091 insertions(+), 489 deletions(-)",
+  "finished": "2026-11-28T06:51:51+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U22",
+  "base": "9fb26627f24c1b38e6652b6dfa4c1c261e04286e",
+  "tip": "00847fe663c9c2b7ae8586e09874e4ec996f9252",
+  "merge": "3b9334375d46231851ec54fa62deb40fda4d05d9",
+  "cost": 2.4895,
+  "secs": 3844.8,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U22/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Runners.Bot.Tests/SchedulerAcceptance/U22WazzupReconcileAcceptanceTests.cs"
+  ],
+  "changed": 24,
+  "nloc": "24 files changed, 576 insertions(+), 1713 deletions(-)",
+  "finished": "2026-11-28T07:56:08+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U23",
+  "base": "35dcf1ce2a65710f85ac34338859dc34d97b8963",
+  "tip": "b4c238dbddbfbe5211e291b140f47e7ab1cf4fb1",
+  "merge": "3581c1bd33e84be057549aa51482c362c50bced1",
+  "cost": 3.1164,
+  "secs": 2640.4,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U23/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Adapters.Tests/Persistence/ImportJobStoreTests.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/HostSmoke/ImportJobStoreRegistrationTests.cs"
+  ],
+  "changed": 23,
+  "nloc": "23 files changed, 1227 insertions(+), 5 deletions(-)",
+  "finished": "2026-11-28T03:15:55+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U24",
+  "base": "28ce16a8fc24b490ece509a6881476728a5a2947",
+  "tip": "45f9b2f4346284abdeb54d56fef507ac1a2ceb8d",
+  "merge": "40eccbf576ed538cf4234ffea15c51ad71445f38",
+  "cost": 6.9314,
+  "secs": 5807.7,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U24/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Runners.Bot.Tests/ImportAcceptance/U24ImportHarness.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/ImportAcceptance/U24ImportHistoryAcceptanceTests.cs"
+  ],
+  "changed": 23,
+  "nloc": "23 files changed, 1346 insertions(+), 3 deletions(-)",
+  "finished": "2026-11-28T14:10:44+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U25",
+  "base": "40eccbf576ed538cf4234ffea15c51ad71445f38",
+  "tip": "0830b71ec7603cde66e31c8d6118f9f979314015",
+  "merge": "8374173ddfada83379fd6694009e2dc5f420427f",
+  "cost": 3.199,
+  "secs": 4598.3,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U25/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.Core.Tests/Crm/Acceptance/U25/U25StageProposalAcceptanceTests.cs",
+   "tests/SalesAssistant.Core.Tests/Crm/Acceptance/U25/U25StageProposalWorld.cs"
+  ],
+  "changed": 17,
+  "nloc": "17 files changed, 1416 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-28T15:27:31+07:00"
+ },
+ {
+  "repo": "D:/Pet/vetal_project",
+  "run": "2026-11-27-003-wazzup-channel",
+  "unit": "U26",
+  "base": "0e56da98b4af9d3ff95455467e9803029b971654",
+  "tip": "dd5da643348e4a1c47279975e0cdb1d0bcc5405d",
+  "merge": "9951f3c789f841ae0e2b3ca52a6b5221692a51b8",
+  "cost": 1.8271,
+  "secs": 4442.8,
+  "spec": "D:/Pet/vetal_project/.powerpuff/runs/2026-11-27-003-wazzup-channel/forge/U26/spec.md",
+  "req": true,
+  "acc": [
+   "tests/SalesAssistant.ArchitectureTests/Deploy/U26WebhookInfrastructureAcceptanceTests.cs",
+   "tests/SalesAssistant.Runners.Bot.Tests/Logging/WazzupSecretsLoggingTests.cs"
+  ],
+  "changed": 18,
+  "nloc": "18 files changed, 496 insertions(+), 620 deletions(-)",
+  "finished": "2026-11-28T05:40:04+07:00"
+ },
+ {
+  "repo": "D:/Pet/trador_git/trador",
+  "run": "2026-11-26-020-kline-close-window",
+  "unit": "U1",
+  "base": "ffaca65adbea76209011d526ca034f843fd825de",
+  "tip": "1139287de3607a0c7ca8f2aa70d8b6a08d164541",
+  "merge": "68d55b133b4958b6221bcf2de2814da9830e2d7f",
+  "cost": 1.6622,
+  "secs": 1952.8,
+  "spec": "D:/Pet/trador_git/trador/.powerpuff/runs/2026-11-26-020-kline-close-window/forge/U1/spec.md",
+  "req": true,
+  "acc": [
+   "Logrus.Trador.Tests.Unit/Ingestion/CandleSyncTailSkipAcceptanceTests.cs"
+  ],
+  "changed": 3,
+  "nloc": "3 files changed, 198 insertions(+), 2 deletions(-)",
+  "finished": "2026-11-26T03:43:27+07:00"
+ },
+ {
+  "repo": "D:/Pet/trador_git/trador",
+  "run": "2026-11-26-020-kline-close-window",
+  "unit": "U2",
+  "base": "68d55b133b4958b6221bcf2de2814da9830e2d7f",
+  "tip": "031bd0441c85c9f7102889d45bb11c635aa36133",
+  "merge": "b83220a2a476021c60451b31f566c4508bbd846c",
+  "cost": 2.3304,
+  "secs": 1058.8,
+  "spec": "D:/Pet/trador_git/trador/.powerpuff/runs/2026-11-26-020-kline-close-window/forge/U2/spec.md",
+  "req": true,
+  "acc": [
+   "Logrus.Trador.Tests.Unit/Ingestion/CandleQuietWindowTests.cs",
+   "Logrus.Trador.Tests.Unit/Ingestion/ManualTimeProvider.cs"
+  ],
+  "changed": 9,
+  "nloc": "9 files changed, 506 insertions(+), 11 deletions(-)",
+  "finished": "2026-11-26T04:01:14+07:00"
+ },
+ {
+  "repo": "D:/Pet/trador_git/trador",
+  "run": "2026-11-26-021-quiet-window-grid",
+  "unit": "U1",
+  "base": "1efc4f0b299f8aece15a4bad254d50625d16a89e",
+  "tip": "546d6ab9395fb7be693c54dad4e135c626bcf075",
+  "merge": "cbc5cd9d23782417c0a157b7a11054863f1a04b6",
+  "cost": 2.8456,
+  "secs": 2635.9,
+  "spec": "D:/Pet/trador_git/trador/.powerpuff/runs/2026-11-26-021-quiet-window-grid/forge/U1/spec.md",
+  "req": true,
+  "acc": [
+   "Logrus.Trador.Tests.Unit/Ingestion/CandleQuietWindowGridBehaviourAcceptanceTests.cs",
+   "Logrus.Trador.Tests.Unit/Ingestion/CandleQuietWindowGridSettingsAcceptanceTests.cs"
+  ],
+  "changed": 6,
+  "nloc": "6 files changed, 483 insertions(+), 30 deletions(-)",
+  "finished": "2026-11-26T06:12:55+07:00"
+ },
+ {
+  "repo": "D:/Pet/trador_git/trador",
+  "run": "2026-11-26-021-quiet-window-grid",
+  "unit": "U2",
+  "base": "cbc5cd9d23782417c0a157b7a11054863f1a04b6",
+  "tip": "74f3fa921e905c27ee782b297ccff919801e6d5f",
+  "merge": "09421654e6ffb7c606e5fb52b89283f488cb24d4",
+  "cost": 2.4481,
+  "secs": 1288.4,
+  "spec": "D:/Pet/trador_git/trador/.powerpuff/runs/2026-11-26-021-quiet-window-grid/forge/U2/spec.md",
+  "req": true,
+  "acc": [
+   "Logrus.Trador.Tests.Unit/Ingestion/CandleQuietWindowGridTests.cs"
+  ],
+  "changed": 2,
+  "nloc": "2 files changed, 342 insertions(+), 2 deletions(-)",
+  "finished": "2026-11-26T06:35:02+07:00"
+ },
+ {
+  "repo": "D:/Pet/trador_git/trador",
+  "run": "2026-11-26-022-level-detector",
+  "unit": "U1",
+  "base": "7d326575da54db048b24a814bda274503168339d",
+  "tip": "000357aa982d7037fadafd9d5a66ae2a08ed2607",
+  "merge": "cffe2435fb7eb06ffb8052dd928852d8235a8d3b",
+  "cost": 1.9921,
+  "secs": 1158.1,
+  "spec": "D:/Pet/trador_git/trador/.powerpuff/runs/2026-11-26-022-level-detector/forge/U1/spec.md",
+  "req": true,
+  "acc": [
+   "Logrus.Trador.Tests.Unit/Domain/BreakOfStructureTests.cs"
+  ],
+  "changed": 5,
+  "nloc": "5 files changed, 645 insertions(+)",
+  "finished": "2026-11-26T11:34:35+07:00"
+ },
+ {
+  "repo": "D:/Pet/trador_git/trador",
+  "run": "2026-11-26-022-level-detector",
+  "unit": "U2",
+  "base": "cffe2435fb7eb06ffb8052dd928852d8235a8d3b",
+  "tip": "5b77b3a7b184d70d643123d689a85c3c24a4069a",
+  "merge": "07ef597a25fd6aab80c3d23a92e6b3be3a73514d",
+  "cost": 2.6311,
+  "secs": 1112.3,
+  "spec": "D:/Pet/trador_git/trador/.powerpuff/runs/2026-11-26-022-level-detector/forge/U2/spec.md",
+  "req": true,
+  "acc": [
+   "Logrus.Trador.Tests.Unit/Domain/LevelDetectorTests.cs"
+  ],
+  "changed": 4,
+  "nloc": "4 files changed, 574 insertions(+)",
+  "finished": "2026-11-26T11:56:23+07:00"
+ },
+ {
+  "repo": "D:/Pet/trador_git/trador",
+  "run": "2026-11-26-022-level-detector",
+  "unit": "U3",
+  "base": "07ef597a25fd6aab80c3d23a92e6b3be3a73514d",
+  "tip": "430f3320248ccb6607a06aee1fa69659e4c72576",
+  "merge": "2dc96dc515fdd74961582223e66e8e1e0ec38b2a",
+  "cost": 1.6351,
+  "secs": 905.0,
+  "spec": "D:/Pet/trador_git/trador/.powerpuff/runs/2026-11-26-022-level-detector/forge/U3/spec.md",
+  "req": true,
+  "acc": [
+   "Logrus.Trador.Tests.Unit/Domain/CrossingCounterTests.cs"
+  ],
+  "changed": 4,
+  "nloc": "4 files changed, 246 insertions(+), 2 deletions(-)",
+  "finished": "2026-11-26T12:11:33+07:00"
+ },
+ {
+  "repo": "D:/Pet/trador_git/trador",
+  "run": "2026-11-26-022-level-detector",
+  "unit": "U4",
+  "base": "2dc96dc515fdd74961582223e66e8e1e0ec38b2a",
+  "tip": "8bf2c533e300f3378e7dccaf3a2df810a7aff65f",
+  "merge": "af09b173c91a394f38436b8ef1a7708e04de6802",
+  "cost": 1.5138,
+  "secs": 844.7,
+  "spec": "D:/Pet/trador_git/trador/.powerpuff/runs/2026-11-26-022-level-detector/forge/U4/spec.md",
+  "req": true,
+  "acc": [
+   "Logrus.Trador.Tests.Unit/Domain/LevelDetectorNoLookAheadTests.cs"
+  ],
+  "changed": 1,
+  "nloc": "1 file changed, 301 insertions(+)",
+  "finished": "2026-11-26T12:25:47+07:00"
+ },
+ {
+  "repo": "D:/Pet/trador_git/trador",
+  "run": "2026-11-26-022-level-detector",
+  "unit": "U5",
+  "base": "af09b173c91a394f38436b8ef1a7708e04de6802",
+  "tip": "f0f9f5d41c8123725f349d1efa27561a70b5b8f3",
+  "merge": "87d936080d212161cf68eb206bd15891737f546f",
+  "cost": 2.6303,
+  "secs": 1684.6,
+  "spec": "D:/Pet/trador_git/trador/.powerpuff/runs/2026-11-26-022-level-detector/forge/U5/spec.md",
+  "req": true,
+  "acc": [
+   "Logrus.Trador.Tests.Unit/Domain/LevelRankerTests.cs"
+  ],
+  "changed": 5,
+  "nloc": "5 files changed, 595 insertions(+), 301 deletions(-)",
+  "finished": "2026-11-26T12:44:09+07:00"
+ },
+ {
+  "repo": "D:/Pet/trador_git/trador",
+  "run": "2026-11-26-022-level-detector",
+  "unit": "U6",
+  "base": "9a799618ee7527192a28cf6aab792929263f5ecd",
+  "tip": "f88e79f8c030af1270ed34a0eaf59e0295422081",
+  "merge": "598a3ce111e8dcffa9b1f8d7a845f686c459b0b1",
+  "cost": 2.0346,
+  "secs": 5001.1,
+  "spec": "D:/Pet/trador_git/trador/.powerpuff/runs/2026-11-26-022-level-detector/forge/U6/spec.md",
+  "req": true,
+  "acc": [
+   "Logrus.Trador.Tests.Integration/Repositories/LevelsQueryServiceTests.cs",
+   "Logrus.Trador.Tests.Unit/Application/LevelsQueryServiceAcceptanceTests.cs"
+  ],
+  "changed": 9,
+  "nloc": "9 files changed, 951 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-26T15:13:43+07:00"
+ },
+ {
+  "repo": "D:/Pet/trador_git/trador",
+  "run": "2026-11-26-022-level-detector",
+  "unit": "U7",
+  "base": "598a3ce111e8dcffa9b1f8d7a845f686c459b0b1",
+  "tip": "58ff1be6a3e895ebeaaae844fd508f090affc09a",
+  "merge": "1eee098b4635b0a5a50e7b903c328675795ec1e4",
+  "cost": 3.2286,
+  "secs": 3532.3,
+  "spec": "D:/Pet/trador_git/trador/.powerpuff/runs/2026-11-26-022-level-detector/forge/U7/spec.md",
+  "req": true,
+  "acc": [
+   "Logrus.Trador.Tests.Unit/Cli/LevelsCliAcceptanceTests.cs"
+  ],
+  "changed": 4,
+  "nloc": "4 files changed, 821 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-26T16:13:37+07:00"
+ },
+ {
+  "repo": "D:/work/repos/_ucp-demo-agent",
+  "run": "2026-11-26-spec",
+  "unit": "U1",
+  "base": "173f7141c1f14591f6fcde1a38c09e33cd5bc83e",
+  "tip": "08708a4bed099503bb2cfce066ecd653cf54a9dc",
+  "merge": "216e57525050a45e57cd6aa1c0a0f35a152dd767",
+  "cost": 3.4606,
+  "secs": 1484.4,
+  "spec": "D:/work/repos/_ucp-demo-agent/.powerpuff/runs/2026-11-26-spec/forge/U1/spec.md",
+  "req": true,
+  "acc": [
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/RequestBuilderItemsCouponAcceptanceTests.cs",
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/Support/UcpLineApi.cs",
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/UcpClientItemsCouponAcceptanceTests.cs"
+  ],
+  "changed": 8,
+  "nloc": "8 files changed, 575 insertions(+), 24 deletions(-)",
+  "finished": "2026-11-26T14:28:50+07:00"
+ },
+ {
+  "repo": "D:/work/repos/_ucp-demo-agent",
+  "run": "2026-11-26-spec",
+  "unit": "U2",
+  "base": "69eb9d51789d5e63c0b87ad402fffb8784ea8666",
+  "tip": "fa712a925a013516a1c79d21fddc55866a9be6e8",
+  "merge": "072730913022275f5425c1cd615d78ac38ecb06b",
+  "cost": 2.1853,
+  "secs": 1013.5,
+  "spec": "D:/work/repos/_ucp-demo-agent/.powerpuff/runs/2026-11-26-spec/forge/U2/spec.md",
+  "req": true,
+  "acc": [
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/RequestBuilderTransferCartAcceptanceTests.cs",
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/UcpClientTransferCartAcceptanceTests.cs"
+  ],
+  "changed": 7,
+  "nloc": "7 files changed, 235 insertions(+), 2 deletions(-)",
+  "finished": "2026-11-26T14:58:19+07:00"
+ },
+ {
+  "repo": "D:/work/repos/_ucp-demo-agent",
+  "run": "2026-11-26-spec",
+  "unit": "U3",
+  "base": "7ca76fc9bbbd14389a061c49c58af8532f5c9dc1",
+  "tip": "9d0266f0cd2451826c73b1cc73f62978df45d9da",
+  "merge": "69eb9d51789d5e63c0b87ad402fffb8784ea8666",
+  "cost": 1.5762,
+  "secs": 679.2,
+  "spec": "D:/work/repos/_ucp-demo-agent/.powerpuff/runs/2026-11-26-spec/forge/U3/spec.md",
+  "req": true,
+  "acc": [
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/TotalsReaderTests.cs"
+  ],
+  "changed": 21,
+  "nloc": "21 files changed, 469 insertions(+), 808 deletions(-)",
+  "finished": "2026-11-26T14:41:07+07:00"
+ },
+ {
+  "repo": "D:/work/repos/_ucp-demo-agent",
+  "run": "2026-11-26-spec",
+  "unit": "U4",
+  "base": "216e57525050a45e57cd6aa1c0a0f35a152dd767",
+  "tip": "fb058e20745407d1e4fd0d2a9b571bd9253beb19",
+  "merge": "d7799b5ad1e27e2652d143501a4b8f798e601b52",
+  "cost": 1.9756,
+  "secs": 1250.8,
+  "spec": "D:/work/repos/_ucp-demo-agent/.powerpuff/runs/2026-11-26-spec/forge/U4/spec.md",
+  "req": true,
+  "acc": [
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/SharedGuardsMoveAcceptanceTests.cs"
+  ],
+  "changed": 17,
+  "nloc": "17 files changed, 255 insertions(+), 596 deletions(-)",
+  "finished": "2026-11-26T14:29:39+07:00"
+ },
+ {
+  "repo": "D:/work/repos/_ucp-demo-agent",
+  "run": "2026-11-26-spec",
+  "unit": "U5",
+  "base": "cff75259fc9ece6d9916747c6b1aea790fdaf669",
+  "tip": "4062a32040edab633fc1dd45567930a67292ba6e",
+  "merge": "9eb747db6c87c5068ac5bd8bb6dfaa544ef66484",
+  "cost": 3.154,
+  "secs": 3411.1,
+  "spec": "D:/work/repos/_ucp-demo-agent/.powerpuff/runs/2026-11-26-spec/forge/U5/spec.md",
+  "req": true,
+  "acc": [
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/ItemLinesParserAcceptanceTests.cs",
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/PlaygroundUpdateItemsPageAcceptanceTests.cs",
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/StepEndpointsUpdateItemsAcceptanceTests.cs",
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/Support/ItemLinesParserApi.cs"
+  ],
+  "changed": 28,
+  "nloc": "28 files changed, 655 insertions(+), 890 deletions(-)",
+  "finished": "2026-11-26T15:55:30+07:00"
+ },
+ {
+  "repo": "D:/work/repos/_ucp-demo-agent",
+  "run": "2026-11-26-spec",
+  "unit": "U6",
+  "base": "7122436486a4a2505e6892bf438adcdcd25e5d65",
+  "tip": "a4b9eb2d62a2aa6964bf529510d763349c1f4674",
+  "merge": "f38bbef7a0cc686eac302dbd98c02ee4fc0b46ce",
+  "cost": 2.63,
+  "secs": 3654.4,
+  "spec": "D:/work/repos/_ucp-demo-agent/.powerpuff/runs/2026-11-26-spec/forge/U6/spec.md",
+  "req": true,
+  "acc": [
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/PlaygroundTransferCartPageAcceptanceTests.cs",
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/ResponseSummarizerTransferCartAcceptanceTests.cs",
+   "backend/Tests/SiteCartsService.UnitTests.UcpTestClient/StepEndpointsTransferCartAcceptanceTests.cs"
+  ],
+  "changed": 26,
+  "nloc": "26 files changed, 502 insertions(+), 1992 deletions(-)",
+  "finished": "2026-11-26T17:47:55+07:00"
+ },
+ {
+  "repo": "D:/work/repos/_ucp-demo-agent",
+  "run": "2026-11-26-spec",
+  "unit": "U8",
+  "base": "072730913022275f5425c1cd615d78ac38ecb06b",
+  "tip": "abbcec298c9a967fe9180f3271fdb8efe241abe1",
+  "merge": "cff75259fc9ece6d9916747c6b1aea790fdaf669",
+  "cost": 2.9957,
+  "secs": 1096.8,
+  "spec": "D:/work/repos/_ucp-demo-agent/.powerpuff/runs/2026-11-26-spec/forge/U8/spec.md",
+  "req": true,
+  "acc": [
+   "backend/Tests/SiteCartsService.UnitTests.UcpAgentMcp/AgentOptionsAcceptanceTests.cs",
+   "backend/Tests/SiteCartsService.UnitTests.UcpAgentMcp/McpProjectLayoutAcceptanceTests.cs",
+   "backend/Tests/SiteCartsService.UnitTests.UcpAgentMcp/McpTestConfiguration.cs",
+   "backend/Tests/SiteCartsService.UnitTests.UcpAgentMcp/ProductToolsAcceptanceTests.cs",
+   "backend/Tests/SiteCartsService.UnitTests.UcpAgentMcp/SiteCartsService.UnitTests.UcpAgentMcp.csproj",
+   "backend/Tests/SiteCartsService.UnitTests.UcpAgentMcp/StartupGuardAcceptanceTests.cs"
+  ],
+  "changed": 17,
+  "nloc": "17 files changed, 879 insertions(+)",
+  "finished": "2026-11-26T15:28:34+07:00"
+ },
+ {
+  "repo": "D:/work/repos/_ucp-demo-agent",
+  "run": "2026-11-26-spec",
+  "unit": "U9",
+  "base": "9eb747db6c87c5068ac5bd8bb6dfaa544ef66484",
+  "tip": "d480a23e67ed659d96fcf26e965a3b428dab1f7c",
+  "merge": "c7ec95ca3fb96c49b4a7811e37d3b7da1693fe6f",
+  "cost": 6.2673,
+  "secs": 2074.8,
+  "spec": "D:/work/repos/_ucp-demo-agent/.powerpuff/runs/2026-11-26-spec/forge/U9/spec.md",
+  "req": true,
+  "acc": [
+   "backend/Tests/SiteCartsService.UnitTests.UcpAgentMcp/CheckoutAcceptanceHarness.cs",
+   "backend/Tests/SiteCartsService.UnitTests.UcpAgentMcp/CheckoutToolsAcceptanceTests.cs"
+  ],
+  "changed": 8,
+  "nloc": "8 files changed, 1129 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-26T16:30:38+07:00"
+ },
+ {
+  "repo": "D:/work/repos/_ucp-demo-agent",
+  "run": "2026-11-26-spec",
+  "unit": "U10",
+  "base": "c7ec95ca3fb96c49b4a7811e37d3b7da1693fe6f",
+  "tip": "cb54e2dd5df71868511a91c02d1c2b9ecd091068",
+  "merge": "5e22fab612f10166929e259bd38fd8e3ed435ee7",
+  "cost": 3.0346,
+  "secs": 1098.8,
+  "spec": "D:/work/repos/_ucp-demo-agent/.powerpuff/runs/2026-11-26-spec/forge/U10/spec.md",
+  "req": true,
+  "acc": [
+   "backend/Tests/SiteCartsService.UnitTests.UcpAgentMcp/HandoffToolAcceptanceTests.cs"
+  ],
+  "changed": 4,
+  "nloc": "4 files changed, 530 insertions(+), 1 deletion(-)",
+  "finished": "2026-11-26T16:59:53+07:00"
+ },
+ {
+  "repo": "D:/work/repos/_ucp-demo-agent",
+  "run": "2026-11-26-spec",
+  "unit": "U11",
+  "base": "5e22fab612f10166929e259bd38fd8e3ed435ee7",
+  "tip": "f3375c83089d950d3b0393ff43bd210070404276",
+  "merge": "7122436486a4a2505e6892bf438adcdcd25e5d65",
+  "cost": 1.9091,
+  "secs": 742.6,
+  "spec": "D:/work/repos/_ucp-demo-agent/.powerpuff/runs/2026-11-26-spec/forge/U11/spec.md",
+  "req": true,
+  "acc": [
+   "backend/Tests/SiteCartsService.UnitTests.UcpAgentMcp/AgentDocsTests.cs"
+  ],
+  "changed": 4,
+  "nloc": "4 files changed, 325 insertions(+)",
+  "finished": "2026-11-26T17:21:59+07:00"
+ }
+]

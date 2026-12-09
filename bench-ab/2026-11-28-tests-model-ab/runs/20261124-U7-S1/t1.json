@@ -1,0 +1,20 @@
+{
+ "name": "20261124-U7-S1",
+ "unit": "20261124-U7",
+ "arm": "S",
+ "k": 1,
+ "wt": "D:/Pet/bob-pipeline/bench-ab/wt/20261124-U7-S1",
+ "wall": 547.9,
+ "t1_cost": 0.5643,
+ "by_stage": {
+  "plain-tests": 0.5643
+ },
+ "acc": [
+  "frontend/components/home/HomeQuizBlocks.test.tsx"
+ ],
+ "status": null,
+ "red_on_base": true,
+ "stage": "plain-build",
+ "rc": 0,
+ "tail": "21:59:01 setup: ok (0.1 s)\n22:00:16 plain-tests: session start (sonnet)\n22:06:33 plain-tests: session end ok=True cost=0.56 turns=1\n22:08:09 tests: red on base = True\nBENCH: turn1 done\n"
+}

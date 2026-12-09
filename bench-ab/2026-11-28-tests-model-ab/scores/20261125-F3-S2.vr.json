@@ -1,0 +1,16 @@
+{
+ "files": [
+  "frontend/lib/i18n/flag.test.ts",
+  "frontend/middleware.locale.test.ts"
+ ],
+ "valid_pass": 44,
+ "valid_fail": 9,
+ "valid_total": 53,
+ "valid_suitefail": 0,
+ "red_fail": 43,
+ "red_total": 42,
+ "cov_named": 5,
+ "cov_ids": 5,
+ "cov_missing": [],
+ "loc": 327
+}
