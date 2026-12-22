@@ -916,8 +916,11 @@ class Queue:
     def finish_ok(self, uid: str) -> None:
         v = self.u(uid)
         v.update(status="done", reason="")
+        waived = self.waived_gates(uid)
+        if waived:
+            v["reason"] = "waived: " + ",".join(waived)
         if self.by_id[uid]["risk"] not in self.cfg["auto_merge"]:
-            v["reason"] = "awaits audit"
+            v["reason"] = "; ".join(x for x in (v["reason"], "awaits audit") if x)
             self.say(f"{uid} done, awaits audit")
             self.save()
             return
@@ -1015,6 +1018,20 @@ class Queue:
                 return p
         return None
 
+    def forge_state_of(self, fd: Path) -> dict:
+        fs = self.read_forge_state(fd.parent) if fd.name == ".forge" else {}
+        if not fs and (fd / "state.json").is_file():
+            fs = json.loads((fd / "state.json").read_text(encoding="utf-8"))
+        return fs
+
+    def waived_gates(self, uid: str) -> list[str]:
+        """Soft gates the unit's run waived (forge state `waived_gates`), see forge_run.plain_build."""
+        fd = self.forge_dir(uid)
+        try:
+            return [str(g) for g in (self.forge_state_of(fd).get("waived_gates") or [])] if fd else []
+        except (OSError, ValueError):
+            return []
+
     def unit_info(self, uid: str) -> dict:
         v, c = self.u(uid), self.by_id[uid]
         fd = self.forge_dir(uid)
@@ -1028,9 +1045,8 @@ class Queue:
         req = (fd / "requirements.md").read_text(encoding="utf-8") if (fd / "requirements.md").is_file() else ""
         for key, prefix in (("decisions", "D"), ("questions", "Q")):
             info[key] = [x.strip() for x in req.splitlines() if re.match(rf"\s*[-*]?\s*\**{prefix}\d+", x)]
-        fs = self.read_forge_state(fd.parent) if fd.name == ".forge" else {}
-        if not fs and (fd / "state.json").is_file():
-            fs = json.loads((fd / "state.json").read_text(encoding="utf-8"))
+        fs = self.forge_state_of(fd)
+        info["waived_gates"] = [str(g) for g in fs.get("waived_gates") or []]
         info["open_gaps"] = fs.get("open_gaps") or []
         info["questions"] += [q for q in (fs.get("questions") or []) if isinstance(q, str)]
         try:
@@ -1053,11 +1069,12 @@ class Queue:
         audit = [i["id"] for i in infos if i["status"] == "done"]
         blocked = [{"id": i["id"], "reason": i["reason"]} for i in infos if i["status"] == "blocked"]
         asks = [{"id": i["id"], "reason": i["reason"]} for i in infos if i["status"] == "needs-answer"]
+        waived = [{"id": i["id"], "gates": i["waived_gates"]} for i in infos if i.get("waived_gates")]
         final = (self.st.get("final") or {}).get("results")
         data = {"run_id": self.cfg["run_id"], "status": self.status(), "base": self.cfg["base"],
                 "integration_branch": self.cfg["integration_branch"], "elapsed_min": round(self.elapsed() / 60, 1),
                 "cost": {"total_usd": round(total, 4), "by_model": by_model}, "units": infos,
-                "awaiting_audit": audit, "needs_answer": asks, "blocked": blocked, "final": final,
+                "awaiting_audit": audit, "waived": waived, "needs_answer": asks, "blocked": blocked, "final": final,
                 "final_gates_source": (self.st.get("final") or {}).get("source")}
         (self.run_dir / "summary.json").write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
         cell = lambda s: str(s).replace("|", "/").replace("\n", " ")  # noqa: E731
@@ -1070,6 +1087,7 @@ class Queue:
             lines.append(f"| {i['id']} | {i['status']} | {i['risk']} | {i['cost_all_attempts']} | "
                          f"{i['minutes']} | `{i['branch']}` | {cell(i['reason'])} |")
         lines += ["", "## Awaiting audit", *([f"- {x}: `{self.u(x)['branch']}`" for x in audit] or ["none"]), "",
+                  "## Waived gates", *([f"- {w['id']}: {', '.join(w['gates'])}" for w in waived] or ["none"]), "",
                   "## Needs answer", *([f"- {b['id']}: {b['reason']}" for b in asks] or ["none"]), "",
                   "## Blocked", *([f"- {b['id']}: {b['reason']}" for b in blocked] or ["none"]), ""]
         if final:

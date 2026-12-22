@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+Fewer human stops, faster slices (measured on 33 `claude -p` sessions of a real l2 run, 2026-12-22).
+- Session isolation: every `claude -p` of forge_run / prepare_run gets `--setting-sources project,local` and `--plugin-dir <plugin root>` (user-level hooks, skills, CLAUDE.md and plugins are not loaded; the plugin's own hooks are) plus a tool whitelist `--tools Bash,Read,Edit,Write,Grep,Glob` (prepare: `Read,Grep,Glob`; ~11K instead of ~41K tokens of tool schemas per request). Child env gets `BASH_DEFAULT_TIMEOUT_MS=600000` / `BASH_MAX_TIMEOUT_MS=1800000` unless set, so focused builds run in the foreground. Opt out: profile `isolate: false` or `POWERPUFF_ISOLATE=0`; profile `tools` (list / `all`) overrides the whitelist.
+- Advisor only for escalation by default: profile `advisor_stages` (build, fix, escalation; default `[escalation]`). `advisor` / `--advisor` / `POWERPUFF_ADVISOR` still select the model; the "configured but never called" warning needs an eligible session.
+- Full test suite once per unit: with a focused run available the check runs phase 1 (all gates except the test gates + the focused run as gate `focus`) and the full test gates only when phase 1 is green (red soft gates do not hold them back); a red phase 1 reports them as skipped. Profile `full_tests: unit` (default) | `every_check`.
+- New PreToolUse hook `scripts/hook_bash.py` (active only with `POWERPUFF_DRIVER=1`): a session cannot run a full test gate command or a bare `dotnet test`; the message points to `.forge/focus.txt`. forge_run writes `.forge/full-test-commands.json` and `.forge/focus.txt`.
+- Soft gates: profile `soft_gates` (default duplication, size, complexity). Red only on them: one fix round, then the gates are waived (`waived_gates` in the forge state/result, `## Waived gates` in REPORT.md) - no opus escalation, no "stuck". queue_run shows `waived: ...` in the unit reason and a "Waived gates" section in SUMMARY.md. Hard gates keep the old stuck behaviour.
+- prepare writes `auto_merge: [low, high]` (the integration branch is audited as a whole), so high-risk units no longer block their dependents. Existing queue files are unchanged.
+- prepare slicing: rules for parallel slices and a single wiring unit for hub files; after slicing the critical path is logged and, if longer than max(3, ceil(n/3)), ONE re-slice round runs with the chain as feedback; the shorter graph wins.
+
 ## 0.3.12
 - forge/queue: an expired claude login ("Failed to authenticate ... claude auth login") pauses with FORGE: paused (claude login expired) and stops the unit instead of retrying it as API unreachable
 

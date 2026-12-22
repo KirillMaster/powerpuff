@@ -75,8 +75,10 @@ def test_hooks_json_structure():
         "Stop": [{"hooks": [{"type": "command", "command": 'python "${CLAUDE_PLUGIN_ROOT}/scripts/hook_stop.py"',
                              "timeout": 600}]}],
         "PreToolUse": [{"matcher": "Edit|Write|MultiEdit|NotebookEdit", "hooks": [
-            {"type": "command", "command": 'python "${CLAUDE_PLUGIN_ROOT}/scripts/hook_protect.py"', "timeout": 10}]}]}}
-    assert STOP.is_file() and PROTECT.is_file()
+            {"type": "command", "command": 'python "${CLAUDE_PLUGIN_ROOT}/scripts/hook_protect.py"', "timeout": 10}]},
+            {"matcher": "Bash", "hooks": [
+                {"type": "command", "command": 'python "${CLAUDE_PLUGIN_ROOT}/scripts/hook_bash.py"', "timeout": 10}]}]}}
+    assert STOP.is_file() and PROTECT.is_file() and (ROOT / "scripts" / "hook_bash.py").is_file()
 
 
 @pytest.mark.parametrize("script", [STOP, PROTECT])

@@ -156,6 +156,9 @@ def advisor_off(value: object) -> bool:
 
 
 DEFAULT_BUILD_MODEL = "sonnet"
+ADVISOR_STAGES = ("build", "fix", "escalation")
+FULL_TESTS = ("unit", "every_check")
+DEFAULT_SOFT_GATES = ("duplication", "size", "complexity")
 
 
 def cache_env(ttl: object) -> dict[str, str]:
@@ -167,6 +170,40 @@ def cache_env(ttl: object) -> dict[str, str]:
     else:
         env["FORCE_PROMPT_CACHING_5M"] = "1"
     return env
+
+
+PLUGIN_ROOT = Path(__file__).resolve().parents[1]
+OFF_WORDS = ("off", "false", "no", "none", "0")
+DEFAULT_TOOLS = "Bash,Read,Edit,Write,Grep,Glob"
+BASH_TIMEOUT_ENV = {"BASH_DEFAULT_TIMEOUT_MS": "600000", "BASH_MAX_TIMEOUT_MS": "1800000"}
+
+
+def isolate_on(cfg: dict | None) -> bool:
+    """Session isolation is on unless profile `isolate: false` or env POWERPUFF_ISOLATE=0."""
+    env = os.environ.get("POWERPUFF_ISOLATE", "").strip().lower()
+    val = (cfg or {}).get("isolate")
+    return env not in OFF_WORDS and not (val is False or val is not None and str(val).strip().lower() in OFF_WORDS)
+
+
+def session_flags(cfg: dict | None, tools: str | None = None) -> list[str]:
+    """`claude -p` flags shared by every spawner: user-level settings (hooks, skills, CLAUDE.md, plugins) are not loaded,
+    the plugin's own hooks are (`--plugin-dir`), and the tool set is the whitelist (profile `tools`: list or `all`;
+    `tools` = the spawner's own default, e.g. read-only). `isolate: false` disables both."""
+    if not isolate_on(cfg):
+        return []
+    flags = ["--setting-sources", "project,local", "--plugin-dir", str(PLUGIN_ROOT)]
+    chosen = (cfg or {}).get("tools")
+    if isinstance(chosen, list):
+        chosen = ",".join(str(t) for t in chosen)
+    chosen = str(chosen).strip() if chosen else tools or DEFAULT_TOOLS
+    if chosen.lower() != "all":
+        flags += ["--tools", chosen]
+    return flags
+
+
+def session_env(env: dict[str, str]) -> dict[str, str]:
+    """Child env of a session: POWERPUFF_DRIVER=1 and long Bash timeouts (focused builds run in the foreground)."""
+    return {**{k: v for k, v in BASH_TIMEOUT_ENV.items() if k not in os.environ}, **env, "POWERPUFF_DRIVER": "1"}
 
 
 def advisor_settings(advisor: str | None, where: Path) -> list[str]:
@@ -364,6 +401,14 @@ def load_profile(root: Path, path: Path | None = None) -> dict | None:
     test_gates = cfg.get("test_gates")
     if test_gates is not None and (not isinstance(test_gates, list) or not all(i in ids for i in test_gates)):
         raise ValueError("profile test_gates must be a list of gate ids from `iteration` or `unit`")
+    stages = cfg.get("advisor_stages")
+    if stages is not None and (not isinstance(stages, list) or any(x not in ADVISOR_STAGES for x in stages)):
+        raise ValueError(f"profile advisor_stages must be a list of {', '.join(ADVISOR_STAGES)}")
+    if str(cfg.get("full_tests", "unit")) not in FULL_TESTS:
+        raise ValueError(f"profile full_tests must be one of {', '.join(FULL_TESTS)}")
+    soft = cfg.get("soft_gates")
+    if soft is not None and (not isinstance(soft, list) or not all(isinstance(i, str) for i in soft)):
+        raise ValueError("profile soft_gates must be a list of gate ids")
     approved = cfg.get("approved") is True or str(cfg.get("approved")).strip().lower() == "true"
     return {"approved": approved, "gates": {i: cmds[i] for i in ids}, "final": lists.get("final", []),
             "final_gates": {i: cmds[i] for i in lists.get("final", [])},
@@ -396,7 +441,7 @@ def failure_brief(rep: dict, limit: int = 8000) -> str:
             out[key] = part if not part.get("ok", True) else {"ok": True}
     gates = rep.get("gates") or {}
     out["gates"] = {"ok": bool(gates.get("ok")),
-                    "results": {k: v for k, v in (gates.get("results") or {}).items() if not v.get("ok")}}
+                    "results": {k: v for k, v in (gates.get("results") or {}).items() if not v.get("ok") and not v.get("skipped")}}
     return json.dumps(out, ensure_ascii=False)[:limit]
 
 
@@ -542,7 +587,9 @@ class Run:
         if self.state["cost"]["total_usd"] >= self.a.max_usd:
             raise SystemExit(self.finish("failed", "cost budget exhausted"))
         argv = ["claude", "-p", "--output-format", "stream-json", "--verbose", "--model", model,
-                "--permission-mode", self.a.permission_mode, "--strict-mcp-config"]
+                "--permission-mode", self.a.permission_mode, "--strict-mcp-config",
+                *session_flags(self.profile)]
+        self.write_guard_files()
         argv += ["--resume", resume] if resume else []
         adv = advisor_settings(advisor, self.forge)
         argv += adv
@@ -552,7 +599,7 @@ class Run:
                  f"{f', advisor {advisor}' if adv else ''})")
         proc = subprocess.Popen(argv, cwd=self.root, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace",
-                                shell=sys.platform == "win32", env={**cache_env(self.cache_ttl()), "POWERPUFF_DRIVER": "1"})
+                                shell=sys.platform == "win32", env=session_env(cache_env(self.cache_ttl())))
         assert proc.stdin and proc.stdout
         proc.stdin.write(prompt)
         proc.stdin.close()
@@ -685,7 +732,7 @@ class Run:
         self.log(f"{stage}: API unreachable, retry in {wait:.0f} s (attempt {self.outage.attempt})")
         time.sleep(wait)
 
-    def emit_result(self, text: str, is_error: bool = False, **extra: str) -> None:
+    def emit_result(self, text: str, is_error: bool = False, **extra: object) -> None:
         if not self.a.stream:
             return
         c = self.state["cost"]
@@ -1174,9 +1221,18 @@ class Run:
         if tampered:
             self.state["frozen_violations"] = int(self.state.get("frozen_violations", 0)) + len(tampered)
         self.save()  # the checker sees the driver's state, not what a session left in state.json
-        chk = forge_check.check_gates(self.root, self.a.gate_timeout, self.state.get("gates") or {}, self.gate_ctx(),
-                                      changed=self.unit_files())
-        self.note_gates(chk["results"])
+        gates: dict = self.state.get("gates") or {}
+        tests = self.test_gates()
+        focus = self.focus_loop() if tests and self.full_tests() == "unit" else None
+        ctx, changed = self.gate_ctx(), self.unit_files()
+        if focus:  # phase 1: everything but the full test gates + the focused run; phase 2 only when it is all green
+            chk = forge_check.check_gates(self.root, self.a.gate_timeout,
+                                          {**{n: c for n, c in gates.items() if n not in tests}, "focus": focus}, ctx,
+                                          changed=changed)
+            self.note_gates({n: r for n, r in chk["results"].items() if n != "focus"})
+        else:
+            chk = forge_check.check_gates(self.root, self.a.gate_timeout, gates, ctx, changed=changed)
+            self.note_gates(chk["results"])
         rep: dict = {"coverage": forge_check.check_coverage(self.root, files),
                      "frozen": forge_check.check_frozen(self.root, files), "gates": chk, "guard": self.guard()}
         if self.engine == "plain":  # spec R ids named in the frozen tests; a gap is reported, not fixable after the freeze
@@ -1187,12 +1243,44 @@ class Run:
             rep["frozen_restored"] = True
         if gates_tampered:
             rep["gates_tampered"] = True
+        if focus:
+            soft = self.soft_gates()  # red soft gates alone do not hold the full run back: they may be waived later
+            phase1 = all(n.lower() in soft for n, r in chk["results"].items() if not r["ok"]) \
+                and all(rep[k]["ok"] for k in ("coverage", "frozen", "guard")) and not gates_tampered
+            if phase1:
+                full = forge_check.check_gates(self.root, self.a.gate_timeout, tests, ctx, changed=changed)
+                self.note_gates(full["results"])
+                chk["results"].update(full["results"])
+            else:
+                chk["results"].update({n: {"ok": False, "exit_code": None, "skipped": True, "seconds": 0.0,
+                                           "tail": "skipped: phase 1 red"} for n in tests})
+            chk["ok"] = all(r["ok"] for r in chk["results"].values())
         rep["done"] = all(rep[k]["ok"] for k in ("coverage", "frozen", "gates", "guard")) and not gates_tampered
         (self.forge / "check.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False), encoding="utf-8")
         gates = {k: v["ok"] for k, v in rep["gates"].get("results", {}).items()}
         self.log(f"check: done={rep['done']} coverage={rep['coverage']['ok']} frozen={rep['frozen']['ok']} "
                  f"gates={gates} guard={rep['guard']['ok']}")
         return rep
+
+    def full_tests(self) -> str:
+        """Profile `full_tests`: `unit` (default; the full test gates run once per unit, after the focused run and every
+        other gate are green) | `every_check` (after every build/fix round)."""
+        return str((self.profile or {}).get("full_tests") or "unit")
+
+    def write_guard_files(self) -> None:
+        """For hook_bash (POWERPUFF_DRIVER=1): the full test commands a session must not run, and the focused run to
+        use instead."""
+        try:
+            ctx = self.gate_ctx()
+            full = [forge_check.expand(c, ctx) for c in self.test_gates().values()]
+            (self.forge / "full-test-commands.json").write_text(json.dumps(full), encoding="utf-8")
+            focus = self.focus_loop()
+            if focus:
+                (self.forge / "focus.txt").write_text(focus + "\n", encoding="utf-8")
+            else:
+                (self.forge / "focus.txt").unlink(missing_ok=True)
+        except OSError:
+            pass
 
     def build_prompt(self) -> str:
         gates, fmt = self.gate_lines()
@@ -1272,7 +1360,7 @@ class Run:
             self.state[key] = sid
             self.state[f"round_{stage}"] = i + 1
             self.save()
-            if rep["done"]:
+            if self.check_ok(rep):
                 return True
             prompt = FIX + self.inner_note() + FIX_OUTPUT + failure_brief(rep)
             if not sid:
@@ -1285,9 +1373,9 @@ class Run:
                 if (self.forge / "check.json").is_file() else ""
             self.staged(f"{stage}-escalation", self.a.model,
                         self.build_prompt() + "\n\nA previous implementer left this failing:\n" + failing,
-                        lambda: True)
+                        lambda: True, advisor=self.advisor("escalation"))
             self.format_commit(f"forge({stage}-escalation)")
-            return self.check()["done"]
+            return self.check_ok(self.check())
         return False
 
     def build(self) -> None:
@@ -1467,9 +1555,13 @@ class Run:
         """Prompt-cache TTL: profile `cache_ttl`, else env `POWERPUFF_CACHE_TTL`, else 5m."""
         return str((self.profile or {}).get("cache_ttl") or os.environ.get("POWERPUFF_CACHE_TTL") or "5m")
 
-    def advisor(self) -> str | None:
-        """plain engine build/fix sessions: advisor model = CLI `--advisor`, else profile `advisor`, else the
-        user default `POWERPUFF_ADVISOR`, else none."""
+    def advisor(self, stage: str = "escalation") -> str | None:
+        """Advisor model of a build / fix / escalation session = CLI `--advisor`, else profile `advisor`, else the
+        user default `POWERPUFF_ADVISOR`, else none; only for the stages in profile `advisor_stages` (default
+        [escalation])."""
+        stages = (self.profile or {}).get("advisor_stages")
+        if stage not in (stages if isinstance(stages, list) else ["escalation"]):
+            return None
         cli = getattr(self.a, "advisor", None)
         prof = (self.profile or {}).get("advisor")
         val = cli if cli is not None else prof if prof is not None else os.environ.get("POWERPUFF_ADVISOR")
@@ -1493,7 +1585,7 @@ class Run:
             self.state["plain_build_started"] = True
             self.save()
             model = self.model_for("build")
-            out = self.staged("plain-build", model, prompt, lambda: True, resume=sid, advisor=self.advisor())
+            out = self.staged("plain-build", model, prompt, lambda: True, resume=sid, advisor=self.advisor("build"))
             self.state.update(sid_build=out.get("session_id") or sid, sid_build_model=model)
             if not out["ok"]:
                 self.commit("forge(plain-build, unfinished)")
@@ -1509,14 +1601,26 @@ class Run:
             rep = self.check()
             rnd = int(self.state.get("plain_round", 0))
             green = bool(rep["done"])
-            if green or rnd >= rounds:
+            if green:
+                break
+            soft = self.soft_only(rep)
+            if soft and (int(self.state.get("soft_rounds", 0)) >= 1 or rnd >= rounds):
+                self.state["waived_gates"] = soft
+                self.log(f"plain-build: waived soft gates {soft} (recorded for audit)")
+                green = True
+                break
+            if rnd >= rounds:
                 break
             self.log(f"plain-build: red, fix round {rnd + 1}/{rounds}")
             head = self.git("rev-parse", "HEAD")
+            if soft:
+                self.state["soft_rounds"] = int(self.state.get("soft_rounds", 0)) + 1
             self.fix_round(rnd + 1, rep)
             self.format_commit(f"forge(plain-fix{rnd + 1})")
             self.state["plain_round"] = rnd + 1
             self.save()
+            if soft:
+                continue  # one round for soft gates; a round that changed nothing is waived on the next pass, never escalated
             if self.git("rev-parse", "HEAD") == head and not self.state.get("stuck_escalated"):
                 # a resumed session that changed nothing often just agrees with itself: one fresh session with the
                 # main model, the gate output and the disputes gets a try before a human is asked
@@ -1538,14 +1642,35 @@ class Run:
         self.state["stage"] = "accept"
         self.save()
 
+    def soft_gates(self) -> list[str]:
+        raw = (self.profile or {}).get("soft_gates")
+        return [str(g).lower() for g in raw] if isinstance(raw, list) else list(DEFAULT_SOFT_GATES)
+
+    def soft_only(self, rep: dict) -> list[str] | None:
+        """Names of the failed gates when the check is red ONLY on soft gates (profile `soft_gates`; coverage, frozen,
+        guard and every other gate green), else None."""
+        if rep.get("gates_tampered") or not all(rep[k]["ok"] for k in ("coverage", "frozen", "guard")):
+            return None
+        red = [n for n, r in (rep["gates"].get("results") or {}).items() if not r["ok"]]
+        soft = self.soft_gates()
+        return red if red and all(n.lower() in soft for n in red) else None
+
+    def check_ok(self, rep: dict) -> bool:
+        """A green check, or one still red only on the soft gates that were waived for this unit."""
+        waived = self.state.get("waived_gates") or []
+        soft = self.soft_only(rep) if waived and not rep["done"] else None
+        return bool(rep["done"] or soft and set(soft) <= set(waived))
+
     def fix_round(self, n: int, rep: dict, escalate: bool = False) -> None:
         """Fix rounds continue the build session while the model stays the same; a different `model_fix` or the
         escalation of the last round (to the main model) starts a fresh session with a short handoff instead.
         `escalate` (a round that changed nothing): fresh session, main model, disputes in the prompt."""
         model = self.model_for("fix")
+        esc = escalate
         if escalate or n >= self.a.max_fix_rounds and n > 1 and model != self.a.model:
             if model != self.a.model:
                 self.log(f"plain-fix{n}: escalation to {self.a.model}")
+                esc = True
             model = self.a.model
         sid = None if escalate else self.state.get("sid_build") if self.state.get("sid_build_model") == model else None
         disputes = self.forge / "disputes.md"
@@ -1559,7 +1684,7 @@ class Run:
         brief = FIX_OUTPUT + failure_brief(rep) + note + self.human_decisions()
         prompt = FIX + self.inner_note() + (brief if sid else self.fix_handoff() + brief)
         out = self.staged(f"plain-fix{n}{'-esc' if escalate else ''}", model, prompt, lambda: True, resume=sid,
-                          advisor=self.advisor())
+                          advisor=self.advisor("escalation" if esc else "fix"))
         if out.get("session_id"):
             self.state.update(sid_build=out["session_id"], sid_build_model=model)
             self.save()
@@ -1611,7 +1736,7 @@ class Run:
         if adv and not adv.get("calls"):
             self.log(f"WARNING advisor {adv.get('model')} was configured but never called (for fable: accept the "
                      f"usage-credit consent once via an interactive `/model fable`)")
-        if status == "done" and not rep["done"]:
+        if status == "done" and not self.check_ok(rep):
             status, why = "failed", why or "forge_check is red"
         if status == "done" and open_gaps:
             status, why = "failed", why or f"{len(open_gaps)} open acceptance gap(s)"
@@ -1651,6 +1776,7 @@ class Run:
         assumed = self.state.get("assumed_defaults") or []
         n_gone = len(self.state.get("tests_stage_reverted") or [])
         base_red = self.state.get("base_red") or []
+        waived = self.state.get("waived_gates") or []
         tails = self.state.get("base_red_tails") or {}
         self.write_quality_report(rep.get("guard"))
         last = list((self.state.get("gate_last") or {}).values())
@@ -1670,6 +1796,7 @@ class Run:
                  *(["- acceptance tests: PASS WITHOUT IMPLEMENTATION (vacuous) - review"]
                    if self.state.get("red_on_base") is False else []),
                  f"- gate results: {gates or 'n/a'}", *q_table,
+                 *([f"- WAIVED soft gates (red, accepted without a human; review): {', '.join(waived)}"] if waived else []),
                  *([f"- final gates: {self.state['final_results']}"] if self.state.get("final_results") else []),
                  *([f"- gates: {trust}"] if trust else []),
                  *(["- gates were edited during the run and restored (gates_tampered)"]
@@ -1687,6 +1814,7 @@ class Run:
                     *(f"- {q.get('id')}: {question_text(q)} -> default: {q.get('default')}"
                       for q in qs if q.get("id") in assumed and not answered(q)), ""] if assumed else []),
                  "## Questions for the human", *((q_lines + (self.state.get("questions") or [])) or ["none"]), "",
+                 *(["## Waived gates", *(f"- {g}" for g in waived), ""] if waived else []),
                  "## Open acceptance gaps", *([json.dumps(g, ensure_ascii=False) for g in open_gaps] or ["none"]), "",
                  "## Disputed / corrected acceptance tests", extra("disputes.md"), extra("unfrozen.md"), ""]
         (self.forge / "REPORT.md").write_text("\n".join(str(x) for x in lines), encoding="utf-8")
@@ -1695,7 +1823,7 @@ class Run:
         self.state["status"] = status
         self.save()
         self.log(f"FORGE: {status} {why}")
-        self.emit_result(f"report: .forge/REPORT.md\nFORGE: {status}")
+        self.emit_result(f"report: .forge/REPORT.md\nFORGE: {status}", **({"waived_gates": waived} if waived else {}))
         if not self.a.stream:
             print(f"FORGE: {status}", flush=True)
         return 0 if status == "done" else 1

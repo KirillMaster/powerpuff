@@ -93,7 +93,8 @@ def main() -> int:
     log = Path(os.environ.get("FAKE_CLAUDE_LOG") or str(scn_path) + ".calls.jsonl")
     with open(log, "a", encoding="utf-8") as f:
         f.write(json.dumps({"n": n, "stage": stage, "index": idx, "model": model, "has_resume": resume is not None,
-                            "resume": resume, "session_id": sid, "prompt": prompt, "advisor": advisor,
+                            "resume": resume, "session_id": sid, "prompt": prompt, "advisor": advisor, "argv": argv,
+                            "bash_timeouts": [os.environ.get("BASH_DEFAULT_TIMEOUT_MS"), os.environ.get("BASH_MAX_TIMEOUT_MS")],
                             "cache_5m": os.environ.get("FORCE_PROMPT_CACHING_5M"),
                             "cache_1h": os.environ.get("ENABLE_PROMPT_CACHING_1H")}) + "\n")
 

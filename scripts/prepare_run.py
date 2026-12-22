@@ -21,6 +21,7 @@ Exit: 0 ready, 1 failed, 3 rate limit with --no-wait or API unreachable (backoff
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -63,7 +64,10 @@ Finish with one line: QUESTIONS: done"""
 
 SLICE_RULES = """Rules:
 - Each unit is independently testable and mergeable; target diff <= MAXLINES lines (`est_lines` = your honest estimate).
-- Vertical slices (one behaviour end to end) over horizontal layers.
+- Vertical slices (one behaviour end to end) over horizontal layers; prefer independent slices that can run in
+  parallel and minimize the longest dependency chain (critical path) instead of chaining units one after another.
+- When several units must touch a shared hub file (DI composition root, registries, routing tables, enums), give the
+  hub edits to ONE small final wiring unit that depends on them; do not chain the feature units through the hub.
 - `files` = every file the unit will create or modify (repo-relative, forward slashes). Two units that share a file
   need a dependency between them. A file's parent directory must exist in the repository or be created by the unit
   itself or by a unit it depends on.
@@ -101,6 +105,32 @@ PROBLEMS
 
 Current draft:
 DRAFT"""
+
+
+RESLICE = """
+
+Your previous draft has a critical path of LENGTH units: CHAIN. That serializes the run. Restructure for parallelism:
+cut the dependencies that are not real (shared hub files go to one final wiring unit), make the slices independent
+and vertical. Return the complete list of units (same output format)."""
+
+
+def critical_path(units: list[dict]) -> list[str]:
+    """Ids of the longest dependency chain (dependency first) of the units' deps DAG."""
+    deps = {str(u["id"]): [str(d) for d in u.get("deps") or []] for u in units}
+    best: dict[str, list[str]] = {}
+
+    def chain(i: str, seen: tuple[str, ...] = ()) -> list[str]:
+        if i in best:
+            return best[i]
+        sub = [chain(d, (*seen, i)) for d in deps.get(i, []) if d in deps and d not in seen and d != i]
+        best[i] = [*max(sub, key=len, default=[]), i]
+        return best[i]
+
+    return max((chain(i) for i in deps), key=len, default=[])
+
+
+def too_long(units: list[dict]) -> bool:
+    return len(critical_path(units)) > max(3, math.ceil(len(units) / 3))
 
 
 NL = chr(10)
@@ -275,13 +305,20 @@ class Prepare:
         return list(dict.fromkeys(re.findall(self.a.req_regex, text)))
 
     # ---- model sessions ---------------------------------------------------------------------------
+    def profile_cfg(self) -> dict | None:
+        try:
+            prof = forge_run.load_profile(self.root)
+        except ValueError:
+            return None
+        return prof["config"] if prof else None
+
     def session(self, stage: str, prompt: str) -> dict:
         """One read-only `claude -p` session. Returns {"ok", "text"}; raises forge_run.RateLimited."""
         if self.state["cost"]["total_usd"] >= self.a.max_usd:
             raise self.fail(f"cost budget exhausted: ${self.state['cost']['total_usd']:.2f} of ${self.a.max_usd:g}")
         model = self.a.model
         argv = ["claude", "-p", "--output-format", "stream-json", "--verbose", "--model", model,
-                "--allowedTools", READ_ONLY_TOOLS]
+                "--allowedTools", READ_ONLY_TOOLS, *forge_run.session_flags(self.profile_cfg(), READ_ONLY_TOOLS)]
         advisor = getattr(self.a, "advisor", None)
         advisor = advisor if advisor is not None else os.environ.get("POWERPUFF_ADVISOR")
         adv = forge_run.advisor_settings(advisor, self.dir)
@@ -291,7 +328,7 @@ class Prepare:
         self.log(f"{stage}: session start ({model}{f', advisor {advisor}' if adv else ''})")
         proc = subprocess.Popen(argv, cwd=self.root, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace",
-                                shell=sys.platform == "win32", env={**os.environ, "POWERPUFF_DRIVER": "1"})
+                                shell=sys.platform == "win32", env=forge_run.session_env(dict(os.environ)))
         assert proc.stdin and proc.stdout
         proc.stdin.write(prompt)
         proc.stdin.close()
@@ -571,6 +608,7 @@ class Prepare:
                     if len(merged) < len(units):
                         self.log(f"slice: merged dependency chains, {len(units)} -> {len(merged)} units")
                         units = merged
+                units = self.reslice(units, fill)
                 self.state["units"] = units
                 self.save()
                 return
@@ -590,6 +628,27 @@ class Prepare:
             self.state["repairs"] = rnd + 1
             self.save()
 
+    def reslice(self, units: list[dict], fill) -> list[dict]:  # noqa: ANN001
+        """Logs the critical path; when it is longer than max(3, ceil(n / 3)) ONE re-slice round asks for a wider graph
+        and the result with the shorter critical path is kept (a draft that fails validation never replaces it)."""
+        path = critical_path(units)
+        self.log(f"slice: critical path {len(path)} ({', '.join(path)})")
+        if not too_long(units) or self.state.get("reslice_done"):
+            return units
+        self.state["reslice_done"] = True
+        self.save()
+        feedback = RESLICE.replace("LENGTH", str(len(path))).replace("CHAIN", " -> ".join(path))
+        text = self.staged("reslice", fill(SLICE) + "\n\n" + self.decisions_text() + feedback)
+        wide, _ = parse_units(text)
+        if wide is None or self.validate(wide):
+            self.log("slice: re-slice draft unusable, keeping the first slicing")
+            return units
+        if getattr(self.a, "merge_chains", True):
+            wide = merge_chains(wide, self.a.max_unit_lines)
+        new = critical_path(wide)
+        self.log(f"slice: re-sliced, critical path {len(new)} ({', '.join(new)})")
+        return wide if len(new) < len(path) else units
+
     # ---- stage 5: emit ----------------------------------------------------------------------------
     def stage_emit(self) -> Path:
         units: list[dict] = self.state["units"]
@@ -606,7 +665,7 @@ class Prepare:
                        "spec": self.spec_ref(),
                        "budget": {"max_usd": self.a.queue_max_usd, "max_hours": self.a.queue_max_hours,
                                   "fix_reserve": 0.33},
-                       "model": self.a.model, "auto_merge": ["low"]}
+                       "model": self.a.model, "auto_merge": ["low", "high"]}
         advisor = getattr(self.a, "advisor", None)
         if not forge_run.advisor_off(advisor):
             queue["advisor"] = advisor

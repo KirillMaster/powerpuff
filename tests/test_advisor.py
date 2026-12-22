@@ -16,6 +16,9 @@ from test_plain_engine import PH  # noqa: E402
 from test_prepare_run import Harness as PrepH  # noqa: E402
 
 
+STAGES_BUILD = profile(extra="test_gates: [unit]\nadvisor_stages: [build]\n")
+
+
 @pytest.fixture
 def h(tmp_path: Path) -> PH:
     return PH(tmp_path)
@@ -26,7 +29,7 @@ def progress(h: PH) -> str:
 
 
 def test_profile_advisor_reaches_build_and_fix_only(tmp_path: Path) -> None:
-    h = PH(tmp_path, profile(extra="test_gates: [unit]\nmodel_build: sonnet\nadvisor: fable\n"))
+    h = PH(tmp_path, profile(extra="test_gates: [unit]\nmodel_build: sonnet\nadvisor: fable\nadvisor_stages: [build, fix]\n"))
     h.scenario({"pbuild": [{"base": True, "write": BAD}], "fix": ["default"]})
     r = h.run()
     assert r.rc == 0, r.err
@@ -50,7 +53,8 @@ def test_cli_off_beats_profile(tmp_path: Path) -> None:
     assert {c["advisor"] for c in h.calls()} == {None}
 
 
-def test_unavailable_advisor_warns_and_continues(h: PH) -> None:
+def test_unavailable_advisor_warns_and_continues(tmp_path: Path) -> None:
+    h = PH(tmp_path, STAGES_BUILD)
     h.scenario({"pbuild": [{"base": True, "advisor": "error"}]})
     r = h.run("Build foo", "--advisor", "fable")
     assert r.rc == 0, r.err
@@ -58,13 +62,15 @@ def test_unavailable_advisor_warns_and_continues(h: PH) -> None:
     assert h.state()["advisor"]["errors"] == 1
 
 
-def test_never_called_advisor_is_reported(h: PH) -> None:
+def test_never_called_advisor_is_reported(tmp_path: Path) -> None:
+    h = PH(tmp_path, STAGES_BUILD)
     h.scenario({"pbuild": [{"base": True, "advisor": "silent"}]})
     assert h.run("Build foo", "--advisor", "fable").rc == 0
     assert "WARNING advisor fable was configured but never called" in progress(h)
 
 
-def test_env_default_applies_without_profile_key(h: PH, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_env_default_applies_without_profile_key(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    h = PH(tmp_path, STAGES_BUILD)
     monkeypatch.setenv("POWERPUFF_ADVISOR", "fable")
     assert h.run().rc == 0
     assert h.of("pbuild")[0]["advisor"] == "fable" and h.of("ptests")[0]["advisor"] is None
@@ -102,3 +108,31 @@ def test_advisor_event_counts_calls_and_errors() -> None:
         {"type": "advisor_tool_result", "content": {"type": "advisor_redacted_result"}}]}}, t)
     assert t == {"calls": 1, "errors": 1, "last_error": "overloaded"}
     assert forge_run.advisor_settings("off", Path(".")) == [] and forge_run.advisor_settings(None, Path(".")) == []
+
+
+def test_default_advisor_stages_are_escalation_only(h: PH) -> None:
+    h.scenario({"pbuild": [{"base": True, "write": BAD}], "fix": [{"base": True, "write": BAD}, "default"]})
+    r = h.run("Build foo", "--advisor", "fable")
+    assert r.rc == 0, r.err
+    assert h.of("pbuild")[0]["advisor"] is None
+    f1, esc = h.of("fix")
+    assert f1["advisor"] is None and esc["advisor"] == "fable"
+    assert "never called" not in progress(h)
+
+
+def test_no_eligible_session_means_no_advisor_warning(h: PH) -> None:
+    r = h.run("Build foo", "--advisor", "fable")
+    assert r.rc == 0 and {c["advisor"] for c in h.calls()} == {None}
+    assert "advisor" not in h.state() and "never called" not in progress(h)
+
+
+def test_fix_stage_advisor_only_when_listed(tmp_path: Path) -> None:
+    h = PH(tmp_path, profile(extra="test_gates: [unit]\nadvisor: fable\nadvisor_stages: [fix]\n"))
+    h.scenario({"pbuild": [{"base": True, "write": BAD}], "fix": ["default"]})
+    assert h.run().rc == 0
+    assert h.of("pbuild")[0]["advisor"] is None and h.of("fix")[0]["advisor"] == "fable"
+
+
+def test_bad_advisor_stages_is_a_profile_error(tmp_path: Path) -> None:
+    h = PH(tmp_path, profile(extra="test_gates: [unit]\nadvisor_stages: [everything]\n"))
+    assert h.run().rc == 1 and "advisor_stages" in h.report()

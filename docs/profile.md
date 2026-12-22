@@ -22,6 +22,11 @@ The profile lives in the project repository and is approved by a human. The core
 | `advisor` | string | Claude Code advisor model (`fable` / `opus` / `sonnet` / full id; `off`) for plain build and fix sessions, passed as `--settings` `advisorModel`; pair it with a cheaper `model_build` / `model_fix`. Without the key: user env `POWERPUFF_ADVISOR` | `forge_run` |
 | `model_tests` | string | model of the plain test-writing turns (`--model-tests`); default: the main model | `forge_run` |
 | `cache_ttl` | string | prompt-cache TTL of the sessions: `5m` (default, `FORCE_PROMPT_CACHING_5M`) or `1h`; without the key: env `POWERPUFF_CACHE_TTL` | `forge_run` |
+| `isolate` | bool | `false` = sessions load the user-level settings/hooks/skills/plugins and the full tool set (default: `--setting-sources project,local --plugin-dir <plugin>` and the tool whitelist); env `POWERPUFF_ISOLATE=0` does the same | `forge_run`, `prepare_run` |
+| `tools` | list / `all` | tool whitelist of the sessions (default `Bash,Read,Edit,Write,Grep,Glob`; prepare: `Read,Grep,Glob`); `all` = no `--tools` flag | `forge_run`, `prepare_run` |
+| `advisor_stages` | list | sessions that get the advisor model: `build`, `fix`, `escalation` (default `[escalation]`) | `forge_run` |
+| `full_tests` | `unit` / `every_check` | `unit` (default): with a focused run, the full test gates run once per unit, after every other gate and the focused run are green; `every_check`: after every build/fix round (old behaviour) | `forge_run` |
+| `soft_gates` | list | gate ids (default `duplication`, `size`, `complexity`): red only on them -> one fix round, then waived (`waived_gates`, audit trail in REPORT.md / SUMMARY.md), no escalation | `forge_run`, `queue_run` |
 | `worktree_pool` | string | `off` removes finished unit worktrees instead of keeping them (registered in `.powerpuff/pool/pool.json`, reused in place) for build-output reuse; env `POWERPUFF_POOL=0` does the same | `queue_run` |
 | `diff_gates` | map | thresholds for `diff_gates.py all` | `diff_gates` |
 | `hooks` | — | not a key: the plugin hooks (`hooks/hooks.json`) take `gates.iteration` and `protected` from the profile | `hook_stop`, `hook_protect` |

@@ -39,7 +39,7 @@ cp.write_text(json.dumps(counters), encoding="utf-8")
 entries = scn.get(stage) or [{}]
 entry = entries[min(idx, len(entries) - 1)]
 with open(str(scn_path) + ".calls.jsonl", "a", encoding="utf-8") as f:
-    f.write(json.dumps({"stage": stage, "index": idx, "model": model, "tools": tools, "prompt": prompt,
+    f.write(json.dumps({"stage": stage, "index": idx, "model": model, "tools": tools, "argv": argv, "prompt": prompt,
                         "advisor": json.loads(Path(argv[argv.index("--settings") + 1]).read_text(encoding="utf-8"))
                         ["advisorModel"] if "--settings" in argv else None}) + "\\n")
 if entry.get("kill_driver"):
@@ -214,7 +214,7 @@ def test_happy_path_with_assumed_defaults(h: Harness) -> None:
     assert "# questions: answered 0, defaulted 2" in head
     assert any(x.startswith("# start: python ") and "queue_run.py" in x for x in head)
     cfg = queue_run.normalize(queue_run.load_queue(h.out), h.out, h.repo)[0]
-    assert cfg["auto_merge"] == ["low"] and cfg["base"] == subprocess.run(
+    assert cfg["auto_merge"] == ["low", "high"] and cfg["base"] == subprocess.run(
         ["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=h.repo, capture_output=True, text=True).stdout.strip()
     assert [u["risk"] for u in cfg["units"]] == ["low", "high"] and cfg["units"][1]["deps"] == ["U1"]
     st = h.state()

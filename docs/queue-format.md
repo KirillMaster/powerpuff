@@ -16,7 +16,7 @@ budget: {max_usd: 60, max_hours: 8, fix_reserve: 0.33}
 model: opus
 writer: sonnet
 engine: plain          # plain (default) | forge; CLI --engine overrides
-auto_merge: [low]
+auto_merge: [low, high]   # what `prepare` writes since 0.4.0 (the integration branch is audited before it lands in the base)
 final:
   timeout: 1800
   commands:
@@ -57,7 +57,7 @@ units:
 | `worktree_pool` | on | `off` (or env `POWERPUFF_POOL=0`, or profile `worktree_pool: off`) removes finished unit worktrees instead of keeping them in place, registered in `<repo>/.powerpuff/pool/pool.json` (max 6), to reuse their `bin/` / `obj/` build outputs |
 | `max_attempts` | 2 | total runs per unit; the next one starts from a fresh branch, with the reason for the previous failure and its `disputes.md` in the spec |
 | `already_merged` | `[]` | ids of units already merged into `base` (continuing a previous run): immediately `merged` |
-| `auto_merge` | `[]` | risk levels that merge without a human |
+| `auto_merge` | `[]` | risk levels that merge without a human (a missing key = none; `prepare` writes `[low, high]` since 0.4.0, older queue files keep theirs) |
 | `assume_defaults` | `false` | `true` → `--assume-defaults` to `forge_run.py`: unanswered `blocking` questions are resolved with the auditor's defaults; non-bool = configuration error |
 | `final.commands` | none | `{name: command}`, the heavy contour in the integration worktree after the queue; if the repository has `powerpuff.yaml`, the contour = the gates of its `final` tier + these commands (same-named ones from the queue override). Substitutions `{base}` (the run's `base_sha`) and `{root}`. The source is `final_gates_source` in `summary.json`, an unapproved profile is marked. Missing tool = failure |
 | `final.timeout` | 1800 | seconds per command |
